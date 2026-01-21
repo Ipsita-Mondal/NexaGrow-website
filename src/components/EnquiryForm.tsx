@@ -313,8 +313,8 @@ export function EnquiryForm() {
               </div>
               <div className="absolute inset-0  ">
                 <Image
-                  src="/dwhh.png"
-                  alt="Delhi Wala Halwai"
+                  src="/Nexagrow logo.png"
+                  alt="Nexa Grow"
                   layout="fill"
                   objectFit="cover"
                   className="object-cover"
@@ -333,7 +333,7 @@ export function EnquiryForm() {
                 
                 <div className="flex items-center gap-3 text-gray-600">
                   <MapPin className="w-5 h-5 text-pink-500" />
-                  <span>Delhi Wala Halwai
+                  <span>Nexa Grow
                     Nagori Gate
                     Hisar, Haryana 125001</span>
                 </div>

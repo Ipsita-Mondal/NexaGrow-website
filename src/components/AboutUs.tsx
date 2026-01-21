@@ -39,8 +39,8 @@ const AboutUs = () => {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-orange-400/20 rounded-2xl blur-xl transform rotate-6"></div>
               <Image
-  src="/dwhh.png" 
-  alt="Ram Chander Shambhu Dayal - Founder 1943"
+  src="/Nexagrow logo.png" 
+  alt="Nexa Grow"
   width={320}
   height={320}
   className="relative w-80 h-80 object-cover rounded-2xl shadow-2xl border-4 border-white"
@@ -55,21 +55,21 @@ const AboutUs = () => {
           <div className="space-y-8 text-gray-700 leading-relaxed">
             <div className="border-l-4 border-amber-600 pl-6">
               <p className="text-lg font-light">
-                Our story began with <strong className="text-amber-800">Ram Chander Shambhu Dayal</strong>, who founded Delhi Wala Halwai in 1943 with a vision to create authentic Indian sweets that reflect the purity, flavor, and richness of India&rsquo;s cultural heritage. What started as a small sweet-making establishment in the heart of Hisar, Haryana, has grown into a cherished tradition spanning over seven decades.
+                Our story began with a vision to create authentic health products that reflect the purity, flavor, and richness of nature&rsquo;s gifts. What started as a small establishment in the heart of Hisar, Haryana, has grown into a trusted name for natural health solutions.
               </p>
             </div>
 
             <p className="text-lg font-light">
-              Guided by a deep passion for authentic, high-quality sweets made with pure desi ghee, our founder set out with a singular goal: to create desserts that remind you of home—where love, quality, and tradition are infused in every bite. This legacy of excellence continues under the leadership of the Bansal family today.
+              Guided by a deep passion for authentic, high-quality natural products, we set out with a singular goal: to create health solutions that remind you of nature&rsquo;s power—where love, quality, and tradition are infused in every product. This legacy of excellence continues today.
             </p>
 
             <p className="text-lg font-light">
-              Over the years, we have had the honor of sweetening countless celebrations, from intimate family gatherings to grand festivals. Our commitment to using only the finest, locally-sourced ingredients and traditional recipes passed down through generations has made us a trusted name for <span className="text-amber-700 font-semibold">over 8000 weddings</span> and countless festivals across the region.
+              Over the years, we have had the honor of supporting countless individuals on their health journey. Our commitment to using only the finest, naturally-sourced ingredients and traditional methods has made us a trusted name for health and wellness across the region.
             </p>
 
             <div className="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-xl border-l-4 border-amber-500">
               <p className="text-lg font-light">
-                Today, under the guidance of <strong className="text-amber-800">Viney Bansal (CEO)</strong> and <strong className="text-amber-800">Rahul Bansal (Managing Director)</strong>, we blend modern management practices with age-old craftsmanship, ensuring every sweet maintains the authenticity and quality that has defined us since 1943.
+                Today, we blend modern management practices with age-old natural wisdom, ensuring every product maintains the authenticity and quality that has defined us.
               </p>
             </div>
           </div>
@@ -134,7 +134,7 @@ const AboutUs = () => {
                 </div>
                 <div className="space-y-2">
                   <h4 className="font-semibold text-amber-200">Address</h4>
-                  <p className="text-amber-100">Delhi wala halwai, Nagori gate, Hisar, haryana, 125001</p>
+                  <p className="text-amber-100">Nexa Grow, Nagori gate, Hisar, haryana, 125001</p>
                 </div>
               </div>
 
@@ -143,7 +143,7 @@ const AboutUs = () => {
                 &ldquo;Taste the Tradition. Experience the Love.&rdquo;
                 </p>
                 <p className="text-amber-100">
-                  Delhi Wala Halwai — Your Sweet Destination Since 1943
+                  Nexa Grow — Your Natural Health Destination
                 </p>
               </div>
             </div>

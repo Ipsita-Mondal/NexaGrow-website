@@ -123,27 +123,27 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
       />
       
       {/* Slider */}
-      <div className={`fixed top-0 left-0 h-full w-80 bg-white z-[95] transform transition-transform duration-300 ease-in-out ${
+      <div className={`fixed top-0 left-0 h-full w-80 bg-green-50/95 backdrop-blur-sm z-[95] transform transition-transform duration-300 ease-in-out ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       } shadow-xl`}>
         
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-orange-100 bg-gradient-to-r from-orange-50 to-white">
+        <div className="flex items-center justify-between p-6 border-b border-green-100 bg-gradient-to-r from-green-50/90 to-white">
           <div className="flex items-center space-x-3">
             <Image
-              src="/delwh.png"
-              alt="Vaishnavi Logo"
+              src="/Nexagrow logo.png"
+              alt="Nexa Grow Logo"
               className="h-8 object-contain"
               width={60}
               height={32}
             />
-            <span className="font-semibold text-gray-800">Menu</span>
+            <span className="font-semibold text-green-800">Menu</span>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg hover:bg-orange-100 transition-colors"
+            className="p-2 rounded-lg hover:bg-green-100/50 transition-colors"
           >
-            <FiX className="h-5 w-5 text-gray-600" />
+            <FiX className="h-5 w-5 text-green-800" />
           </button>
         </div>
 
@@ -152,51 +152,38 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
           <Link 
             href="/" 
             onClick={onClose}
-            className="flex items-center px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 hover:text-orange-600 transition-all font-semibold"
+            className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
           >
             Home
           </Link>
           
-          <Link 
-            href="/collections/sweets" 
-            onClick={onClose}
-            className="flex items-center px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 hover:text-orange-600 transition-all font-semibold"
-          >
-            Sweets
-          </Link>
-          
-          <Link 
-            href="/collections/savouries" 
-            onClick={onClose}
-            className="flex items-center px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 hover:text-orange-600 transition-all font-semibold"
-          >
-            Namkeen
-          </Link>
-          <Link 
-            href="/collections/bhaji" 
-            onClick={onClose}
-            className="flex items-center px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 hover:text-orange-600 transition-all font-semibold"
-          >
-            Bhaji
-          </Link>
-          <Link 
-            href="/collections/sawamani" 
-            onClick={onClose}
-            className="flex items-center px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 hover:text-orange-600 transition-all font-semibold"
-          >
-            Sawamani
-          </Link>
           <Link
             href="/AboutUs"
             onClick={onClose}
-            className="flex items-center px-6 py-4 text-gray-700 hover:bg-gradient-to-r hover:from-orange-50 hover:to-orange-100 hover:text-orange-600 transition-all font-semibold"
+            className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
           >
-            About us
+            About US
+          </Link>
+          
+          <Link 
+            href="/documentation" 
+            onClick={onClose}
+            className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
+          >
+            Documentation
+          </Link>
+          
+          <Link 
+            href="/contact" 
+            onClick={onClose}
+            className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
+          >
+            Contact
           </Link>
         </div>
 
         {/* User Section */}
-        <div className="border-t border-orange-100 mt-4">
+        <div className="border-t border-green-100 mt-4">
           {session ? (
             <div className="py-4">
               {/* Welcome Section */}
@@ -380,76 +367,79 @@ export default function Navbar() {
 
   return (
     <div className="relative">
-      <div className="bg-gradient-to-r from-white via-orange-50/30 to-white shadow-lg border-b border-orange-100 fixed top-0 left-0 right-0 z-40">
-        <div className="flex items-center justify-between px-4 sm:px-8 py-4  mx-auto">
+      {/* Decorative Leaves - Left Edge */}
+      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-24 opacity-20 z-0">
+        <div className="h-full flex items-center">
+          <div className="w-full h-3/4 bg-green-800 rounded-r-full blur-md"></div>
+        </div>
+      </div>
+      
+      {/* Decorative Leaves - Right Edge */}
+      <div className="absolute right-0 top-0 bottom-0 w-16 md:w-24 opacity-20 z-0">
+        <div className="h-full flex items-center justify-end">
+          <div className="w-full h-3/4 bg-green-800 rounded-l-full blur-md"></div>
+        </div>
+      </div>
+
+      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+        {/* Subtle vertical light streaks effect */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute left-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
+          <div className="absolute left-1/2 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
+          <div className="absolute right-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
+        </div>
+        
+        <div className="relative flex items-center justify-between px-4 sm:px-8 py-4 mx-auto max-w-7xl">
           
           {/* Mobile Hamburger Menu - Left Side */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 z-10">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="p-2 rounded-lg hover:bg-orange-100 transition-colors md:hidden"
+              className="p-2 rounded-lg hover:bg-white/20 transition-colors md:hidden"
             >
-              <FiMenu className="h-6 w-6 text-gray-700" />
+              <FiMenu className="h-6 w-6 text-green-800 drop-shadow-sm" />
             </button>
             
             {/* Logo */}
             <Link href="/">
               <Image
-                src="/delwh.png"
-                alt="Vaishnavi Logo"
-                className="h-12 sm:h-16 object-contain cursor-pointer hover:scale-105 transition-transform duration-300"
+                src="/Nexagrow logo.png"
+                alt="Nexa Grow Logo"
+                className="h-12 sm:h-16 object-contain cursor-pointer hover:scale-105 transition-transform duration-300 drop-shadow-sm"
                 width={120}
                 height={64}
               />
             </Link>
           </div>
 
-          {/* Navigation Links - Center (Desktop Only) */}
-          <div className="hidden md:flex items-center space-x-10">
+          {/* Navigation Links - Right Side (Desktop Only) */}
+          <div className="hidden md:flex items-center space-x-8 lg:space-x-10 z-10">
             <Link 
               href="/" 
-              className="text-gray-700 hover:text-orange-600 font-semibold transition-colors relative group text-base py-2 px-3 rounded-lg hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100"
+              className="text-green-800 hover:text-green-900 font-semibold transition-colors text-base py-2 px-3 drop-shadow-sm"
             >
               Home
-              <span className="absolute bottom-0 left-3 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-[calc(100%-24px)] rounded-full"></span>
-            </Link>
-            
-            <Link 
-              href="/collections/sweets" 
-              className="text-gray-700 hover:text-orange-600 font-semibold transition-colors relative group text-base py-2 px-3 rounded-lg hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100"
-            >
-              Sweets
-              <span className="absolute bottom-0 left-3 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-[calc(100%-24px)] rounded-full"></span>
-            </Link>
-            
-            <Link 
-              href="/collections/savouries" 
-              className="text-gray-700 hover:text-orange-600 font-semibold transition-colors relative group text-base py-2 px-3 rounded-lg hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100"
-            >
-              Namkeen
-              <span className="absolute bottom-0 left-3 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-[calc(100%-24px)] rounded-full"></span>
-            </Link>
-            <Link
-              href="/collections/bhaji"
-              className="text-gray-700 hover:text-orange-600 font-semibold transition-colors relative group cursor-pointer text-base py-2 px-3 rounded-lg hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100"
-            >
-              Bhaji
-              <span className="absolute bottom-0 left-3 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-[calc(100%-24px)] rounded-full"></span>
-            </Link>
-             <Link
-              href="/collections/sawamani"
-              className="text-gray-700 hover:text-orange-600 font-semibold transition-colors relative group cursor-pointer text-base py-2 px-3 rounded-lg hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100"
-            >
-              Sawamani
-              <span className="absolute bottom-0 left-3 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-[calc(100%-24px)] rounded-full"></span>
             </Link>
             
             <Link
               href="/AboutUs"
-              className="text-gray-700 hover:text-orange-600 font-semibold transition-colors relative group cursor-pointer text-base py-2 px-3 rounded-lg hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100"
+              className="text-green-800 hover:text-green-900 font-semibold transition-colors cursor-pointer text-base py-2 px-3 drop-shadow-sm"
             >
-              About us
-              <span className="absolute bottom-0 left-3 w-0 h-0.5 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-[calc(100%-24px)] rounded-full"></span>
+              About US
+            </Link>
+            
+            <Link 
+              href="/documentation" 
+              className="text-green-800 hover:text-green-900 font-semibold transition-colors text-base py-2 px-3 drop-shadow-sm"
+            >
+              Documentation
+            </Link>
+            
+            <Link 
+              href="/contact" 
+              className="text-green-800 hover:text-green-900 font-semibold transition-colors text-base py-2 px-3 drop-shadow-sm"
+            >
+              Contact
             </Link>
           </div>
 
@@ -459,22 +449,22 @@ export default function Navbar() {
             <div className="flex items-center space-x-1 sm:space-x-2">
               {/* Search Icon */}
               <div 
-                className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100 cursor-pointer transition-all duration-300 rounded-xl border border-transparent hover:border-orange-200 hover:shadow-lg"
+                className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
                 onClick={() => setShowSearchModal(true)}
               >
-                <FiSearch className="text-lg sm:text-xl text-gray-700 hover:text-orange-600 transition-colors" />
-                <span className="hidden sm:block text-sm font-semibold text-gray-700 hover:text-orange-600 transition-colors whitespace-nowrap">
+                <FiSearch className="text-lg sm:text-xl text-green-800 hover:text-green-900 transition-colors drop-shadow-sm" />
+                <span className="hidden sm:block text-sm font-semibold text-green-800 hover:text-green-900 transition-colors whitespace-nowrap drop-shadow-sm">
                   Search
                 </span>
               </div>
               
               {/* Cart Icon - with login protection */}
               <div 
-                className="flex items-center space-x-1 sm:space-x-2 relative cursor-pointer p-2 sm:p-3 hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100 transition-all duration-300 rounded-xl border border-transparent hover:border-orange-200 hover:shadow-lg" 
+                className="flex items-center space-x-1 sm:space-x-2 relative cursor-pointer p-2 sm:p-3 hover:bg-white/20 transition-all duration-300 rounded-xl" 
                 onClick={toggleCart}
               >
                 <div className="relative">
-                  <FiShoppingBag className="text-lg sm:text-xl text-gray-700 hover:text-orange-600 transition-colors" />
+                  <FiShoppingBag className="text-lg sm:text-xl text-green-800 hover:text-green-900 transition-colors drop-shadow-sm" />
                   {session && totalCartItems > 0 && (
                     <span className="absolute -top-1 -right-1 text-xs bg-gradient-to-r from-orange-500 to-orange-600 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-lg">
                       {totalCartItems}
@@ -486,7 +476,7 @@ export default function Navbar() {
                     </span>
                   )}
                 </div>
-                <span className="hidden sm:block text-sm font-semibold text-gray-700 hover:text-orange-600 transition-colors whitespace-nowrap">
+                <span className="hidden sm:block text-sm font-semibold text-green-800 hover:text-green-900 transition-colors whitespace-nowrap drop-shadow-sm">
                   Cart
                 </span>
               </div>
@@ -494,11 +484,11 @@ export default function Navbar() {
               {/* User Icon with Text and Dropdown (Desktop Only) */}
               <div ref={dropdownRef} className="relative hidden md:block">
                 <div
-                  className="flex items-center space-x-2 p-3 hover:bg-gradient-to-br hover:from-orange-50 hover:to-orange-100 cursor-pointer transition-all duration-300 rounded-xl border border-transparent hover:border-orange-200 hover:shadow-lg"
+                  className="flex items-center space-x-2 p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
                   onClick={() => setShowDropdown(!showDropdown)}
                 >
-                  <FiUser className="text-xl text-gray-700 hover:text-orange-600 transition-colors" />
-                  <span className="text-sm font-semibold text-gray-700 hover:text-orange-600 transition-colors whitespace-nowrap">
+                  <FiUser className="text-xl text-green-800 hover:text-green-900 transition-colors drop-shadow-sm" />
+                  <span className="text-sm font-semibold text-green-800 hover:text-green-900 transition-colors whitespace-nowrap drop-shadow-sm">
                     {session ? 'Account' : 'Sign In'}
                   </span>
                 </div>

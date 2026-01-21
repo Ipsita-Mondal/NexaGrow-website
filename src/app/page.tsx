@@ -3,7 +3,8 @@
 import { useSession } from "next-auth/react";
 import React from "react";
 import Navbar from "@/components/Navbar";
-import Carousel from "../components/Carousel";
+import Hero from "../components/Hero";
+import Benefits from "@/components/Benefits";
 import LatestProduct from "@/components/LatestSweet";
 import PopularProduct from "@/components/PopularProduct";
 import InteractiveMap from '@/components/InteractiveMap';
@@ -20,11 +21,12 @@ export default function Home() {
 
   return (
     <>
-      <div className="bg-gradient-to-br from-pink-50 via-orange-50 to-red-50">
+      <div className="relative">
         <Navbar />
-        <div className="mt-35">
-          <Carousel />
-        </div>
+        <Hero />
+        
+        {/* Benefits Section */}
+        <Benefits />
 
         <section className="max-w-7xl mx-auto px-4 py-8">
           <LatestProduct />
