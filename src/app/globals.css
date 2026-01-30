@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #ff6f61;     /* Coral Red */
+  --secondary: #6c5ce7;   /* Indigo Indigo */
+  --accent: #00cec9;      /* Aqua Cyan */
+}
+
+/* Base styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Text Colors */
+.text-primary {
+  color: var(--primary);
+}
+
+.text-secondary {
+  color: var(--secondary);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+/* Background Colors */
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.bg-secondary {
+  background-color: var(--secondary);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+/* Borders (optional) */
+.border-primary {
+  border: 1px solid var(--primary);
+}
+
+.border-secondary {
+  border: 1px solid var(--secondary);
+}
+
+.border-accent {
+  border: 1px solid var(--accent);
+}
