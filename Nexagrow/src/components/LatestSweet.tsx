@@ -299,7 +299,7 @@ export default function LatestSweet() {
         {(items.filter((p: { type: string }) => p.type === "latest").length > 3 || 
           (items.filter((p: { type: string }) => p.type === "latest").length === 0 && items.length > 3)) && (
           <div className="flex justify-center mt-12">
-            <Link href="/collections/sweets">
+            <Link href="/collections/moringa">
               <button className="text-white px-10 py-4 rounded-xl font-semibold transition-all shadow-lg" style={{ background: 'linear-gradient(to right, var(--leaf-500), var(--leaf-600))' }}>
                 View More Moringa
               </button>

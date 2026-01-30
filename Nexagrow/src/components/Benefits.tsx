@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 
 const CARD_ANIMATIONS = [
@@ -45,7 +45,32 @@ const benefitCards = [
   },
 ];
 
+const MOBILE_BREAKPOINT = 768;
+
 const Benefits = () => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [visibleCardCount, setVisibleCardCount] = useState(0);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      const mobile = typeof window !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT;
+      setIsMobile(mobile);
+      if (!mobile) setVisibleCardCount(6);
+      else setVisibleCardCount(0);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) return;
+    const id = setInterval(() => {
+      setVisibleCardCount((c) => Math.min(c + 1, 6));
+    }, 2000);
+    return () => clearInterval(id);
+  }, [isMobile]);
+
   const getPositionClasses = (position: string) => {
     const positions: { [key: string]: string } = {
       'top-center': 'top-[8%] left-1/2 -translate-x-1/2',
@@ -91,10 +116,12 @@ const Benefits = () => {
 
       {/* 6 Benefit Cards with content - arranged around the center */}
       <div className="relative z-10 w-full h-full">
-        {benefitCards.map((card, index) => (
+        {benefitCards.map((card, index) => {
+          const isVisible = !isMobile || index < visibleCardCount;
+          return (
           <div
             key={index}
-            className={`absolute ${getPositionClasses(card.position)} w-[200px] sm:w-[220px] md:w-[240px]`}
+            className={`absolute ${getPositionClasses(card.position)} w-[200px] sm:w-[220px] md:w-[240px] transition-all duration-500 ease-out md:opacity-100 md:translate-y-0 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
           >
             <div
               className={`${CARD_ANIMATIONS[index]} relative overflow-hidden rounded-2xl bg-white/95 backdrop-blur-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 p-4 pb-6 min-h-[180px] flex flex-col justify-center`}
@@ -112,7 +139,8 @@ const Benefits = () => {
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

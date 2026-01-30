@@ -475,7 +475,7 @@ export default function UPIPayment({
 
           {paymentStep === 'processing' && (
             <div className="text-center py-8">
-              <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto mb-4"></div>
+              <div className="animate-spin rounded-full h-16 w-16 border-b-2 mx-auto mb-4" style={{ borderColor: 'var(--leaf-500)' }}></div>
               <h4 className="text-lg font-semibold text-gray-800 mb-2">Processing Your Order</h4>
               <p className="text-gray-600">Please wait while we confirm your payment...</p>
               <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">

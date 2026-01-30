@@ -228,10 +228,10 @@ export default function ProductPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--leaf-50)' }}>
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading product...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 mx-auto" style={{ borderColor: 'var(--leaf-500)' }}></div>
+          <p className="mt-4 font-medium" style={{ color: 'var(--leaf-700)' }}>Loading product...</p>
         </div>
       </div>
     );
@@ -239,13 +239,14 @@ export default function ProductPage() {
 
   if (error || !product) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--leaf-50)' }}>
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">Product Not Found</h1>
-          <p className="text-gray-600 mb-2">{error || 'The product you are looking for does not exist.'}</p>
+          <h1 className="text-2xl font-bold mb-4" style={{ color: 'var(--leaf-800)' }}>Product Not Found</h1>
+          <p className="mb-2" style={{ color: 'var(--leaf-700)' }}>{error || 'The product you are looking for does not exist.'}</p>
           <Link 
             href="/"
-            className="inline-flex items-center text-orange-600 hover:text-orange-800 transition-colors"
+            className="inline-flex items-center transition-colors"
+            style={{ color: 'var(--leaf-600)' }}
           >
             <ArrowLeft className="h-5 w-5 mr-2" />
             Back to Home
@@ -256,13 +257,14 @@ export default function ProductPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--leaf-50)' }}>
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Back Navigation */}
         <div className="mb-6">
           <Link 
             href="/"
-            className="inline-flex items-center text-orange-600 hover:text-orange-800 transition-colors"
+            className="inline-flex items-center transition-colors"
+            style={{ color: 'var(--leaf-600)' }}
           >
             <ArrowLeft className="h-5 w-5 mr-2" />
             Back to Home
@@ -311,9 +313,8 @@ export default function ProductPage() {
                       <button
                         key={index}
                         onClick={() => setCurrentImageIndex(index)}
-                        className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors ${
-                          currentImageIndex === index ? 'border-orange-500' : 'border-gray-200'
-                        }`}
+                        className="w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors"
+                        style={{ borderColor: currentImageIndex === index ? 'var(--leaf-500)' : 'var(--leaf-200)' }}
                       >
                         <Image
                           src={productImages[index]}
@@ -334,13 +335,10 @@ export default function ProductPage() {
               {/* Product Type Badge */}
               {productType && (
                 <div className="mb-2">
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                    productType === 'namkeen' 
-                      ? 'bg-yellow-100 text-yellow-800' 
-                      : productType === 'bhaji'
-                      ? 'bg-orange-100 text-orange-800'
-                      : 'bg-blue-100 text-blue-800'
-                  }`}>
+                  <span
+                    className="inline-block px-3 py-1 rounded-full text-xs font-medium"
+                    style={{ backgroundColor: 'var(--leaf-100)', color: 'var(--leaf-800)' }}
+                  >
                     {getProductTypeDisplay()}
                   </span>
                 </div>
@@ -354,8 +352,8 @@ export default function ProductPage() {
               {/* Selling Fast Badge - Only for popular products */}
               {isPopular && (
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="text-red-500">⚡</span>
-                  <span className="text-sm text-gray-600">
+                  <span style={{ color: 'var(--leaf-600)' }}>⚡</span>
+                  <span className="text-sm" style={{ color: 'var(--leaf-700)' }}>
                     Selling fast! 10 people have this in their carts.
                   </span>
                 </div>
@@ -370,7 +368,10 @@ export default function ProductPage() {
                   <span className="text-lg text-gray-500 line-through">
                     Rs. {getOriginalPrice()}.00
                   </span>
-                  <span className="bg-red-500 text-white px-2 py-1 rounded text-sm font-medium">
+                  <span
+                    className="text-white px-2 py-1 rounded text-sm font-medium"
+                    style={{ backgroundColor: 'var(--leaf-600)' }}
+                  >
                     {getDiscountPercentage()}% OFF
                   </span>
                 </div>
@@ -393,13 +394,12 @@ export default function ProductPage() {
                         <button
                           key={index}
                           onClick={() => handlePricingChange({ ...pricing, unit: pricing.unit as 'gm' | 'kg' | 'piece' | 'dozen' })}
-                          className={`px-4 py-2 rounded-full border-2 transition-colors ${
-                            selectedPricing && 
-                            selectedPricing.quantity === pricing.quantity && 
-                            selectedPricing.unit === pricing.unit
-                              ? 'bg-orange-100 border-orange-300 text-orange-700'
-                              : 'border-gray-200 text-gray-600 hover:border-gray-300'
-                          }`}
+                          className="px-4 py-2 rounded-full border-2 transition-colors"
+                          style={{
+                            backgroundColor: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-100)' : undefined,
+                            borderColor: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-400)' : 'var(--leaf-200)',
+                            color: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-700)' : 'var(--leaf-700)'
+                          }}
                         >
                           {pricing.quantity} {pricing.unit}
                         </button>
@@ -444,13 +444,12 @@ export default function ProductPage() {
                 <button 
                   onClick={handleAddToCart}
                   disabled={addingToCart || status === "loading"}
-                  className={`w-full py-4 px-6 rounded-xl font-semibold text-lg transition-all duration-200 ${
+                  className={`w-full py-4 px-6 rounded-xl font-semibold text-lg transition-all duration-200 text-white ${
                     addingToCart || status === "loading"
                       ? 'bg-gray-400 cursor-not-allowed'
-                      : status === "unauthenticated"
-                      ? 'bg-yellow-500 hover:bg-yellow-600'
-                      : 'bg-orange-500 hover:bg-orange-600 hover:shadow-lg transform hover:-translate-y-0.5'
-                  } text-white`}
+                      : 'hover:shadow-lg transform hover:-translate-y-0.5'
+                  }`}
+                  style={!(addingToCart || status === "loading") ? { backgroundColor: 'var(--leaf-500)' } : undefined}
                 >
                   {addingToCart 
                     ? 'Adding to Cart...' 
@@ -463,8 +462,8 @@ export default function ProductPage() {
 
               {/* Authentication Status */}
               {status === "unauthenticated" && (
-                <div className="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                  <p className="text-yellow-800 text-sm">
+                <div className="mt-4 p-4 rounded-lg border" style={{ backgroundColor: 'var(--leaf-50)', borderColor: 'var(--leaf-200)' }}>
+                  <p className="text-sm" style={{ color: 'var(--leaf-800)' }}>
                     Please sign in to add items to your cart
                   </p>
                 </div>

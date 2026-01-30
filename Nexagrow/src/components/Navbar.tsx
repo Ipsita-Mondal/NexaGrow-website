@@ -162,7 +162,7 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
             onClick={onClose}
             className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
           >
-            About US
+            About us
           </Link>
           
           <Link 
@@ -403,22 +403,22 @@ export default function Navbar() {
             </button>
             
             {/* NG Logo - Left Side */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300">
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center">
               <Image
                 src="/NG.png"
                 alt="NexaGrow Logo"
-                className="h-14 sm:h-18 md:h-20 lg:h-24 object-contain drop-shadow-md"
-                width={140}
-                height={96}
+                className="h-[5rem] sm:h-[6rem] md:h-[7rem] lg:h-[9rem] object-contain drop-shadow-md"
+                width={260}
+                height={144}
               />
             </Link>
           </div>
 
           {/* Navigation Links - Right Side (Desktop Only) */}
-          <div className="hidden md:flex items-center space-x-8 lg:space-x-10 z-10">
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8 z-10">
             <Link 
               href="/" 
-              className="font-semibold transition-colors text-base py-2 px-3 drop-shadow-md hover:opacity-80"
+              className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
               style={{ color: 'var(--leaf-800)' }}
             >
               Home
@@ -426,7 +426,7 @@ export default function Navbar() {
             
             <Link
               href="/AboutUs"
-              className="font-semibold transition-colors cursor-pointer text-base py-2 px-3 drop-shadow-md hover:opacity-80"
+              className="font-semibold transition-colors cursor-pointer text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
               style={{ color: 'var(--leaf-800)' }}
             >
               About US
@@ -434,7 +434,7 @@ export default function Navbar() {
             
             <Link 
               href="/documentation" 
-              className="font-semibold transition-colors text-base py-2 px-3 drop-shadow-md hover:opacity-80"
+              className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
               style={{ color: 'var(--leaf-800)' }}
             >
               Documentation
@@ -442,7 +442,7 @@ export default function Navbar() {
             
             <Link 
               href="/contact" 
-              className="font-semibold transition-colors text-base py-2 px-3 drop-shadow-md hover:opacity-80"
+              className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
               style={{ color: 'var(--leaf-800)' }}
             >
               Contact
@@ -555,13 +555,13 @@ export default function Navbar() {
               </div>
 
               {/* NexaGrow Logo - Right Side (After Account) */}
-              <Link href="/" className="hidden md:block cursor-pointer hover:scale-105 transition-transform duration-300 ml-4">
+              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-4 items-center">
                 <Image
                   src="/Nexagrow logo.png"
                   alt="NexaGrow Text Logo"
-                  className="h-12 sm:h-16 md:h-18 lg:h-20 object-contain drop-shadow-md"
-                  width={160}
-                  height={80}
+                  className="h-[4.5rem] sm:h-[5.5rem] md:h-[6rem] lg:h-[8rem] object-contain drop-shadow-md"
+                  width={280}
+                  height={128}
                 />
               </Link>
             </div>
@@ -647,7 +647,7 @@ export default function Navbar() {
                     
                     {isLoadingSearch ? (
                       <div className="flex items-center justify-center py-12">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500"></div>
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2" style={{ borderColor: 'var(--leaf-500)' }}></div>
                       </div>
                     ) : searchResults.length > 0 ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

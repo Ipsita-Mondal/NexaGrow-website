@@ -186,7 +186,7 @@ export default function ImprovedCartDrawer({ isOpen, onClose }: CartDrawerProps)
 
   const handleContinueShopping = () => {
     onClose();
-    router.push('/');
+    router.push('/collections/moringa');
   };
 
   const handleCheckout = () => {

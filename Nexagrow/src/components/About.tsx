@@ -90,30 +90,6 @@ const About = () => {
         </div>
       </div>
 
-      {/* Powered by Nature Section */}
-      <div className="bg-white/50 backdrop-blur-sm py-16">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4" style={{ backgroundColor: 'var(--leaf-100)' }}>
-              <Leaf className="w-5 h-5" style={{ color: 'var(--leaf-600)' }} />
-              <span className="font-medium" style={{ color: 'var(--leaf-800)' }}>Powered by Nature</span>
-            </div>
-            <h2 className="text-4xl font-bold text-gray-800 mb-4">Transforming Nature into Nutrition</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              In our pursuit of accessible nutrition, we specialize in transforming raw, organic bounty into
-              convenient, nutrient-dense superfoods. We understand that modern life is fast-paced, but your
-              health shouldn't compromise.
-            </p>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed mt-4">
-              We provide high-potency nutrition that fuels your modern lifestyle. We understand that
-              "processed" has become a bad word—associated with salty, fatty, unhealthy snacks. We are
-              changing that definition. We take fresh, pesticide-free produce and use advanced, minimal
-              processing to lock in nutrients, creating superfoods that are as convenient as they are powerful.
-            </p>
-          </div>
-        </div>
-      </div>
-
       {/* Moringa Section */}
       <div className="max-w-6xl mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -244,7 +220,6 @@ const About = () => {
                 </h4>
                 <p className="text-gray-600 text-sm mb-2">
                   <strong>CIN:</strong> U01111UP2026PTC241871<br />
-                  <strong>PAN:</strong> AALCN2397K
                 </p>
               </div>
             </div>

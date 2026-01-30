@@ -55,7 +55,7 @@ const Hero = () => {
             {/* CTA Button – leaf/stem theme */}
             <div className="pt-4 animate-fade-in-delay-2">
               <Link
-                href="/products"
+                href="/collections/moringa"
                 className="inline-block text-white font-bold py-4 px-8 rounded-full text-lg sm:text-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl animate-pulse-slow"
                 style={{ backgroundColor: 'var(--leaf-600)' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
