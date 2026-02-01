@@ -118,24 +118,6 @@ export default function AddProducts({
             rows={3}
             required
           />
-          
-          <div className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              id="showInLatest"
-              checked={product.type === "latest"}
-              onChange={(e) => {
-                setProduct((prev) => ({
-                  ...prev,
-                  type: e.target.checked ? "latest" : "healthy"
-                }));
-              }}
-              className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-            />
-            <label htmlFor="showInLatest" className="text-sm font-medium text-gray-700">
-              Show in Latest Products section
-            </label>
-          </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">

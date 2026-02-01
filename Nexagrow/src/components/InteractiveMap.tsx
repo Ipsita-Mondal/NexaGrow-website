@@ -7,7 +7,7 @@ const GoogleMapsEmbed = () => {
   const [mapType, setMapType] = useState('roadmap');
   const [zoom, setZoom] = useState(15);
 
-  const googleMapsUrl = "";
+  const googleMapsUrl = "https://www.google.com/maps?q=25.14704,82.239736";
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -124,10 +124,10 @@ const GoogleMapsEmbed = () => {
             )}
           </div>
 
-          {/* Google Maps Embed */}
+          {/* Google Maps Embed - 5e0=roadmap, 5e1=satellite */}
           <iframe
-            key={`${mapType}-${zoom}`}
-            src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3465.2!2d75.7225149!3d29.163054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391232d128591025%3A0x42f0273b025b3432!2sDehli%20Wala%20Halwai!5e${mapType === 'satellite' ? '1' : '0'}!3m2!1sen!2sin!4v1623456789!5m2!1sen!2sin&z=${zoom}&markers=29.163054,75.7225149`}
+            key={mapType}
+            src={`https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3404.7459736776973!2d82.239736!3d25.14704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjXCsDA4JzQ5LjMiTiA4MsKwMTQnMjMuMSJF!5e${mapType === 'satellite' ? '1' : '0'}!3m2!1sen!2sin!4v1769949202263!5m2!1sen!2sin`}
             width="100%"
             height="100%"
             style={{ border: 0, height: 'calc(100vh - 80px)' }}
@@ -135,7 +135,8 @@ const GoogleMapsEmbed = () => {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="w-full h-full"
-          ></iframe>
+            title="NexaGrow Location"
+          />
         </div>
       </div>
     </div>

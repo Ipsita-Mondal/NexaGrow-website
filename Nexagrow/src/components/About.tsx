@@ -10,7 +10,7 @@ const About = () => {
         <div className="absolute inset-0 opacity-20" style={{ background: 'linear-gradient(to right, var(--leaf-500), var(--leaf-400))' }}></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-12 sm:pb-8 md:pt-14 md:pb-10" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
           <div className="text-center" style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-            <div className="flex justify-center mb-0">
+            <div className="flex justify-center mb-4">
               <Image
                 src="/NG.png"
                 alt="NexaGrow"
@@ -20,15 +20,7 @@ const About = () => {
                 priority
               />
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold mb-1 break-words px-2 bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))', color: 'transparent', WebkitBackgroundClip: 'text', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
-              NexaGrow
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto leading-relaxed mt-1 sm:mt-2">
-              At NexaGrow, we believe true wellness is a cycle that starts in the soil and ends in your
-              home. We were founded on a simple yet powerful premise: that the food we eat should
-              heal not just our bodies, but the communities that grow it.
-            </p>
-            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mt-2 font-semibold" style={{ color: 'var(--leaf-700)' }}>
+            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mt-4 font-semibold" style={{ color: 'var(--leaf-700)' }}>
               Our philosophy is simple: If it isn&apos;t chemical-free, it isn&apos;t food.
             </p>
           </div>

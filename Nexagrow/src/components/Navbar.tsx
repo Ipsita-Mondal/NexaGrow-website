@@ -407,7 +407,7 @@ export default function Navbar() {
               <Image
                 src="/NG.png"
                 alt="NexaGrow Logo"
-                className="h-[5rem] sm:h-[6rem] md:h-[7rem] lg:h-[9rem] object-contain drop-shadow-md"
+                className="h-[6.5rem] sm:h-[7rem] md:h-[7.5rem] lg:h-[9rem] object-contain drop-shadow-md"
                 width={260}
                 height={144}
               />
