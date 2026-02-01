@@ -8,9 +8,9 @@ const About = () => {
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 opacity-20" style={{ background: 'linear-gradient(to right, var(--leaf-500), var(--leaf-400))' }}></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-12 sm:pb-8 md:pt-14 md:pb-10" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
           <div className="text-center" style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-            <div className="flex justify-center mb-8">
+            <div className="flex justify-center mb-0">
               <Image
                 src="/NG.png"
                 alt="NexaGrow"
@@ -20,23 +20,23 @@ const About = () => {
                 priority
               />
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 break-words px-2 bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))', color: 'transparent', WebkitBackgroundClip: 'text' }} style={{ wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+            <h1 className="text-5xl md:text-7xl font-bold mb-1 break-words px-2 bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))', color: 'transparent', WebkitBackgroundClip: 'text', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
               NexaGrow
             </h1>
-            <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto leading-relaxed mt-1 sm:mt-2">
               At NexaGrow, we believe true wellness is a cycle that starts in the soil and ends in your
               home. We were founded on a simple yet powerful premise: that the food we eat should
               heal not just our bodies, but the communities that grow it.
             </p>
-            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mt-4 font-semibold" style={{ color: 'var(--leaf-700)' }}>
-              Our philosophy is simple: If it isn't chemical-free, it isn't food.
+            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mt-2 font-semibold" style={{ color: 'var(--leaf-700)' }}>
+              Our philosophy is simple: If it isn&apos;t chemical-free, it isn&apos;t food.
             </p>
           </div>
         </div>
       </div>
 
       {/* Mission Section */}
-      <div className="max-w-6xl mx-auto px-4 py-16">
+      <div className="max-w-6xl mx-auto px-4 py-10 md:py-14">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: 'var(--leaf-100)' }}>
@@ -45,27 +45,23 @@ const About = () => {
             </div>
             <h2 className="text-4xl font-bold text-gray-800">Beyond Organic: A Community-First Approach</h2>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Our mission is to provide you with the freshest organic produce and high-potency natural
-              supplements while ensuring fair wages, better opportunities, and ethical treatment for
-              farmers and livestock alike.
+              Fresh organic produce and high-potency supplements—with fair wages and ethical treatment for farmers and livestock.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              We believe that the highest quality food comes from happy farms. You cannot get healthy
-              produce from an unhealthy ecosystem. That is why our commitment goes beyond the product.
+              Healthy food comes from healthy farms. Our commitment goes beyond the product.
             </p>
             <div className="space-y-3 mt-6">
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: 'var(--leaf-500)' }}></div>
-                <p className="text-lg text-gray-700"><strong>Better Lives:</strong> Higher pay and real opportunities for the farmers who feed us.</p>
+                <p className="text-lg text-gray-700"><strong>Better Lives:</strong> Fair pay and real opportunities for farmers.</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: 'var(--leaf-500)' }}></div>
-                <p className="text-lg text-gray-700"><strong>Ethical Farming:</strong> Livestock and land are treated with respect, creating a harmonious cycle that results in better, safer crops for you.</p>
+                <p className="text-lg text-gray-700"><strong>Ethical Farming:</strong> Respect for livestock and land—better, safer crops for you.</p>
               </div>
             </div>
             <p className="text-lg text-gray-600 leading-relaxed mt-4 italic">
-              When you buy from us, you aren't just choosing health for yourself; you are supporting a
-              system that rewards honest, hard work.
+              When you buy from us, you support a system that rewards honest, hard work.
             </p>
           </div>
           
@@ -173,12 +169,12 @@ const About = () => {
             <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
               <Shield className="w-10 h-10 text-white mx-auto mb-3" />
               <h3 className="text-xl font-bold text-white mb-2">FSSAI Certified</h3>
-              <p className="text-lg opacity-90">10852006000031</p>
+              <p className="text-lg opacity-90"></p>
             </div>
             <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
               <Award className="w-10 h-10 text-white mx-auto mb-3" />
               <h3 className="text-xl font-bold text-white mb-2">GST Registered</h3>
-              <p className="text-lg opacity-90">06EWFPB8259H1ZD</p>
+              <p className="text-lg opacity-90"></p>
             </div>
           </div>
           <p className="mt-8 text-lg leading-relaxed text-white/90">

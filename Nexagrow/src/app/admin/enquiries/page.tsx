@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Eye, Edit, Calendar, User, Package, Filter, Lock, Plus } from 'lucide-react';
+import { Eye, Edit, Calendar, User, Package, Filter, Lock, Plus, X } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { useRouter } from 'next/navigation';
 // Type definitions
@@ -64,7 +64,8 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-     const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
 
   const statusColors: Record<EnquiryStatus, string> = {
     new: 'bg-blue-100 text-blue-800',
@@ -163,14 +164,14 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
   };
 
   const viewEnquiryDetails = (enquiry: Enquiry): void => {
-    alert(`Enquiry Details:\n\nName: ${enquiry.name}\nEmail: ${enquiry.email}\nPhone: +91 ${enquiry.phone}\nProduct: ${enquiry.product}\nQuantity: ${enquiry.quantity}\nBudget: ${enquiry.price}\n\nMessage:\n${enquiry.message}`);
+    setSelectedEnquiry(enquiry);
   };
 
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin mx-auto mb-4" style={{ borderColor: 'var(--leaf-500)', borderTopColor: 'transparent' }}></div>
           <p className="text-gray-600">Loading enquiries...</p>
         </div>
       </div>
@@ -180,7 +181,7 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
   return (
     <>
     <Navbar /> 
-     <div className="min-h-screen bg-gray-50 p-6 mt-24">
+     <div className="min-h-screen p-6 pt-36 sm:pt-40 md:pt-44 pb-12" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -193,7 +194,10 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
 
           <button
             onClick={() => setDrawerOpen(true)}
-            className="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg z-50"
+            className="fixed bottom-6 right-6 text-white p-4 rounded-full shadow-lg z-50 transition-colors"
+            style={{ backgroundColor: 'var(--leaf-600)' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
           >
             <Plus className="w-6 h-6" />
           </button>
@@ -217,7 +221,10 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
                   handleAdmin();
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 <Lock className="w-5 h-5" />
                 Admin Page
@@ -230,25 +237,22 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
                   router.push("/admin/enquiries");
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 Enquiries
-              </button>
-              <button
-                onClick={() => {
-                  router.push("/admin/sawamani");
-                  setDrawerOpen(false);
-                }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
-              >
-                Sawamani Orders
               </button>
               <button
                 onClick={() => {
                   router.push("/admin/orders");
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 All Orders
               </button>
@@ -268,10 +272,10 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <User className="w-6 h-6 text-blue-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <User className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Total Enquiries</p>
@@ -280,10 +284,10 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-yellow-100 rounded-lg">
-                <Package className="w-6 h-6 text-yellow-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Package className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">New Enquiries</p>
@@ -292,10 +296,10 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <Calendar className="w-6 h-6 text-green-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Calendar className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Today</p>
@@ -304,10 +308,10 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <Edit className="w-6 h-6 text-purple-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Edit className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">This Week</p>
@@ -326,7 +330,7 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
               <select
                 value={statusFilter}
                 onChange={(e) => handleFilterChange(e.target.value)}
-                className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-leaf-500 focus:border-transparent"
               >
                 <option value="all">All Status</option>
                 <option value="new">New</option>
@@ -361,8 +365,8 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
                   <tr key={enquiry._id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <div className="h-10 w-10 rounded-full bg-pink-100 flex items-center justify-center">
-                          <User className="h-5 w-5 text-pink-600" />
+                        <div className="h-10 w-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                          <User className="h-5 w-5" style={{ color: 'var(--leaf-600)' }} />
                         </div>
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">{enquiry.name}</div>
@@ -382,7 +386,7 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
                       <select
                         value={enquiry.status}
                         onChange={(e) => handleStatusChange(enquiry._id, e.target.value)}
-                        className={`text-xs font-medium px-2 py-1 rounded-full border-0 focus:ring-2 focus:ring-pink-500 ${statusColors[enquiry.status]}`}
+                        className={`text-xs font-medium px-2 py-1 rounded-full border-0 focus:ring-2 focus:ring-leaf-500 ${statusColors[enquiry.status]}`}
                       >
                         <option value="new">New</option>
                         <option value="in-progress">In Progress</option>
@@ -396,7 +400,10 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
                         onClick={() => viewEnquiryDetails(enquiry)}
-                        className="text-pink-600 hover:text-pink-900 flex items-center gap-1"
+                        className="flex items-center gap-1 transition-colors"
+                        style={{ color: 'var(--leaf-600)' }}
+                        onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--leaf-800)'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--leaf-600)'; }}
                       >
                         <Eye className="w-4 h-4" />
                         View
@@ -435,6 +442,71 @@ export default function AdminEnquiriesPage(): React.JSX.Element {
         </div>
       </div>
     </div>
+
+    {/* Enquiry Details Modal */}
+    {selectedEnquiry && (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div
+          className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+          onClick={() => setSelectedEnquiry(null)}
+          aria-hidden
+        />
+        <div className="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-hidden border-2" style={{ borderColor: 'var(--leaf-200)' }}>
+          <div className="px-6 py-4 border-b flex items-center justify-between" style={{ backgroundColor: 'var(--leaf-50)', borderColor: 'var(--leaf-200)' }}>
+            <h3 className="text-lg font-semibold" style={{ color: 'var(--leaf-800)' }}>Enquiry Details</h3>
+            <button
+              onClick={() => setSelectedEnquiry(null)}
+              className="p-2 rounded-lg transition-colors hover:bg-white/80"
+              style={{ color: 'var(--leaf-700)' }}
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="p-6 overflow-y-auto max-h-[calc(90vh-140px)] space-y-4">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'var(--leaf-600)' }}>Name</p>
+              <p className="text-gray-900 font-medium">{selectedEnquiry.name}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'var(--leaf-600)' }}>Email</p>
+              <p className="text-gray-900">{selectedEnquiry.email}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'var(--leaf-600)' }}>Phone</p>
+              <p className="text-gray-900">+91 {selectedEnquiry.phone}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'var(--leaf-600)' }}>Product</p>
+              <p className="text-gray-900">{selectedEnquiry.product}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'var(--leaf-600)' }}>Quantity</p>
+              <p className="text-gray-900">{selectedEnquiry.quantity || 'Not specified'}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'var(--leaf-600)' }}>Budget</p>
+              <p className="text-gray-900">{selectedEnquiry.price || 'Not specified'}</p>
+            </div>
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide mb-1" style={{ color: 'var(--leaf-600)' }}>Message</p>
+              <p className="text-gray-900 whitespace-pre-wrap">{selectedEnquiry.message || '—'}</p>
+            </div>
+          </div>
+          <div className="px-6 py-4 border-t flex justify-end" style={{ borderColor: 'var(--leaf-200)' }}>
+            <button
+              onClick={() => setSelectedEnquiry(null)}
+              className="px-6 py-2.5 rounded-xl font-semibold text-white transition-colors"
+              style={{ backgroundColor: 'var(--leaf-600)' }}
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
     </>
 
   );

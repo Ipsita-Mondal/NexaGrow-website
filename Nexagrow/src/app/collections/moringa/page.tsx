@@ -137,19 +137,13 @@ export default function MoringaCollection() {
 
   return (
     <div className="min-h-screen mt-16 py-12 pt-24 relative" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 5 Q55 25 40 45 Q25 25 40 5' fill='%23547238'/%3E%3Cpath d='M40 35 Q52 48 40 72 Q28 48 40 35' fill='%23547238'/%3E%3C/svg%3E")`,
-        }}
-      />
       <Navbar />
       <div className="py-12 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center mb-8" />
 
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4" style={{ color: 'var(--leaf-800)' }}>Moringa</h2>
+            <h2 className="text-4xl font-bold mb-4" style={{ color: 'var(--leaf-800)' }}>Moringa Products</h2>
             <p className="text-lg mb-4" style={{ color: 'var(--leaf-700)' }}>Discover our range of pure, organic moringa products</p>
             <div className="w-24 h-1 mx-auto rounded-full" style={{ backgroundColor: 'var(--leaf-500)' }} />
           </div>
@@ -167,8 +161,8 @@ export default function MoringaCollection() {
               <p style={{ color: 'var(--leaf-600)' }}>Check back later for new arrivals.</p>
             </div>
           ) : (
-            <div className="flex justify-center">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-8xl">
+            <div className="flex justify-center -mx-4 px-4 md:mx-0 md:px-0">
+              <div className="flex gap-6 overflow-x-auto pb-2 flex-nowrap md:overflow-visible md:flex-wrap md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-8 max-w-8xl w-full scroll-smooth" style={{ WebkitOverflowScrolling: 'touch' }}>
                 {items.map((item, index) => {
                   const itemId = item._id || '';
                   const selected = selectedPricing[itemId];
@@ -178,7 +172,7 @@ export default function MoringaCollection() {
                   return (
                     <div
                       key={item._id || Math.random()}
-                      className="block"
+                      className="flex-shrink-0 w-[280px] sm:w-[300px] md:w-auto md:min-w-0 block"
                     >
                       <div
                         className="bg-white rounded-2xl shadow-lg overflow-visible hover:shadow-2xl transition-all duration-300 border-2 transform hover:-translate-y-1 cursor-pointer relative"

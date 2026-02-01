@@ -1,10 +1,9 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { ArrowLeft, Copy, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Copy, CheckCircle, Smartphone, AlertCircle, Clock, Loader2 } from 'lucide-react';
 import { CartItem } from '@/hooks/useCart';
 import Image from 'next/image';
-import QRCode from 'qrcode';
 import axios from 'axios';
 
 interface UPIPaymentProps {
@@ -41,7 +40,8 @@ export default function UPIPayment({
   const [paymentStep, setPaymentStep] = useState<'payment' | 'confirmation' | 'processing' | 'success'>('payment');
   const [customerUpiId, setCustomerUpiId] = useState('');
   const [transactionId, setTransactionId] = useState('');
-  const [qrCodeDataUrl, setQrCodeDataUrl] = useState('');
+  const [showAlertModal, setShowAlertModal] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
 
   // Debug props on component mount
   useEffect(() => {
@@ -58,8 +58,8 @@ export default function UPIPayment({
     });
   }, [userEmail, shippingAddress, cartItems, totals]);
 
-  // ⚠️ CHANGE THESE VALUES TO YOUR BUSINESS DETAILS
-  const businessUpiId = 'q305666833@ybl'; // Replace with your actual UPI ID
+  // ⚠️ Business UPI payment details
+  const businessUpiId = '7011218400@pthdfccahngae';
   const businessName = 'NexaGrow'; // Replace with your business name
   const transactionNote = 'Order Payment from Website'; // Optional: Add transaction note
   
@@ -75,32 +75,10 @@ export default function UPIPayment({
     });
   }, [totals, calculatedTotals]);
 
-  // Generate UPI payment URL
+  // Generate UPI payment URL (for "Open in UPI App" button)
   const generateUPIUrl = useCallback(() => {
     return `upi://pay?pa=${businessUpiId}&pn=${encodeURIComponent(businessName)}&am=${calculatedTotals.totalAmount.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
   }, [businessUpiId, businessName, calculatedTotals.totalAmount, transactionNote]);
-  
-  // Generate QR Code
-  useEffect(() => {
-    const generateQRCode = async () => {
-      try {
-        const upiUrl = generateUPIUrl();
-        const qrDataUrl = await QRCode.toDataURL(upiUrl, {
-          width: 300,
-          margin: 2,
-          color: {
-            dark: '#000000',
-            light: '#FFFFFF'
-          }
-        });
-        setQrCodeDataUrl(qrDataUrl);
-      } catch (error) {
-        console.error('Error generating QR code:', error);
-      }
-    };
-
-    generateQRCode();
-  }, [generateUPIUrl]);
 
   // ✅ CLEAR CART FUNCTION
   const clearCart = async () => {
@@ -127,23 +105,27 @@ export default function UPIPayment({
   // Copy functions
   const copyUpiId = () => {
     navigator.clipboard.writeText(businessUpiId);
-    alert('UPI ID copied to clipboard!');
+    setAlertMessage('UPI ID copied to clipboard!');
+    setShowAlertModal(true);
   };
 
   const copyAmount = () => {
     navigator.clipboard.writeText(calculatedTotals.totalAmount.toFixed(2));
-    alert('Amount copied to clipboard!');
+    setAlertMessage('Amount copied to clipboard!');
+    setShowAlertModal(true);
   };
 
   const copyUPIUrl = () => {
     const upiUrl = generateUPIUrl();
     navigator.clipboard.writeText(upiUrl);
-    alert('UPI payment link copied to clipboard!');
+    setAlertMessage('UPI payment link copied to clipboard!');
+    setShowAlertModal(true);
   };
 
   const handlePaymentMade = () => {
     if (!customerUpiId.trim()) {
-      alert('Please enter your UPI ID for verification');
+      setAlertMessage('Please enter your UPI ID for verification');
+      setShowAlertModal(true);
       return;
     }
     setPaymentStep('confirmation');
@@ -151,7 +133,8 @@ export default function UPIPayment({
 
   const confirmPayment = async () => {
     if (!transactionId.trim()) {
-      alert('Please enter the transaction ID');
+      setAlertMessage('Please enter the transaction ID');
+      setShowAlertModal(true);
       return;
     }
     setPaymentStep('processing');
@@ -245,21 +228,21 @@ export default function UPIPayment({
         });
         
         if (error.response?.data?.error) {
-          alert('Failed to place order: ' + error.response.data.error);
+          setAlertMessage('Failed to place order: ' + error.response.data.error);
         } else if (error.response?.status === 401) {
-          alert('Authentication failed. Please sign in again.');
+          setAlertMessage('Authentication failed. Please sign in again.');
         } else if (error.response?.status === 400) {
-          alert('Invalid order data. Please check your details and try again.');
+          setAlertMessage('Invalid order data. Please check your details and try again.');
         } else if (error.code === 'ECONNABORTED') {
-          alert('Request timed out. Please check your connection and try again.');
+          setAlertMessage('Request timed out. Please check your connection and try again.');
         } else {
-          alert('Failed to place order: ' + (error.message || 'Network error'));
+          setAlertMessage('Failed to place order: ' + (error.message || 'Network error'));
         }
       } else {
         console.error('🔍 Non-Axios Error:', error);
-        alert('Failed to place order: ' + (error instanceof Error ? error.message : 'Unknown error'));
+        setAlertMessage('Failed to place order: ' + (error instanceof Error ? error.message : 'Unknown error'));
       }
-      
+      setShowAlertModal(true);
       setPaymentStep('confirmation'); // Go back to confirmation step
     }
   };
@@ -272,6 +255,7 @@ export default function UPIPayment({
 
   const openUPIApp = () => {
     const upiUrl = generateUPIUrl();
+    // Standard UPI scheme – opens device's default UPI handler (GPay, PhonePe, Paytm, etc.)
     window.location.href = upiUrl;
   };
 
@@ -299,38 +283,43 @@ export default function UPIPayment({
               <div className="text-center bg-gray-50 rounded-lg p-6">
                 <h4 className="font-medium text-gray-800 mb-4">Scan QR Code to Pay</h4>
                 <div className="bg-white p-4 rounded-lg inline-block shadow-sm">
-                  {qrCodeDataUrl ? (
-                    <Image
-                      src={qrCodeDataUrl}
-                      alt="UPI QR Code"
-                      width={300}
-                      height={300}
-                      className="mx-auto"
-                    />
-                  ) : (
-                    <div className="bg-gray-200 w-72 h-72 flex items-center justify-center text-gray-500">
-                      Generating QR Code...
-                    </div>
-                  )}
+                  <Image
+                    src="/upi-qr.png"
+                    alt="UPI QR Code - Scan to pay"
+                    width={300}
+                    height={300}
+                    className="mx-auto"
+                  />
                 </div>
                 <p className="text-sm text-gray-600 mt-3 mb-4">
-                  Open any UPI app and scan this QR code
+                  Open any UPI app (GPay, PhonePe, Paytm, etc.) and scan this QR code. Enter amount ₹{calculatedTotals.totalAmount.toFixed(2)} when prompted.
                 </p>
                 
                 {/* Mobile-friendly UPI app buttons */}
                 <div className="space-y-2">
                   <button
                     onClick={openUPIApp}
-                    className="w-full bg-purple-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-purple-700 transition-colors"
+                    className="w-full text-white py-3 px-4 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
+                    style={{ backgroundColor: 'var(--leaf-600)' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
                   >
-                    Open in UPI App 📱
+                    <Smartphone className="w-5 h-5" />
+                    Open in UPI App
                   </button>
                   <button
                     onClick={copyUPIUrl}
-                    className="w-full bg-gray-600 text-white py-2 px-4 rounded-lg text-sm hover:bg-gray-700 transition-colors"
+                    className="w-full text-white py-2 px-4 rounded-lg text-sm transition-colors flex items-center justify-center gap-2"
+                    style={{ backgroundColor: 'var(--leaf-700)' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-800)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
                   >
+                    <Copy className="w-4 h-4" />
                     Copy Payment Link
                   </button>
+                  <p className="text-xs text-gray-500 mt-2">
+                    Opens your device&apos;s default UPI app. If WhatsApp opens, set GPay/PhonePe/Paytm as default in your device settings.
+                  </p>
                 </div>
               </div>
 
@@ -404,9 +393,13 @@ export default function UPIPayment({
               <button
                 onClick={handlePaymentMade}
                 disabled={!customerUpiId.trim()}
-                className="w-full bg-green-600 text-white py-4 px-6 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                className="w-full text-white py-4 px-6 rounded-lg text-lg font-semibold transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = 'var(--leaf-700)'); }}
+                onMouseLeave={(e) => { !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = 'var(--leaf-600)'); }}
               >
-                I have made the payment ✓
+                <CheckCircle className="w-5 h-5" />
+                I have made the payment
               </button>
             </div>
           )}
@@ -564,8 +557,8 @@ export default function UPIPayment({
               </span>
             </div>
             {calculatedTotals.subtotal >= 1000 && calculatedTotals.shippingCost === 0 && (
-              <div className="text-xs text-green-600">
-                🎉 You saved ₹59 on shipping!
+              <div className="text-xs" style={{ color: 'var(--leaf-600)' }}>
+                You saved ₹59 on shipping!
               </div>
             )}
             {calculatedTotals.subtotal < 1000 && (
@@ -603,7 +596,10 @@ export default function UPIPayment({
 
           {paymentStep === 'confirmation' && (
             <div className="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <h4 className="font-medium text-yellow-800 mb-2">⏳ Waiting for Confirmation</h4>
+              <h4 className="font-medium text-yellow-800 mb-2 flex items-center gap-2">
+                <Clock className="w-4 h-4" />
+                Waiting for Confirmation
+              </h4>
               <p className="text-xs text-yellow-700">
                 Please enter your transaction ID above to complete your order.
               </p>
@@ -612,7 +608,10 @@ export default function UPIPayment({
 
           {paymentStep === 'processing' && (
             <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-              <h4 className="font-medium text-blue-800 mb-2">🔄 Processing Order</h4>
+              <h4 className="font-medium text-blue-800 mb-2 flex items-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Processing Order
+              </h4>
               <p className="text-xs text-blue-700">
                 Your payment is being verified and order is being created.
               </p>
@@ -621,7 +620,10 @@ export default function UPIPayment({
 
           {paymentStep === 'success' && (
             <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
-              <h4 className="font-medium text-green-800 mb-2">✅ Order Confirmed</h4>
+              <h4 className="font-medium text-green-800 mb-2 flex items-center gap-2">
+                <CheckCircle className="w-4 h-4" />
+                Order Confirmed
+              </h4>
               <p className="text-xs text-green-700">
                 Your shopping cart has been cleared and your order is confirmed.
               </p>
@@ -629,6 +631,39 @@ export default function UPIPayment({
           )}
         </div>
       </div>
+
+      {/* Alert Modal – themed pop-up */}
+      {showAlertModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowAlertModal(false)}
+            aria-hidden
+          />
+          <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full border-2 overflow-hidden" style={{ borderColor: 'var(--leaf-200)' }}>
+            <div className="px-6 py-4 border-b flex items-center gap-3" style={{ backgroundColor: 'var(--leaf-50)', borderColor: 'var(--leaf-200)' }}>
+              <div className="p-2 rounded-xl" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <AlertCircle className="w-5 h-5" style={{ color: 'var(--leaf-600)' }} />
+              </div>
+              <h3 className="text-lg font-semibold" style={{ color: 'var(--leaf-800)' }}>Notice</h3>
+            </div>
+            <div className="p-6">
+              <p className="text-gray-700 leading-relaxed">{alertMessage}</p>
+            </div>
+            <div className="px-6 py-4 border-t flex justify-end" style={{ borderColor: 'var(--leaf-200)' }}>
+              <button
+                onClick={() => setShowAlertModal(false)}
+                className="px-6 py-2.5 rounded-xl font-semibold text-white transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

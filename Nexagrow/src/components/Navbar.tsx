@@ -414,45 +414,45 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Navigation Links - Right Side (Desktop Only) */}
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8 z-10">
-            <Link 
-              href="/" 
-              className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
-              style={{ color: 'var(--leaf-800)' }}
-            >
-              Home
-            </Link>
-            
-            <Link
-              href="/AboutUs"
-              className="font-semibold transition-colors cursor-pointer text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
-              style={{ color: 'var(--leaf-800)' }}
-            >
-              About US
-            </Link>
-            
-            <Link 
-              href="/documentation" 
-              className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
-              style={{ color: 'var(--leaf-800)' }}
-            >
-              Documentation
-            </Link>
-            
-            <Link 
-              href="/contact" 
-              className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
-              style={{ color: 'var(--leaf-800)' }}
-            >
-              Contact
-            </Link>
-          </div>
+          {/* Right side: nav links + actions + logo (grouped so Contact/Search sit further right) */}
+          <div className="flex flex-1 justify-end items-center gap-10 lg:gap-14 ml-4 z-10">
+            {/* Navigation Links (Desktop Only) */}
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
+              <Link 
+                href="/" 
+                className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
+                style={{ color: 'var(--leaf-800)' }}
+              >
+                Home
+              </Link>
+              
+              <Link
+                href="/AboutUs"
+                className="font-semibold transition-colors cursor-pointer text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
+                style={{ color: 'var(--leaf-800)' }}
+              >
+                About US
+              </Link>
+              
+              <Link 
+                href="/documentation" 
+                className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
+                style={{ color: 'var(--leaf-800)' }}
+              >
+                Documentation
+              </Link>
+              
+              <Link 
+                href="/contact" 
+                className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
+                style={{ color: 'var(--leaf-800)' }}
+              >
+                Contact
+              </Link>
+            </div>
 
-          {/* Right Side - Icons */}
-          <div className="flex justify-end items-center space-x-1 sm:space-x-2">
             {/* Icons Section */}
-            <div className="flex items-center space-x-1 sm:space-x-2">
+            <div className="flex items-center space-x-4 sm:space-x-6">
               {/* Search Icon */}
               <div 
                 className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
@@ -555,7 +555,7 @@ export default function Navbar() {
               </div>
 
               {/* NexaGrow Logo - Right Side (After Account) */}
-              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-4 items-center">
+              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-8 items-center">
                 <Image
                   src="/Nexagrow logo.png"
                   alt="NexaGrow Text Logo"
@@ -591,20 +591,21 @@ export default function Navbar() {
           <div className="flex flex-col h-full">
             
             {/* Search Header */}
-            <div className="flex items-center justify-center py-6 sm:py-8 border-b border-orange-200 bg-gradient-to-r from-orange-50/50 to-white">
+            <div className="flex items-center justify-center py-6 sm:py-8 border-b rounded-2xl" style={{ borderColor: 'var(--leaf-200)', background: 'linear-gradient(to right, var(--leaf-50), #fff)' }}>
               <div className="w-full max-w-2xl px-4">
-                <h2 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-6">
+                <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6" style={{ color: 'var(--leaf-800)' }}>
                   Search our site
                 </h2>
                 
                 {/* Search Input */}
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <FiSearch className="h-5 w-5 text-orange-400" />
+                    <FiSearch className="h-5 w-5" style={{ color: 'var(--leaf-500)' }} />
                   </div>
                   <input
                     type="text"
-                    className="block w-full pl-12 pr-12 py-3 sm:py-4 text-base sm:text-lg border-2 border-orange-200 rounded-2xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none bg-gradient-to-r from-white to-orange-50/30 shadow-lg"
+                    className="block w-full pl-12 pr-12 py-3 sm:py-4 text-base sm:text-lg border-2 rounded-2xl outline-none shadow-lg focus:ring-2 focus:ring-[var(--leaf-500)] focus:border-[var(--leaf-500)]"
+                    style={{ borderColor: 'var(--leaf-200)', background: 'linear-gradient(to right, #fff, var(--leaf-50))' }}
                     placeholder="Search for products..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -615,7 +616,7 @@ export default function Navbar() {
                       onClick={() => setSearchQuery("")}
                       className="absolute inset-y-0 right-0 pr-4 flex items-center"
                     >
-                      <FiX className="h-5 w-5 text-orange-400 hover:text-orange-600" />
+                      <FiX className="h-5 w-5" style={{ color: 'var(--leaf-500)' }} />
                     </button>
                   )}
                 </div>
@@ -624,14 +625,15 @@ export default function Navbar() {
               {/* Close Button */}
               <button
                 onClick={closeSearchModal}
-                className="absolute top-4 right-4 p-2 rounded-xl hover:bg-orange-100 transition-colors"
+                className="absolute top-4 right-4 p-2 rounded-xl transition-colors"
+                style={{ color: 'var(--leaf-800)' }}
               >
-                <FiX className="h-6 w-6 text-gray-600" />
+                <FiX className="h-6 w-6" />
               </button>
             </div>
 
             {/* Search Results */}
-            <div className="flex-1 overflow-y-auto bg-gradient-to-br from-white to-orange-50/20">
+            <div className="flex-1 overflow-y-auto" style={{ background: 'linear-gradient(to bottom, #fff, var(--leaf-50))' }}>
               <div className="max-w-4xl mx-auto px-4 py-8">
                 
                 {searchQuery && (
@@ -639,7 +641,7 @@ export default function Navbar() {
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-lg font-bold text-gray-800">Products</h3>
                       {searchResults.length > 0 && (
-                        <button className="text-sm text-orange-600 hover:text-orange-800 font-semibold flex items-center">
+                        <button className="text-sm font-semibold flex items-center" style={{ color: 'var(--leaf-600)' }}>
                           View all →
                         </button>
                       )}
@@ -654,11 +656,12 @@ export default function Navbar() {
                         {searchResults.map((product: SearchProduct) => (
                           <div
                             key={product._id || Math.random()}
-                            className="bg-white rounded-2xl border-2 border-orange-100 hover:shadow-2xl hover:border-orange-300 transition-all duration-300 cursor-pointer group overflow-hidden"
+                            className="bg-white rounded-2xl border-2 hover:shadow-2xl transition-all duration-300 cursor-pointer group overflow-hidden"
+                            style={{ borderColor: 'var(--leaf-200)' }}
                             onClick={() => handleProductClick(product)}
                           >
                             {/* Product Image */}
-                            <div className="aspect-square overflow-hidden bg-gradient-to-br from-orange-50 to-orange-100 relative">
+                            <div className="aspect-square overflow-hidden relative" style={{ background: 'linear-gradient(to bottom right, var(--leaf-50), var(--leaf-100))' }}>
                               {product.image ? (
                                 <Image
                                   src={product.image}
@@ -668,22 +671,22 @@ export default function Navbar() {
                                   className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-orange-100 to-orange-200">
-                                  <span className="text-orange-400 text-sm font-semibold">No Image</span>
+                                <div className="w-full h-full flex items-center justify-center" style={{ background: 'linear-gradient(to bottom right, var(--leaf-100), var(--leaf-200))' }}>
+                                  <span className="text-sm font-semibold" style={{ color: 'var(--leaf-500)' }}>No Image</span>
                                 </div>
                               )}
                             </div>
                             
                             {/* Product Details */}
-                            <div className="p-4 bg-gradient-to-br from-white to-orange-50/30">
-                              <h4 className="font-bold text-gray-800 mb-2 line-clamp-2">
+                            <div className="p-4" style={{ background: 'linear-gradient(to bottom, #fff, var(--leaf-50))' }}>
+                              <h4 className="font-bold mb-2 line-clamp-2" style={{ color: 'var(--leaf-800)' }}>
                                 {product.name}
                               </h4>
                               <div className="flex items-center space-x-2">
                                 <span className="text-sm text-gray-500 line-through">
                                   Rs. {(getPriceDisplay(product) * 1.2).toFixed(2)}
                                 </span>
-                                <span className="font-bold text-orange-600">
+                                <span className="font-bold" style={{ color: 'var(--leaf-600)' }}>
                                   From Rs. {getPriceDisplay(product)}
                                 </span>
                               </div>
@@ -703,8 +706,8 @@ export default function Navbar() {
 
                 {!searchQuery && (
                   <div className="text-center py-20">
-                    <div className="bg-gradient-to-br from-orange-100 to-orange-200 p-6 rounded-2xl inline-block mb-4">
-                      <FiSearch className="h-16 w-16 text-orange-500 mx-auto" />
+                    <div className="p-6 rounded-2xl inline-block mb-4" style={{ background: 'linear-gradient(to bottom right, var(--leaf-100), var(--leaf-200))' }}>
+                      <FiSearch className="h-16 w-16 mx-auto" style={{ color: 'var(--leaf-500)' }} />
                     </div>
                     <p className="text-gray-500 text-lg font-semibold">
                       Start typing to search for products...

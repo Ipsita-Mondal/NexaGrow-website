@@ -304,13 +304,7 @@ export function EnquiryForm() {
           {/* Left Side - Image and Info */}
           <div className="space-y-6">
             <div className="relative overflow-hidden rounded-2xl shadow-xl">
-              <div className="h-96 flex items-center justify-center" style={{ background: 'linear-gradient(to bottom right, var(--leaf-300), var(--leaf-400), var(--stem-light))' }}>
-                <div className="text-center text-white">
-                  <Leaf className="w-24 h-24 mx-auto mb-4 opacity-90" />
-                  <h3 className="text-2xl font-semibold mb-2">Organic Products & Supplements</h3>
-                  <p className="text-lg opacity-90">Chemical-free, community-first</p>
-                </div>
-              </div>
+              <div className="h-96 flex items-center justify-center" style={{ background: 'linear-gradient(to bottom right, var(--leaf-300), var(--leaf-400), var(--stem-light))' }} />
               <div className="absolute inset-0">
                 <Image
                   src="/Nexagrow logo.png"

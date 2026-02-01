@@ -4,11 +4,11 @@ import React from 'react'
 
 function AdminOrdersPag() {
   return (
-    <div>
+    <div className="min-h-screen" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
       <Navbar />
-      <section className='mt-24'>
+      <section className="pt-36 sm:pt-40 md:pt-44 pb-12">
         <AdminOrders />
-        </section>
+      </section>
     </div>
   )
 }

@@ -6,18 +6,18 @@ import Navbar from '@/components/Navbar';
 
 export default function DocumentationPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
+    <div className="min-h-screen" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
       <Navbar />
       
-      <div className="max-w-6xl mx-auto px-4 pt-24 pb-12">
+      <div className="max-w-6xl mx-auto px-4 pt-36 sm:pt-40 md:pt-44 pb-12">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
-            <Book className="w-8 h-8 text-green-600" />
-            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+            <Book className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
+            <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))', WebkitBackgroundClip: 'text' }}>
               Documentation
             </h1>
-            <Book className="w-8 h-8 text-green-600" />
+            <Book className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
           </div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Learn more about NexaGrow, our mission, products, and commitment to organic wellness.
@@ -27,19 +27,19 @@ export default function DocumentationPage() {
         {/* About NexaGrow */}
         <section className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <Sprout className="w-8 h-8 text-green-600" />
+            <Sprout className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
             <h2 className="text-3xl font-bold text-gray-800">About NexaGrow</h2>
           </div>
           <div className="space-y-4 text-gray-700 leading-relaxed">
             <p className="text-lg">
-              <strong className="text-green-700">Nourishing You, Empowering Them</strong>
+              <strong style={{ color: 'var(--leaf-700)' }}>Nourishing You, Empowering Them</strong>
             </p>
             <p>
               At NexaGrow, we believe true wellness is a cycle that starts in the soil and ends in your
               home. We were founded on a simple yet powerful premise: that the food we eat should
               heal not just our bodies, but the communities that grow it.
             </p>
-            <p className="text-lg font-semibold text-green-700">
+            <p className="text-lg font-semibold" style={{ color: 'var(--leaf-700)' }}>
               Our philosophy is simple: If it isn't chemical-free, it isn't food.
             </p>
           </div>
@@ -48,7 +48,7 @@ export default function DocumentationPage() {
         {/* Mission */}
         <section className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <Heart className="w-8 h-8 text-green-600" />
+            <Heart className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
             <h2 className="text-3xl font-bold text-gray-800">Our Mission</h2>
           </div>
           <div className="space-y-4 text-gray-700 leading-relaxed">
@@ -57,7 +57,7 @@ export default function DocumentationPage() {
               supplements while ensuring fair wages, better opportunities, and ethical treatment for
               farmers and livestock alike.
             </p>
-            <div className="bg-green-50 rounded-lg p-6 mt-6">
+            <div className="rounded-lg p-6 mt-6" style={{ backgroundColor: 'var(--leaf-50)' }}>
               <h3 className="text-xl font-bold text-gray-800 mb-4">Beyond Organic: A Community-First Approach</h3>
               <p className="mb-4">
                 We believe that the highest quality food comes from happy farms. You cannot get healthy
@@ -79,7 +79,7 @@ export default function DocumentationPage() {
         {/* Products */}
         <section className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <Package className="w-8 h-8 text-green-600" />
+            <Package className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
             <h2 className="text-3xl font-bold text-gray-800">Our Products</h2>
           </div>
           <div className="space-y-4 text-gray-700 leading-relaxed">
@@ -101,7 +101,7 @@ export default function DocumentationPage() {
         {/* Moringa */}
         <section className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <Leaf className="w-8 h-8 text-green-600" />
+            <Leaf className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
             <h2 className="text-3xl font-bold text-gray-800">Introducing the Miracle of Moringa</h2>
           </div>
           <div className="space-y-4 text-gray-700 leading-relaxed">
@@ -125,20 +125,20 @@ export default function DocumentationPage() {
         {/* Certifications */}
         <section className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <Shield className="w-8 h-8 text-green-600" />
+            <Shield className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
             <h2 className="text-3xl font-bold text-gray-800">Certifications & Compliance</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-green-50 rounded-lg p-6">
-              <Award className="w-10 h-10 text-green-600 mb-3" />
+            <div className="rounded-lg p-6" style={{ backgroundColor: 'var(--leaf-50)' }}>
+              <Award className="w-10 h-10 mb-3" style={{ color: 'var(--leaf-600)' }} />
               <h3 className="text-xl font-bold text-gray-800 mb-2">FSSAI Certified</h3>
               <p className="text-gray-600">10852006000031</p>
               <p className="text-sm text-gray-500 mt-2">
                 All our products meet the highest standards of food safety and quality.
               </p>
             </div>
-            <div className="bg-green-50 rounded-lg p-6">
-              <Shield className="w-10 h-10 text-green-600 mb-3" />
+            <div className="rounded-lg p-6" style={{ backgroundColor: 'var(--leaf-50)' }}>
+              <Shield className="w-10 h-10 mb-3" style={{ color: 'var(--leaf-600)' }} />
               <h3 className="text-xl font-bold text-gray-800 mb-2">GST Registered</h3>
               <p className="text-gray-600">06EWFPB8259H1ZD</p>
               <p className="text-sm text-gray-500 mt-2">
@@ -151,7 +151,7 @@ export default function DocumentationPage() {
         {/* Company Information */}
         <section className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <Users className="w-8 h-8 text-green-600" />
+            <Users className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
             <h2 className="text-3xl font-bold text-gray-800">Company Information</h2>
           </div>
           <div className="space-y-4 text-gray-700">
@@ -181,14 +181,17 @@ export default function DocumentationPage() {
         </section>
 
         {/* Contact CTA */}
-        <section className="bg-gradient-to-r from-green-600 to-emerald-600 rounded-2xl p-8 text-white text-center">
+        <section className="rounded-2xl p-8 text-white text-center" style={{ background: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))' }}>
           <h2 className="text-3xl font-bold mb-4">Ready to Experience True Wellness?</h2>
-          <p className="text-green-100 mb-6 text-lg">
+          <p className="mb-6 text-lg opacity-90" style={{ color: 'var(--leaf-100)' }}>
             Join thousands of families who have made us part of their wellness journey.
           </p>
           <a
             href="/contact"
-            className="inline-block bg-white text-green-600 font-bold py-3 px-8 rounded-lg hover:bg-green-50 transition-colors"
+            className="inline-block bg-white font-bold py-3 px-8 rounded-lg transition-colors"
+            style={{ color: 'var(--leaf-600)' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-50)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'white'; }}
           >
             Contact Us Today
           </a>

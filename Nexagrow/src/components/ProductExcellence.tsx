@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { MessageCircle } from 'lucide-react';
 
 const features = [
   '100% Natural',
@@ -13,81 +15,115 @@ const features = [
 
 export default function ProductExcellence() {
   return (
-    <section className="relative w-full overflow-hidden py-16 md:py-24 bg-cream" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
-      {/* Subtle leaf pattern background */}
-      <div
-        className="absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q45 20 30 35 Q15 20 30 5' fill='%23547238'/%3E%3Cpath d='M30 25 Q40 35 30 50 Q20 35 30 25' fill='%23547238'/%3E%3C/svg%3E")`,
-        }}
-      />
+    <section
+      className="relative w-full overflow-hidden py-14 sm:py-16 md:py-20 lg:py-24 bg-cover bg-center bg-no-repeat"
+      style={{
+        backgroundImage: 'url("/Excellence.png")',
+        backgroundColor: '#f8faf6',
+      }}
+    >
+      {/* Decorative leaf accents - fill empty corners */}
+      <div className="absolute top-6 right-8 w-16 h-20 sm:w-20 sm:h-24 opacity-20 pointer-events-none hidden sm:block" aria-hidden>
+        <svg viewBox="0 0 40 50" fill="none" className="w-full h-full" style={{ color: 'var(--leaf-600)' }}>
+          <path d="M20 5 Q35 25 20 45 Q15 20 30 5" fill="currentColor" opacity="0.7" />
+          <path d="M20 20 Q32 35 20 55 Q8 35 20 20" fill="currentColor" opacity="0.5" />
+        </svg>
+      </div>
+      <div className="absolute top-8 left-6 w-12 h-16 sm:w-16 sm:h-20 opacity-15 pointer-events-none hidden sm:block" aria-hidden>
+        <svg viewBox="0 0 40 50" fill="none" className="w-full h-full transform -scale-x-100" style={{ color: 'var(--leaf-600)' }}>
+          <path d="M20 5 Q35 25 20 45 Q15 20 30 5" fill="currentColor" opacity="0.7" />
+        </svg>
+      </div>
+      <div className="absolute bottom-8 left-8 w-14 h-20 opacity-15 pointer-events-none hidden md:block" aria-hidden>
+        <svg viewBox="0 0 40 50" fill="none" className="w-full h-full" style={{ color: 'var(--leaf-500)' }}>
+          <path d="M20 10 Q30 25 20 40 Q15 25 25 10" fill="currentColor" opacity="0.6" />
+        </svg>
+      </div>
+      <div className="absolute bottom-6 right-6 w-12 h-16 opacity-15 pointer-events-none hidden md:block" aria-hidden>
+        <svg viewBox="0 0 40 50" fill="none" className="w-full h-full transform -scale-x-100" style={{ color: 'var(--leaf-500)' }}>
+          <path d="M20 10 Q30 25 20 40 Q15 25 25 10" fill="currentColor" opacity="0.6" />
+        </svg>
+      </div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Title */}
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 md:mb-16" style={{ color: 'var(--leaf-800)' }}>
-          Product Excellence
-        </h2>
+        {/* Title + Subtitle */}
+        <div className="text-center mb-8 sm:mb-10 md:mb-12">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-2 sm:mb-3" style={{ color: 'var(--leaf-800)' }}>
+            Product Excellence
+          </h2>
+          <p className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto" style={{ color: 'var(--leaf-700)' }}>
+            Nexa Grow Premium Moringa Powder — Nature&apos;s powerhouse in every spoon
+          </p>
+        </div>
 
-        {/* Main content: Jar (left) + Connector lines + Feature ovals (right) */}
-        <div className="relative flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-10 lg:gap-8 min-h-[420px] lg:min-h-[480px]">
-          {/* Jar / Product image - left of center (larger) */}
-          <div className="relative flex-shrink-0 w-[280px] sm:w-[340px] md:w-[400px] lg:w-[440px] order-1 lg:order-1">
-            <div className="relative">
-              {/* Decorative leaves - left */}
-              <div className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 w-16 h-24 sm:w-20 sm:h-32 md:w-24 md:h-36 opacity-40 pointer-events-none">
-                <svg viewBox="0 0 40 60" fill="none" className="w-full h-full" style={{ color: 'var(--leaf-600)' }}>
-                  <path d="M20 5 Q35 25 20 45 Q15 20 30 5" fill="currentColor" opacity="0.6" />
-                  <path d="M20 20 Q32 35 20 55 Q8 35 20 20" fill="currentColor" opacity="0.4" />
-                </svg>
-              </div>
+        {/* Main content: product image + feature badges + description */}
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 md:gap-12 lg:gap-14">
+          {/* Product image - larger, more prominent */}
+          <div className="relative flex-shrink-0 w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px] lg:max-w-[480px] xl:max-w-[520px] order-1">
+            <div className="relative w-full aspect-[3/4]">
               <Image
-                src="/mor.png"
-                alt="Moringa powder - Product Excellence"
-                width={440}
-                height={338}
-                className="object-contain w-full h-auto drop-shadow-lg"
+                src="/moringa.png"
+                alt="Nexa Grow Premium Moringa Powder"
+                fill
+                className="object-contain drop-shadow-2xl"
+                sizes="(max-width: 640px) 320px, (max-width: 768px) 380px, (max-width: 1024px) 440px, 480px"
+                priority={false}
               />
             </div>
           </div>
 
-          {/* Connector lines (desktop) - thin light brown/green lines from jar to ovals */}
-          <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl pointer-events-none justify-center">
-            <svg className="w-full h-[320px]" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <linearGradient id="connectorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#7d6b52" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#547238" stopOpacity="0.5" />
-                </linearGradient>
-              </defs>
-              {[0, 1, 2, 3, 4].map((i) => {
-                const y = 32 + i * 64;
-                return (
-                  <line
-                    key={i}
-                    x1={120}
-                    y1={y}
-                    x2={280}
-                    y2={y}
-                    stroke="url(#connectorGrad)"
-                    strokeWidth="1"
-                  />
-                );
-              })}
-            </svg>
-          </div>
-
-          {/* Feature ovals - right side (desktop) / below jar (mobile) */}
-          <div className="flex flex-col gap-3 sm:gap-4 w-full max-w-sm lg:max-w-xs order-2 lg:order-2 lg:flex-shrink-0">
-            {features.map((label, i) => (
-              <div key={i} className="flex items-center">
-                <div className="hidden lg:block w-12 h-px flex-shrink-0 mr-2" style={{ backgroundColor: 'var(--stem)' }} aria-hidden />
-                <div className="flex-1 rounded-full border-2 bg-white/95 px-4 py-2.5 md:px-5 md:py-3 shadow-sm hover:shadow-md transition-all text-center lg:text-left" style={{ borderColor: 'var(--leaf-200)' }}>
-                  <span className="font-semibold text-sm md:text-base" style={{ color: 'var(--leaf-800)' }}>
+          {/* Right column: features + description + CTAs */}
+          <div className="flex flex-col gap-6 sm:gap-8 w-full max-w-xl lg:max-w-md xl:max-w-lg order-2">
+            {/* Feature badges */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+              {features.map((label, i) => (
+                <div
+                  key={i}
+                  className="rounded-xl border bg-white/95 backdrop-blur-sm px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm hover:shadow-md transition-all text-center"
+                  style={{ borderColor: 'var(--stem-light)', borderWidth: '1px' }}
+                >
+                  <span className="font-semibold text-sm sm:text-base" style={{ color: 'var(--leaf-800)' }}>
                     {label}
                   </span>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            {/* Description */}
+            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--leaf-700)' }}>
+              Harvested at peak freshness and processed with care to retain every gram of protein, calcium, and iron. Pure moringa, zero compromises.
+            </p>
+
+            {/* CTA buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <Link
+                href="/collections/moringa"
+                className="inline-flex items-center justify-center text-white font-semibold py-3 px-6 sm:py-3.5 sm:px-8 rounded-full text-sm sm:text-base transition-all hover:scale-105 active:scale-95 shadow-lg flex-1 sm:flex-none"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+              >
+                Shop Moringa
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 font-semibold py-3 px-6 sm:py-3.5 sm:px-8 rounded-full text-sm sm:text-base transition-all hover:scale-105 active:scale-95 border-2 flex-1 sm:flex-none"
+                style={{ borderColor: 'var(--leaf-600)', color: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = 'var(--leaf-100)';
+                  e.currentTarget.style.borderColor = 'var(--leaf-700)';
+                  e.currentTarget.style.color = 'var(--leaf-700)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = '';
+                  e.currentTarget.style.borderColor = 'var(--leaf-600)';
+                  e.currentTarget.style.color = 'var(--leaf-600)';
+                }}
+              >
+                <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+                Enquiry?
+              </Link>
+            </div>
           </div>
         </div>
       </div>

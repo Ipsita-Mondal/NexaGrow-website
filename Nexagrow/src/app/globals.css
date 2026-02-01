@@ -28,11 +28,6 @@ body {
   font-family: sans-serif;
   background-color: #ffffff;
   color: #000000;
-  /* Low-opacity leaf pattern in background */
-  background-image: url("/leaf-pattern.svg");
-  background-repeat: repeat;
-  background-size: 420px 420px;
-  background-attachment: fixed;
 }
 
 /* Text Colors */

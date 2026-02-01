@@ -414,9 +414,9 @@ export default function AdminPanel() {
   };
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="p-6 min-h-screen" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
       <Navbar />
-      <div className="max-w-7xl mx-auto mt-24">
+      <div className="max-w-7xl mx-auto pt-36 sm:pt-40 md:pt-44 pb-12">
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Product Management</h1>
@@ -472,7 +472,10 @@ export default function AdminPanel() {
         <div className="md:">
           <button
             onClick={() => setDrawerOpen(true)}
-            className="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg z-50"
+            className="fixed bottom-6 right-6 text-white p-4 rounded-full shadow-lg z-50 transition-colors"
+            style={{ backgroundColor: 'var(--leaf-600)' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
           >
             <Plus className="w-6 h-6" />
           </button>
@@ -494,7 +497,10 @@ export default function AdminPanel() {
                   handleAddProduct();
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 <Plus className="w-5 h-5" />
                 Add Moringa
@@ -504,7 +510,10 @@ export default function AdminPanel() {
                   router.push("/admin/enquiries");
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 Enquiries
               </button>
@@ -513,7 +522,10 @@ export default function AdminPanel() {
                   router.push("/admin/orders");
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 All Orders
               </button>
@@ -533,10 +545,10 @@ export default function AdminPanel() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-sm border">
+          <div className="bg-white p-6 rounded-lg shadow-sm border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Package className="w-6 h-6 text-blue-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Package className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Total Products</p>
@@ -545,10 +557,10 @@ export default function AdminPanel() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow-sm border">
+          <div className="bg-white p-6 rounded-lg shadow-sm border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Package className="w-6 h-6 text-blue-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Package className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Moringa Products</p>
@@ -561,10 +573,10 @@ export default function AdminPanel() {
 
         {/* Price Range Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-sm border">
+          <div className="bg-white p-6 rounded-lg shadow-sm border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <IndianRupee className="w-6 h-6 text-green-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <IndianRupee className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Price Range</p>
@@ -575,10 +587,10 @@ export default function AdminPanel() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow-sm border">
+          <div className="bg-white p-6 rounded-lg shadow-sm border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <Edit className="w-6 h-6 text-purple-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Edit className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Categories</p>
@@ -593,13 +605,16 @@ export default function AdminPanel() {
         {/* Products Section */}
         {totalProducts === 0 ? (
           <div className="text-center py-12">
-            <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+            <Package className="w-16 h-16 mx-auto mb-4" style={{ color: 'var(--leaf-400)' }} />
             <h3 className="text-lg font-medium text-gray-900 mb-2">No products yet</h3>
             <p className="text-gray-500 mb-6">Get started by adding your first product</p>
             <div className="flex gap-4 justify-center">
               <button
                 onClick={handleAddProduct}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg flex items-center gap-2 transition-colors"
+                className="text-white px-6 py-3 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 <Plus className="w-5 h-5" />
                 Add Moringa
@@ -617,6 +632,7 @@ export default function AdminPanel() {
                     <div
                       key={p._id}
                       className="bg-white rounded-lg shadow-sm border hover:shadow-md transition-shadow w-full sm:max-w-sm mx-auto"
+                      style={{ borderColor: 'var(--leaf-200)' }}
                     >
                       {p.image && (
                         <div className="relative overflow-hidden rounded-t-lg h-48 sm:h-64">
@@ -636,12 +652,10 @@ export default function AdminPanel() {
                               {p.name}
                             </h3>
                             {p.type && (
-                              <span className={`px-2 py-1 text-xs font-medium rounded-full uppercase ${
-                                p.type === 'popular' ? 'bg-yellow-100 text-yellow-800' :
-                                p.type === 'latest' ? 'bg-green-100 text-green-800' :
-                                p.type === 'healthy' ? 'bg-green-200 text-green-800' :
-                                'bg-gray-100 text-gray-800'
-                              }`}>
+                              <span className="px-2 py-1 text-xs font-medium rounded-full uppercase" style={{
+                                backgroundColor: p.type === 'popular' ? 'var(--leaf-200)' : p.type === 'latest' || p.type === 'healthy' ? 'var(--leaf-100)' : 'var(--leaf-100)',
+                                color: 'var(--leaf-800)'
+                              }}>
                                 {p.type === 'healthy' ? 'HEALTHY' : p.type}
                               </span>
                             )}
@@ -658,7 +672,7 @@ export default function AdminPanel() {
                                     <span className="text-gray-600">
                                       {pricing.quantity} {pricing.unit}
                                     </span>
-                                    <span className="font-semibold text-green-700">
+                                    <span className="font-semibold" style={{ color: 'var(--leaf-700)' }}>
                                       ₹{pricing.price}
                                     </span>
                                   </div>
@@ -707,6 +721,7 @@ export default function AdminPanel() {
                     <div
                       key={b._id}
                       className="bg-white rounded-lg shadow-sm border hover:shadow-md transition-shadow w-full sm:max-w-sm mx-auto"
+                      style={{ borderColor: 'var(--leaf-200)' }}
                     >
                       {b.image && (
                         <div className="relative overflow-hidden rounded-t-lg h-48 sm:h-64">
@@ -727,7 +742,7 @@ export default function AdminPanel() {
                           <p className="text-gray-600 text-sm mb-2 sm:mb-3 line-clamp-2">
                             {b.description}
                           </p>
-                          <div className="text-xl sm:text-2xl font-bold text-orange-600">
+                          <div className="text-xl sm:text-2xl font-bold" style={{ color: 'var(--leaf-600)' }}>
                             ₹{b.price}
                           </div>
                         </div>
@@ -764,6 +779,7 @@ export default function AdminPanel() {
                     <div
                       key={n._id}
                       className="bg-white rounded-lg shadow-sm border hover:shadow-md transition-shadow w-full sm:max-w-sm mx-auto"
+                      style={{ borderColor: 'var(--leaf-200)' }}
                     >
                       {n.image && (
                         <div className="relative overflow-hidden rounded-t-lg h-48 sm:h-64">
@@ -783,11 +799,10 @@ export default function AdminPanel() {
                               {n.name}
                             </h3>
                             {n.type && n.type !== 'healthy' && (
-                              <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                                n.type === 'popular' ? 'bg-yellow-100 text-yellow-800' :
-                                n.type === 'latest' ? 'bg-green-100 text-green-800' :
-                                'bg-gray-100 text-gray-800'
-                              }`}>
+                              <span className="px-2 py-1 text-xs font-medium rounded-full" style={{
+                                backgroundColor: 'var(--leaf-100)',
+                                color: 'var(--leaf-800)'
+                              }}>
                                 {n.type}
                               </span>
                             )}
@@ -804,7 +819,7 @@ export default function AdminPanel() {
                                     <span className="text-gray-600">
                                       {pricing.quantity} {pricing.unit}
                                     </span>
-                                    <span className="font-semibold text-green-700">
+                                    <span className="font-semibold" style={{ color: 'var(--leaf-700)' }}>
                                       ₹{pricing.price}
                                     </span>
                                   </div>

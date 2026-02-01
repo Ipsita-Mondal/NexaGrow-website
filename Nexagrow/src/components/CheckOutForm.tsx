@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, AlertCircle } from 'lucide-react';
 import { CartItem } from '@/hooks/useCart';
 import Image from 'next/image';
 import axios from 'axios';
@@ -92,6 +92,8 @@ export default function CheckoutForm({
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [orderResult, setOrderResult] = useState<OrderResult | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [showAlertModal, setShowAlertModal] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
 
   // Calculate totals with shipping logic
   const calculatedTotals = useMemo(() => {
@@ -187,7 +189,8 @@ export default function CheckoutForm({
       // Validate form before proceeding to UPI
       if (!validateForm()) {
         console.log('❌ Form validation failed');
-        alert('Please fill in all required fields correctly before proceeding to UPI payment');
+        setAlertMessage('Please fill in all required fields correctly before proceeding to UPI payment');
+        setShowAlertModal(true);
         setPaymentMethod(''); // Reset payment method
         return;
       }
@@ -299,11 +302,13 @@ export default function CheckoutForm({
         setShowSuccessModal(true);
       } else {
         console.error('COD Order placement failed:', result);
-        alert('Failed to place order: ' + (result.error || 'Unknown error'));
+        setAlertMessage('Failed to place order: ' + (result.error || 'Unknown error'));
+        setShowAlertModal(true);
       }
     } catch (error) {
       console.error('Error placing COD order:', error);
-      alert('Failed to place order. Please try again.');
+      setAlertMessage('Failed to place order. Please try again.');
+      setShowAlertModal(true);
     } finally {
       setIsPlacingOrder(false);
     }
@@ -656,6 +661,39 @@ export default function CheckoutForm({
           </div>
         </div>
       </div>
+
+      {/* Alert Modal – themed pop-up for validation/error messages */}
+      {showAlertModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => setShowAlertModal(false)}
+            aria-hidden
+          />
+          <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full border-2 overflow-hidden" style={{ borderColor: 'var(--leaf-200)' }}>
+            <div className="px-6 py-4 border-b flex items-center gap-3" style={{ backgroundColor: 'var(--leaf-50)', borderColor: 'var(--leaf-200)' }}>
+              <div className="p-2 rounded-xl" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <AlertCircle className="w-5 h-5" style={{ color: 'var(--leaf-600)' }} />
+              </div>
+              <h3 className="text-lg font-semibold" style={{ color: 'var(--leaf-800)' }}>Please Complete</h3>
+            </div>
+            <div className="p-6">
+              <p className="text-gray-700 leading-relaxed">{alertMessage}</p>
+            </div>
+            <div className="px-6 py-4 border-t flex justify-end" style={{ borderColor: 'var(--leaf-200)' }}>
+              <button
+                onClick={() => setShowAlertModal(false)}
+                className="px-6 py-2.5 rounded-xl font-semibold text-white transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Success Modal */}
       {showSuccessModal && (

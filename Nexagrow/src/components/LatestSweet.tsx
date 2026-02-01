@@ -167,8 +167,8 @@ export default function LatestSweet() {
           <div className="w-24 h-1 mx-auto rounded-full" style={{ backgroundColor: 'var(--leaf-500)' }} />
         </div>
 
-        <div className="flex justify-center">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl">
+        <div className="flex justify-center -mx-4 px-4 md:mx-0 md:px-0">
+          <div className="flex gap-6 overflow-x-auto pb-2 flex-nowrap md:overflow-visible md:flex-wrap md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 max-w-6xl w-full scroll-smooth" style={{ WebkitOverflowScrolling: 'touch' }}>
             {latestItems.map((item) => {
               const itemId = item._id || '';
               const selected = selectedPricing[itemId];
@@ -178,7 +178,7 @@ export default function LatestSweet() {
               return (
                 <div
                   key={item._id}
-                  className="bg-white rounded-2xl shadow-lg overflow-visible hover:shadow-2xl transition-all duration-300 border-2 transform hover:-translate-y-1"
+                  className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-auto md:min-w-0 bg-white rounded-2xl shadow-lg overflow-visible hover:shadow-2xl transition-all duration-300 border-2 transform hover:-translate-y-1"
                   style={{ zIndex: isDropdownOpen ? 1000 : 1, borderColor: 'var(--leaf-200)' }}
                 >
                   <div className="relative h-56 w-full overflow-hidden" style={{ background: 'linear-gradient(to bottom, var(--leaf-100), var(--leaf-50))' }}>

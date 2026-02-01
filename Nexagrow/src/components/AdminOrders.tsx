@@ -215,9 +215,9 @@ export default function AdminOrders(): React.JSX.Element {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-[50vh] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-12 h-12 border-4 border-t-transparent rounded-full animate-spin mx-auto mb-4" style={{ borderColor: 'var(--leaf-500)', borderTopColor: 'transparent' }}></div>
           <p className="text-gray-600">Loading orders...</p>
         </div>
       </div>
@@ -225,7 +225,7 @@ export default function AdminOrders(): React.JSX.Element {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
@@ -237,7 +237,10 @@ export default function AdminOrders(): React.JSX.Element {
 
           <button
             onClick={() => setDrawerOpen(true)}
-            className="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg z-50"
+            className="fixed bottom-6 right-6 text-white p-4 rounded-full shadow-lg z-50 transition-colors"
+            style={{ backgroundColor: 'var(--leaf-600)' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
           >
             <Plus className="w-6 h-6" />
           </button>
@@ -261,7 +264,10 @@ export default function AdminOrders(): React.JSX.Element {
                   handleAdmin();
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 <Lock className="w-5 h-5" />
                 Admin Page
@@ -274,25 +280,22 @@ export default function AdminOrders(): React.JSX.Element {
                   router.push("/admin/enquiries");
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 Enquiries
-              </button>
-              <button
-                onClick={() => {
-                  router.push("/admin/sawamani");
-                  setDrawerOpen(false);
-                }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
-              >
-                Sawamani Orders
               </button>
               <button
                 onClick={() => {
                   router.push("/admin/orders");
                   setDrawerOpen(false);
                 }}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 All Orders
               </button>
@@ -312,10 +315,10 @@ export default function AdminOrders(): React.JSX.Element {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Package className="w-6 h-6 text-blue-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Package className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Total Orders</p>
@@ -324,10 +327,10 @@ export default function AdminOrders(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-yellow-100 rounded-lg">
-                <Clock className="w-6 h-6 text-yellow-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Clock className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Confirmed</p>
@@ -336,10 +339,10 @@ export default function AdminOrders(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <CheckCircle className="w-6 h-6 text-green-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <CheckCircle className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Delivered</p>
@@ -348,10 +351,10 @@ export default function AdminOrders(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-red-100 rounded-lg">
-                <Calendar className="w-6 h-6 text-red-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <Calendar className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Cancelled</p>
@@ -360,10 +363,10 @@ export default function AdminOrders(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-lg shadow">
+          <div className="bg-white p-6 rounded-lg shadow border" style={{ borderColor: 'var(--leaf-200)' }}>
             <div className="flex items-center">
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <DollarSign className="w-6 h-6 text-purple-600" />
+              <div className="p-2 rounded-lg" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <DollarSign className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-gray-600">Total Revenue</p>
@@ -382,7 +385,7 @@ export default function AdminOrders(): React.JSX.Element {
               <select
                 value={statusFilter}
                 onChange={(e) => handleFilterChange(e.target.value)}
-                className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-leaf-500 focus:border-transparent"
               >
                 <option value="all">All Orders</option>
                 <option value="confirmed">Confirmed</option>
@@ -422,8 +425,8 @@ export default function AdminOrders(): React.JSX.Element {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center">
-                        <div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
-                          <User className="h-5 w-5 text-green-600" />
+                        <div className="h-10 w-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                          <User className="h-5 w-5" style={{ color: 'var(--leaf-600)' }} />
                         </div>
                         <div className="ml-4">
                           <div className="text-sm font-medium text-gray-900">{order.shippingAddress.fullName}</div>
@@ -448,7 +451,7 @@ export default function AdminOrders(): React.JSX.Element {
                       <select
                         value={order.paymentStatus}
                         onChange={(e) => updatePaymentStatus(order.orderId, e.target.value as PaymentStatusType)}
-                        className={`text-xs font-medium px-2 py-1 rounded-full border-0 focus:ring-2 focus:ring-green-500 ${paymentStatusColors[order.paymentStatus]}`}
+                        className={`text-xs font-medium px-2 py-1 rounded-full border-0 focus:ring-2 focus:ring-leaf-500 ${paymentStatusColors[order.paymentStatus]}`}
                       >
                         <option value="pending">Pending</option>
                         <option value="paid">Paid</option>
@@ -458,7 +461,7 @@ export default function AdminOrders(): React.JSX.Element {
                       <select
                         value={order.orderStatus}
                         onChange={(e) => updateOrderStatus(order.orderId, e.target.value as 'confirmed' | 'delivered' | 'cancelled')}
-                        className={`text-xs font-medium px-2 py-1 rounded-full border-0 focus:ring-2 focus:ring-green-500 ${statusColors[order.orderStatus]}`}
+                        className={`text-xs font-medium px-2 py-1 rounded-full border-0 focus:ring-2 focus:ring-leaf-500 ${statusColors[order.orderStatus]}`}
                       >
                         <option value="confirmed">Confirmed</option>
                         <option value="delivered">Delivered</option>
@@ -471,7 +474,10 @@ export default function AdminOrders(): React.JSX.Element {
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
                         onClick={() => viewOrderDetails(order)}
-                        className="text-green-600 hover:text-green-900 flex items-center gap-1"
+                        className="flex items-center gap-1 transition-colors"
+                        style={{ color: 'var(--leaf-600)' }}
+                        onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--leaf-800)'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--leaf-600)'; }}
                       >
                         <Eye className="w-4 h-4" />
                         View
@@ -650,7 +656,7 @@ export default function AdminOrders(): React.JSX.Element {
                       <select
                         value={selectedOrder.orderStatus}
                         onChange={(e) => updateOrderStatus(selectedOrder.orderId, e.target.value as 'confirmed' | 'delivered' | 'cancelled')}
-                        className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-green-500"
+                        className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-leaf-500"
                       >
                         <option value="confirmed">Confirmed</option>
                         <option value="delivered">Delivered</option>
@@ -662,7 +668,7 @@ export default function AdminOrders(): React.JSX.Element {
                       <select
                         value={selectedOrder.paymentStatus}
                         onChange={(e) => updatePaymentStatus(selectedOrder.orderId, e.target.value as PaymentStatusType)}
-                        className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-green-500"
+                        className="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-leaf-500"
                       >
                         <option value="pending">Pending</option>
                         <option value="paid">Paid</option>

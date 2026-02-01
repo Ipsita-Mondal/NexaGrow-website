@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
-import { Package, Eye,  Truck, CheckCircle, XCircle, Clock,  } from 'lucide-react';
+import { Package, Eye, Truck, CheckCircle, XCircle, Clock, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
 
 // Type definitions
@@ -75,6 +75,10 @@ export default function MyOrders(): React.JSX.Element {
   const [statusFilter, setStatusFilter] = useState<OrderStatus>('all');
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [showModal, setShowModal] = useState<boolean>(false);
+  const [showAlertModal, setShowAlertModal] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
+  const [orderToCancel, setOrderToCancel] = useState<string | null>(null);
 
   const statusConfig = {
     confirmed: { color: 'bg-blue-100 text-blue-800', icon: Clock },
@@ -121,8 +125,8 @@ export default function MyOrders(): React.JSX.Element {
       } else {
         console.error('Failed to fetch orders:', data);
         if (response.status === 401) {
-          alert('Please sign in again to view your orders.');
-          window.location.href = '/auth/signin';
+          setAlertMessage('Please sign in again to view your orders.');
+          setShowAlertModal(true);
         }
       }
     } catch (error) {
@@ -168,10 +172,19 @@ export default function MyOrders(): React.JSX.Element {
   };
 
   const cancelOrder = async (orderId: string): Promise<void> => {
-    if (!confirm('Are you sure you want to cancel this order?')) return;
+    setOrderToCancel(orderId);
+    setShowCancelConfirm(true);
+  };
+
+  const confirmCancelOrder = async (): Promise<void> => {
+    const orderId = orderToCancel;
+    setShowCancelConfirm(false);
+    setOrderToCancel(null);
+    if (!orderId) return;
 
     if (!session?.user) {
-      alert('User session not found. Please sign in again.');
+      setAlertMessage('User session not found. Please sign in again.');
+      setShowAlertModal(true);
       return;
     }
 
@@ -187,13 +200,16 @@ export default function MyOrders(): React.JSX.Element {
       if (response.ok && result.success) {
         fetchOrders();
         closeModal();
-        alert('Order cancelled successfully');
+        setAlertMessage('Order cancelled successfully');
+        setShowAlertModal(true);
       } else {
-        alert(result.error || 'Failed to cancel order. Please try again.');
+        setAlertMessage(result.error || 'Failed to cancel order. Please try again.');
+        setShowAlertModal(true);
       }
     } catch (error) {
       console.error('Error cancelling order:', error);
-      alert('Error cancelling order. Please try again.');
+      setAlertMessage('Error cancelling order. Please try again.');
+      setShowAlertModal(true);
     }
   };
 
@@ -521,8 +537,8 @@ export default function MyOrders(): React.JSX.Element {
                       </span>
                     </div>
                     {calculateShippingCost(selectedOrder.subtotal) === 0 && (
-                      <div className="text-xs text-green-600">
-                        🎉 You saved ₹59 on shipping!
+                      <div className="text-xs" style={{ color: 'var(--leaf-600)' }}>
+                        You saved ₹59 on shipping!
                       </div>
                     )}
                     <div className="flex justify-between">
@@ -548,6 +564,85 @@ export default function MyOrders(): React.JSX.Element {
             </div>
           </div>
         )}
+
+      {/* Cancel Order Confirmation Modal */}
+      {showCancelConfirm && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => { setShowCancelConfirm(false); setOrderToCancel(null); }}
+            aria-hidden
+          />
+          <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full border-2 overflow-hidden" style={{ borderColor: 'var(--leaf-200)' }}>
+            <div className="px-6 py-4 border-b flex items-center gap-3" style={{ backgroundColor: 'var(--leaf-50)', borderColor: 'var(--leaf-200)' }}>
+              <div className="p-2 rounded-xl" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <AlertCircle className="w-5 h-5" style={{ color: 'var(--leaf-600)' }} />
+              </div>
+              <h3 className="text-lg font-semibold" style={{ color: 'var(--leaf-800)' }}>Cancel Order?</h3>
+            </div>
+            <div className="p-6">
+              <p className="text-gray-700 leading-relaxed">Are you sure you want to cancel this order?</p>
+            </div>
+            <div className="px-6 py-4 border-t flex justify-end gap-3" style={{ borderColor: 'var(--leaf-200)' }}>
+              <button
+                onClick={() => { setShowCancelConfirm(false); setOrderToCancel(null); }}
+                className="px-6 py-2.5 rounded-xl font-semibold transition-colors border-2"
+                style={{ borderColor: 'var(--leaf-200)', color: 'var(--leaf-700)' }}
+              >
+                No, Keep Order
+              </button>
+              <button
+                onClick={confirmCancelOrder}
+                className="px-6 py-2.5 rounded-xl font-semibold text-white transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+              >
+                Yes, Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Alert Modal */}
+      {showAlertModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            onClick={() => {
+              setShowAlertModal(false);
+              if (alertMessage.includes('sign in again')) window.location.href = '/auth/signin';
+            }}
+            aria-hidden
+          />
+          <div className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full border-2 overflow-hidden" style={{ borderColor: 'var(--leaf-200)' }}>
+            <div className="px-6 py-4 border-b flex items-center gap-3" style={{ backgroundColor: 'var(--leaf-50)', borderColor: 'var(--leaf-200)' }}>
+              <div className="p-2 rounded-xl" style={{ backgroundColor: 'var(--leaf-100)' }}>
+                <AlertCircle className="w-5 h-5" style={{ color: 'var(--leaf-600)' }} />
+              </div>
+              <h3 className="text-lg font-semibold" style={{ color: 'var(--leaf-800)' }}>Notice</h3>
+            </div>
+            <div className="p-6">
+              <p className="text-gray-700 leading-relaxed">{alertMessage}</p>
+            </div>
+            <div className="px-6 py-4 border-t flex justify-end" style={{ borderColor: 'var(--leaf-200)' }}>
+              <button
+                onClick={() => {
+                  setShowAlertModal(false);
+                  if (alertMessage.includes('sign in again')) window.location.href = '/auth/signin';
+                }}
+                className="px-6 py-2.5 rounded-xl font-semibold text-white transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       </div>
     </div>
   );

@@ -4,28 +4,26 @@ import Navbar from './Navbar'; // Adjust the import path if Navbar is in a diffe
 
 const AboutUs = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 overflow-x-hidden">
-      
-      {/* ✅ Navbar Added */}
-
+    <div className="min-h-screen overflow-x-hidden" style={{ background: 'linear-gradient(to bottom right, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
       <Navbar />
 
-      <div className="mt-15" />
+      {/* Spacer so content clears fixed navbar */}
+      <div className="pt-36 sm:pt-40 md:pt-44" />
 
       {/* Header Section with Enhanced Design */}
       <div className="relative text-center py-20 px-4 sm:px-6 lg:px-8" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-100/30 to-transparent"></div>
+        <div className="absolute inset-0 opacity-30" style={{ background: 'linear-gradient(to right, transparent, var(--leaf-100), transparent)' }} />
         <div className="relative z-10 max-w-7xl mx-auto" style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-green-800 to-emerald-700 bg-clip-text text-transparent mb-4 break-words px-4" style={{ wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+          <h1 className="text-5xl md:text-7xl font-bold mb-4 break-words px-4" style={{ backgroundImage: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
             Nourishing You, Empowering Them
           </h1>
-          <h2 className="text-4xl md:text-5xl font-bold text-green-700 mb-16 mt-5 break-words px-4" style={{ wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+          <h2 className="text-4xl md:text-5xl font-bold mb-16 mt-5 break-words px-4" style={{ color: 'var(--leaf-700)', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
             NexaGrow
           </h2>
           <div className="flex justify-center items-center gap-4 mb-12">
-            <div className="w-16 h-1 bg-gradient-to-r from-transparent to-green-600"></div>
-            <div className="w-8 h-8 bg-green-600 rotate-45 rounded-sm"></div>
-            <div className="w-16 h-1 bg-gradient-to-l from-transparent to-green-600"></div>
+            <div className="w-16 h-1" style={{ background: 'linear-gradient(to right, transparent, var(--leaf-600))' }} />
+            <div className="w-8 h-8 rotate-45 rounded-sm" style={{ backgroundColor: 'var(--leaf-600)' }} />
+            <div className="w-16 h-1" style={{ background: 'linear-gradient(to left, transparent, var(--leaf-600))' }} />
           </div>
         </div>
       </div>
@@ -37,23 +35,23 @@ const AboutUs = () => {
           {/* Left Column - Enhanced Image */}
           <div className="flex justify-center relative">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-400/20 to-emerald-400/20 rounded-2xl blur-xl transform rotate-6"></div>
+              <div className="absolute inset-0 rounded-2xl blur-xl transform rotate-6 opacity-30" style={{ background: 'linear-gradient(to bottom right, var(--leaf-400), var(--leaf-300))' }} />
               <Image
-  src="/Nexagrow logo.png" 
-  alt="Nexa Grow"
-  width={320}
-  height={320}
-  className="relative w-80 h-80 object-cover rounded-2xl shadow-2xl border-4 border-white"
-/>
-              <div className="absolute -bottom-4 -right-4 bg-green-600 text-white px-4 py-2 rounded-full font-semibold text-sm shadow-lg">
+                src="/Nexagrow logo.png"
+                alt="Nexa Grow"
+                width={320}
+                height={320}
+                className="relative w-80 h-80 object-cover rounded-2xl shadow-2xl border-4 border-white"
+              />
+              <div className="absolute -bottom-4 -right-4 text-white px-4 py-2 rounded-full font-semibold text-sm shadow-lg" style={{ backgroundColor: 'var(--leaf-600)' }}>
                 Organic & Pure
               </div>
             </div>
           </div>
 
           {/* Right Column - Enhanced Story Text */}
-          <div className="space-y-8 text-gray-700 leading-relaxed">
-            <div className="border-l-4 border-green-600 pl-6">
+          <div className="space-y-8 leading-relaxed" style={{ color: 'var(--leaf-800)' }}>
+            <div className="pl-6" style={{ borderLeft: '4px solid var(--leaf-600)' }}>
               <p className="text-lg font-light">
                 At NexaGrow, we believe true wellness is a cycle that starts in the soil and ends in your
                 home. We were founded on a simple yet powerful premise: that the food we eat should
@@ -62,7 +60,7 @@ const AboutUs = () => {
             </div>
 
             <p className="text-lg font-light">
-              Our philosophy is simple: <strong className="text-green-700">If it isn't chemical-free, it isn't food.</strong> Guided by a deep passion for authentic, high-quality organic products, we set out with a singular goal: to create health solutions that remind you of nature's power—where love, quality, and tradition are infused in every product.
+              Our philosophy is simple: <strong style={{ color: 'var(--leaf-700)' }}>If it isn&apos;t chemical-free, it isn&apos;t food.</strong> Guided by a deep passion for authentic, high-quality organic products, we set out with a singular goal: to create health solutions that remind you of nature&apos;s power—where love, quality, and tradition are infused in every product.
             </p>
 
             <p className="text-lg font-light">
@@ -71,7 +69,7 @@ const AboutUs = () => {
               farmers and livestock alike.
             </p>
 
-            <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border-l-4 border-green-500">
+            <div className="p-6 rounded-xl" style={{ background: 'linear-gradient(to right, var(--leaf-50), var(--leaf-100))', borderLeft: '4px solid var(--leaf-500)' }}>
               <p className="text-lg font-light">
                 We believe that the highest quality food comes from happy farms. You cannot get healthy
                 produce from an unhealthy ecosystem. That is why our commitment goes beyond the product.
@@ -83,16 +81,16 @@ const AboutUs = () => {
         {/* Our Products Section */}
         <div className="mt-24">
           <div className="text-center mb-16">
-            <h3 className="text-4xl font-bold bg-gradient-to-r from-green-800 to-emerald-700 bg-clip-text text-transparent mb-4">
+            <h3 className="text-4xl font-bold mb-4" style={{ backgroundImage: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
               Our Organic Products
             </h3>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Each product tells a story of nature's bounty, crafted with care and perfected through sustainable practices
+            <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--leaf-700)' }}>
+              Each product tells a story of nature&apos;s bounty, crafted with care and perfected through sustainable practices
             </p>
           </div>
           
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-green-100/50 via-transparent to-emerald-100/50 rounded-3xl"></div>
+            <div className="absolute inset-0 rounded-3xl opacity-50" style={{ background: 'linear-gradient(to right, var(--leaf-100), transparent, var(--leaf-100))' }} />
             <div className="relative grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 py-12 px-8">
               {[
                 'Moringa Powder',
@@ -107,10 +105,10 @@ const AboutUs = () => {
               ].map((product, index) => (
                 <div key={index} className="text-center group cursor-pointer">
                   <div className="relative">
-                    <p className="text-lg font-semibold text-green-800 group-hover:text-emerald-700 transition-colors duration-300 relative">
+                    <p className="text-lg font-semibold transition-colors duration-300 relative" style={{ color: 'var(--leaf-800)' }}>
                       {product}
                     </p>
-                    <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-green-600 to-emerald-600 group-hover:w-full transition-all duration-300"></div>
+                    <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 group-hover:w-full transition-all duration-300" style={{ background: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))' }} />
                   </div>
                 </div>
               ))}
@@ -120,34 +118,34 @@ const AboutUs = () => {
 
         {/* Enhanced Contact Section */}
         <div className="mt-24">
-          <div className="relative overflow-hidden bg-gradient-to-br from-green-800 to-emerald-700 rounded-3xl shadow-2xl">
-            <div className="absolute inset-0 bg-black/10"></div>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32"></div>
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-24 -translate-x-24"></div>
+          <div className="relative overflow-hidden rounded-3xl shadow-2xl" style={{ background: 'linear-gradient(to bottom right, var(--leaf-600), var(--leaf-500))' }}>
+            <div className="absolute inset-0 bg-black/10" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-24 -translate-x-24" />
             
             <div className="relative z-10 text-center p-12 text-white">
               <h3 className="text-3xl font-bold mb-8">Visit Us</h3>
               
               <div className="grid md:grid-cols-3 gap-8 mb-8">
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-green-200">Location</h4>
-                  <p className="text-green-100">Allahabad, Uttar Pradesh</p>
+                  <h4 className="font-semibold" style={{ color: 'var(--leaf-200)' }}>Location</h4>
+                  <p style={{ color: 'var(--leaf-100)' }}>Allahabad, Uttar Pradesh</p>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-green-200">Company</h4>
-                  <p className="text-green-100">NEXA GROW FARMER PRODUCER COMPANY LIMITED</p>
+                  <h4 className="font-semibold" style={{ color: 'var(--leaf-200)' }}>Company</h4>
+                  <p style={{ color: 'var(--leaf-100)' }}>NEXA GROW FARMER PRODUCER COMPANY LIMITED</p>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-green-200">Address</h4>
-                  <p className="text-green-100">C/O Shesh Nath Mishr, House No. 55, Kanewra, Manda, Meja, Allahabad- 212104, Uttar Pradesh</p>
+                  <h4 className="font-semibold" style={{ color: 'var(--leaf-200)' }}>Address</h4>
+                  <p style={{ color: 'var(--leaf-100)' }}>C/O Shesh Nath Mishr, House No. 55, Kanewra, Manda, Meja, Allahabad- 212104, Uttar Pradesh</p>
                 </div>
               </div>
 
               <div className="border-t border-white/20 pt-8">
-                <p className="text-xl font-semibold text-green-200 mb-2">
-                &ldquo;Nourishing You, Empowering Them.&rdquo;
+                <p className="text-xl font-semibold mb-2" style={{ color: 'var(--leaf-200)' }}>
+                  &ldquo;Nourishing You, Empowering Them.&rdquo;
                 </p>
-                <p className="text-green-100">
+                <p style={{ color: 'var(--leaf-100)' }}>
                   NexaGrow — Your Organic Wellness Destination
                 </p>
               </div>
