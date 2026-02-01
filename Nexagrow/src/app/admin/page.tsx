@@ -186,24 +186,6 @@ export default function AdminPanel() {
     setProductModalOpen(true);
   };
 
-  const handleAddBox = () => {
-    setBox({ 
-      name: '', 
-      description: '', 
-      price: 0
-    });
-    setBoxModalOpen(true);
-  };
-
-  const handleAddNamkeen = () => {
-    setNamkeen({ 
-      name: '', 
-      description: '', 
-      pricing: [{ quantity: 0, unit: 'gm', price: 0 }]
-    });
-    setNamkeenModalOpen(true);
-  };
-
   // Edit handlers
   const handleEditProduct = (p: Product) => {
     setProduct({
@@ -504,32 +486,6 @@ export default function AdminPanel() {
               >
                 <Plus className="w-5 h-5" />
                 Add Moringa
-              </button>
-              <button
-                onClick={() => {
-                  handleAddBox();
-                  setDrawerOpen(false);
-                }}
-                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
-                style={{ backgroundColor: 'var(--leaf-600)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
-              >
-                <Plus className="w-5 h-5" />
-                Add Box
-              </button>
-              <button
-                onClick={() => {
-                  handleAddNamkeen();
-                  setDrawerOpen(false);
-                }}
-                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
-                style={{ backgroundColor: 'var(--leaf-600)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
-              >
-                <Plus className="w-5 h-5" />
-                Add Namkeen
               </button>
               <button
                 onClick={() => {
