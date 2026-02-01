@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Book, Leaf, Users, Shield, Award, Package, Truck, Heart, Sprout } from 'lucide-react';
+import { Book, Leaf, Users, Shield, Award, Package, Heart, Sprout } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 
 export default function DocumentationPage() {
@@ -40,7 +40,7 @@ export default function DocumentationPage() {
               heal not just our bodies, but the communities that grow it.
             </p>
             <p className="text-lg font-semibold" style={{ color: 'var(--leaf-700)' }}>
-              Our philosophy is simple: If it isn't chemical-free, it isn't food.
+              Our philosophy is simple: If it isn&apos;t chemical-free, it isn&apos;t food.
             </p>
           </div>
         </section>
@@ -69,7 +69,7 @@ export default function DocumentationPage() {
                   cycle that results in better, safer crops for you.</li>
               </ul>
               <p className="mt-4 italic">
-                When you buy from us, you aren't just choosing health for yourself; you are supporting a
+                When you buy from us, you aren&apos;t just choosing health for yourself; you are supporting a
                 system that rewards honest, hard work.
               </p>
             </div>
@@ -87,11 +87,11 @@ export default function DocumentationPage() {
             <p>
               In our pursuit of accessible nutrition, we specialize in transforming raw, organic bounty into
               convenient, nutrient-dense superfoods. We understand that modern life is fast-paced, but your
-              health shouldn't compromise.
+              health shouldn&apos;t compromise.
             </p>
             <p>
               We provide high-potency nutrition that fuels your modern lifestyle. We understand that
-              "processed" has become a bad word—associated with salty, fatty, unhealthy snacks. We are
+              &quot;processed&quot; has become a bad word—associated with salty, fatty, unhealthy snacks. We are
               changing that definition. We take fresh, pesticide-free produce and use advanced, minimal
               processing to lock in nutrients, creating superfoods that are as convenient as they are powerful.
             </p>

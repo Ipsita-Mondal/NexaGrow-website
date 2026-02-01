@@ -164,7 +164,7 @@ export default function SawamaniAdminPage(): React.JSX.Element {
     if (currentPage !== 1) {
       setCurrentPage(1);
     }
-  }, [appliedFilters]);
+  }, [appliedFilters, currentPage]);
 
   const formatDate = (dateString: string): string => {
     return new Date(dateString).toLocaleDateString('en-IN', {

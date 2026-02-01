@@ -27,6 +27,6 @@ export { default as Navbar } from './Navbar';
 export { default as ProductCarousel } from './ProductCarousel';
 export { default as ProductExcellence } from './ProductExcellence';
 export { SawamaniForm } from './SawamaniForm';
-export { default as SessionProvider } from './SessionProvider';
+export { SessionProvider } from './SessionProvider';
 export { default as SigninPopup } from './SigninPopup';
 export { default as UPIPayment } from './UPIPayment';

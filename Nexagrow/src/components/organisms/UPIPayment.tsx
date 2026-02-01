@@ -395,8 +395,8 @@ export default function UPIPayment({
                 disabled={!customerUpiId.trim()}
                 className="w-full text-white py-4 px-6 rounded-lg text-lg font-semibold transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 style={{ backgroundColor: 'var(--leaf-600)' }}
-                onMouseEnter={(e) => { !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = 'var(--leaf-700)'); }}
-                onMouseLeave={(e) => { !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = 'var(--leaf-600)'); }}
+                onMouseEnter={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
                 <CheckCircle className="w-5 h-5" />
                 I have made the payment

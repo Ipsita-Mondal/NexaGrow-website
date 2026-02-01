@@ -84,9 +84,9 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json(product, { status: 201 });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Create product error:", error);
-    const errorMessage = error?.message || "Failed to create product";
+    const errorMessage = error instanceof Error ? error.message : "Failed to create product";
     return NextResponse.json({ message: errorMessage, error: String(error) }, { status: 500 });
   }
 }

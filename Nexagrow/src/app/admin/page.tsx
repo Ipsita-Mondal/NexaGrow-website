@@ -6,7 +6,7 @@ import AddProducts from "@/components/AddProduct";
 import AddBox from "@/components/AddBox";
 import AddNamkeen from "@/components/AddNamkeen";
 import AdminLogin from "@/components/AdminLoginForm";
-import { Package, Edit, Trash2, Plus, IndianRupee, Box, Cookie, Lock } from "lucide-react";
+import { Package, Edit, Trash2, Plus, IndianRupee, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 
@@ -319,9 +319,9 @@ export default function AdminPanel() {
       
       setProductModalOpen(false);
       fetchProducts();
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error details:", error);
-      const errorMessage = error?.message || String(error) || "Failed to save product";
+      const errorMessage = error instanceof Error ? error.message : String(error) || "Failed to save product";
       alert(`Failed to save product: ${errorMessage}`);
     }
   };
@@ -504,6 +504,32 @@ export default function AdminPanel() {
               >
                 <Plus className="w-5 h-5" />
                 Add Moringa
+              </button>
+              <button
+                onClick={() => {
+                  handleAddBox();
+                  setDrawerOpen(false);
+                }}
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+              >
+                <Plus className="w-5 h-5" />
+                Add Box
+              </button>
+              <button
+                onClick={() => {
+                  handleAddNamkeen();
+                  setDrawerOpen(false);
+                }}
+                className="text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
+              >
+                <Plus className="w-5 h-5" />
+                Add Namkeen
               </button>
               <button
                 onClick={() => {

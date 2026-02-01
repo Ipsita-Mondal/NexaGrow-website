@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Phone, Mail, MapPin, Clock, Leaf, Shield, Award } from 'lucide-react';
+import { Phone, Mail, MapPin, Leaf, Shield, Award } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { EnquiryForm } from '@/components/EnquiryForm';
 
@@ -21,7 +21,7 @@ export default function ContactPage() {
             <Leaf className="w-8 h-8" style={{ color: 'var(--leaf-600)' }} />
           </div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Get in touch with NexaGrow. We're here to help you with all your organic product needs.
+            Get in touch with NexaGrow. We&apos;re here to help you with all your organic product needs.
           </p>
         </div>
 
