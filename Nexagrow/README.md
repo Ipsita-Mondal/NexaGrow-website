@@ -25,3 +25,17 @@ A modern web presence for **Delhi Wala Halwai**, a beloved Indian sweets and sna
 
 The website is fully responsive and optimized for desktops, tablets, and smartphones, ensuring a smooth experience for every user.
 
+---
+
+## 🏗️ Component Architecture (Atomic Design)
+
+The UI follows **Atomic Design** for clean, maintainable component structure:
+
+| Tier | Location | Description |
+|------|----------|-------------|
+| **Atoms** | `src/components/atoms/` | Basic building blocks (Button, etc.) |
+| **Molecules** | `src/components/molecules/` | Combinations of atoms (future) |
+| **Organisms** | `src/components/organisms/` | Complex sections (Navbar, Hero, ProductExcellence) |
+
+See `src/components/ARCHITECTURE.md` for full documentation.
+
