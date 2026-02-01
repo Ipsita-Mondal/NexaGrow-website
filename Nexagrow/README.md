@@ -1,23 +1,22 @@
+# NexaGrow 🌿
 
-# Delhi Wala Halwai 🍬
-
-A modern web presence for **Delhi Wala Halwai**, a beloved Indian sweets and snacks brand — bringing the warmth of traditional flavors into the digital world.
+A modern web presence for **NexaGrow**, an organic wellness brand focused on premium Moringa products — bringing nature's powerhouse to your daily routine.
 
 ---
 
 ## 📌 Project Overview
 
-**Delhi Wala Halwai** is a heritage sweets and snacks business based in Delhi, known for its authenticity, variety, and festive spirit. This website was created to:
+**NexaGrow** is committed to providing fresh organic produce and high-potency natural supplements, with a focus on premium Moringa powder. This website was created to:
 
-* Showcase their range of sweets, namkeen, and festive gift boxes.
-* Build brand credibility and online visibility.
-* Provide an easy browsing experience across all devices.
+* Showcase premium Moringa products and organic offerings
+* Build brand credibility and online visibility
+* Provide an easy shopping experience across all devices
 
 ---
 
 ## 🌐 Live Site
 
-🔗 [www.delhiwalahalwai.com](https://www.delhiwalahalwai.com)
+🔗 [NexaGrow Website](https://nexagrow.com)
 
 
 
