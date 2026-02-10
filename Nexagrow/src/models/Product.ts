@@ -18,15 +18,14 @@ export type Product = {
   description: string;
   image?: string;
   price: number; // Added the price property
-    
-    type?: string;
-   
-    pricing?: Array<{
-      quantity: number;
-      unit: string;
-      price: number;
-    }>;
-  };
+  type?: string;
+  gstPercentage?: number; // Applicable GST % (e.g. 0, 5, 12, 18)
+  pricing?: Array<{
+    quantity: number;
+    unit: string;
+    price: number;
+  }>;
+};
 
 
 export interface IProduct {
@@ -35,6 +34,7 @@ export interface IProduct {
   description: string;
   image: string;
   type: ProductType;
+  gstPercentage?: number; // Applicable GST % (e.g. 0, 5, 12, 18)
   pricing: IPricing[]; // Array of quantity-price combinations
 }
 
@@ -57,6 +57,7 @@ const ProductSchema = new Schema<IProduct>({
     enum: Object.values(ProductType),
     default: ProductType.Healthy,
   },
+  gstPercentage: { type: Number, default: 18, min: 0, max: 100 },
   pricing: { 
     type: [PricingSchema], 
     required: true,

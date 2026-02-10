@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   
   try {
     const body = await req.json();
-    const { name, description, type = "healthy", imageBase64, pricing } = body;
+    const { name, description, type = "healthy", imageBase64, pricing, gstPercentage } = body;
 
     // Validate required fields
     if (!name || !description) {
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Product image is required" }, { status: 400 });
     }
 
-    const product = await Product.create({
+    const productData: Record<string, unknown> = {
       name,
       description,
       type,
@@ -81,7 +81,11 @@ export async function POST(req: NextRequest) {
         unit: p.unit,
         price: Number(p.price)
       }))
-    });
+    };
+    if (gstPercentage !== undefined && typeof gstPercentage === 'number' && gstPercentage >= 0 && gstPercentage <= 100) {
+      productData.gstPercentage = gstPercentage;
+    }
+    const product = await Product.create(productData);
 
     return NextResponse.json(product, { status: 201 });
   } catch (error: unknown) {

@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { ArrowLeft, AlertCircle } from 'lucide-react';
 import { CartItem } from '@/hooks/useCart';
-import Image from 'next/image';
 import axios from 'axios';
 
 export interface ShippingAddress {

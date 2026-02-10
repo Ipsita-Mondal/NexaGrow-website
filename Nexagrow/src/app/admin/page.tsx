@@ -22,6 +22,7 @@ interface ProductPayload {
   description: string;
   type: string;
   pricing: Pricing[];
+  gstPercentage?: number;
   imageBase64?: string;
   image?: string;
 }
@@ -33,6 +34,7 @@ interface Product {
   image?: string;
   imageBase64?: string;
   type?: string;
+  gstPercentage?: number;
   pricing: Pricing[];
 }
 interface BoxPayload {
@@ -102,6 +104,7 @@ export default function AdminPanel() {
   const [product, setProduct] = useState<Product>({ 
     name: '', 
     description: '', 
+    gstPercentage: 18,
     pricing: [{ quantity: 0, unit: 'gm', price: 0 }]
   });
   const [box, setBox] = useState<BoxItem>({ 
@@ -181,6 +184,7 @@ export default function AdminPanel() {
     setProduct({ 
       name: '', 
       description: '', 
+      gstPercentage: 18,
       pricing: [{ quantity: 0, unit: 'gm', price: 0 }]
     });
     setProductModalOpen(true);
@@ -277,6 +281,10 @@ export default function AdminPanel() {
         type: product.type || "healthy",
         pricing: validPricing
       };
+
+      if (product.gstPercentage !== undefined && product.gstPercentage >= 0 && product.gstPercentage <= 100) {
+        payload.gstPercentage = product.gstPercentage;
+      }
 
       if (product.imageBase64?.startsWith("data:image")) {
         payload.imageBase64 = product.imageBase64;

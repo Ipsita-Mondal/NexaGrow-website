@@ -7,25 +7,25 @@ import AgricultureCollage from './AgricultureCollage';
 const About = () => {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ background: 'linear-gradient(to bottom right, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
-      {/* Hero Section – compact, space used for tagline */}
+      {/* Hero Section – compact logo, tagline and attributes */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 opacity-20" style={{ background: 'linear-gradient(to right, var(--leaf-500), var(--leaf-400))' }}></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 md:py-6" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
           <div className="text-center" style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-            <div className="flex justify-center mb-2">
+            <div className="flex justify-center mb-1">
               <Image
                 src="/NG.png"
                 alt="NexaGrow"
-                width={420}
-                height={420}
-                className="w-[280px] h-auto sm:w-[340px] md:w-[400px] lg:w-[420px] object-contain drop-shadow-2xl"
+                width={320}
+                height={320}
+                className="w-[140px] h-auto sm:w-[180px] md:w-[220px] lg:w-[260px] object-contain drop-shadow-xl"
                 priority
               />
             </div>
-            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mt-2 font-semibold" style={{ color: 'var(--leaf-700)' }}>
+            <p className="text-base md:text-lg max-w-2xl mx-auto leading-snug mt-1 font-semibold" style={{ color: 'var(--leaf-700)' }}>
               Our philosophy is simple: If it isn&apos;t chemical-free, it isn&apos;t food.
             </p>
-            <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-4 text-sm font-medium" style={{ color: 'var(--leaf-600)' }}>
+            <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-2 text-xs sm:text-sm font-medium" style={{ color: 'var(--leaf-600)' }}>
               <span>Chemical-Free</span>
               <span className="opacity-50" aria-hidden>•</span>
               <span>Community First</span>

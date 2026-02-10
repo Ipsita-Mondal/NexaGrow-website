@@ -17,6 +17,7 @@ interface Product {
   image?: string;
   imageBase64?: string;
   type?: string;
+  gstPercentage?: number;
   pricing: Pricing[];
 }
 
@@ -118,6 +119,24 @@ export default function AddProducts({
             rows={3}
             required
           />
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              GST Percentage (%)
+            </label>
+            <input
+              name="gstPercentage"
+              type="number"
+              min={0}
+              max={100}
+              step={0.01}
+              value={product.gstPercentage ?? 18}
+              onChange={(e) => setProduct((prev) => ({ ...prev, gstPercentage: e.target.value === '' ? undefined : Number(e.target.value) }))}
+              placeholder="e.g. 0, 5, 12, 18"
+              className="border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+            <p className="text-xs text-gray-500 mt-1">Applicable GST rate for this product (e.g. 0, 5, 12, 18). Default: 18%</p>
+          </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">

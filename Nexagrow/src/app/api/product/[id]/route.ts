@@ -13,6 +13,7 @@ interface ProductUpdateData {
   name?: string;
   description?: string;
   type?: string;
+  gstPercentage?: number;
   pricing?: Pricing[];
   image?: string;
 }
@@ -21,6 +22,7 @@ interface ProductRequestBody {
   name?: string;
   description?: string;
   type?: string;
+  gstPercentage?: number;
   pricing?: Pricing[];
   image?: string;
   imageBase64?: string;
@@ -64,7 +66,7 @@ export async function PUT(
 
   try {
     const body: ProductRequestBody = await req.json();
-    const { name, description, type, image, imageBase64, pricing } = body;
+    const { name, description, type, image, imageBase64, pricing, gstPercentage } = body;
 
     const update: ProductUpdateData = {};
 
@@ -72,6 +74,9 @@ export async function PUT(
     if (name !== undefined) update.name = name;
     if (description !== undefined) update.description = description;
     if (type !== undefined) update.type = type;
+    if (gstPercentage !== undefined && typeof gstPercentage === 'number' && gstPercentage >= 0 && gstPercentage <= 100) {
+      update.gstPercentage = gstPercentage;
+    }
 
     // Handle pricing validation and update
     if (pricing !== undefined) {
