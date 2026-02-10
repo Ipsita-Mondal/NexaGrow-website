@@ -3,6 +3,7 @@
  * These are distinct sections of an interface that function as a unit.
  */
 export { default as About } from './About';
+export { default as AgricultureCollage } from './AgricultureCollage';
 export { default as AboutUs } from './AboutUs';
 export { default as AddBox } from './AddBox';
 export { default as AddNamkeen } from './AddNamkeen';
@@ -29,4 +30,5 @@ export { default as ProductExcellence } from './ProductExcellence';
 export { SawamaniForm } from './SawamaniForm';
 export { SessionProvider } from './SessionProvider';
 export { default as SigninPopup } from './SigninPopup';
+export { default as Testimonials } from './Testimonials';
 export { default as UPIPayment } from './UPIPayment';

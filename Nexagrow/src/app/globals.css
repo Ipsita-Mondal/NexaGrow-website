@@ -256,6 +256,22 @@ body {
   animation: slide-up-3 1.2s ease-out 0.4s both;
 }
 
+/* Testimonials: slide in from left */
+@keyframes testimonial-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-testimonial-slide-in {
+  animation: testimonial-slide-in 0.6s ease-out both;
+}
+
 .animate-fade-in-delay {
   animation: fade-in 1s ease-in 0.6s both;
 }

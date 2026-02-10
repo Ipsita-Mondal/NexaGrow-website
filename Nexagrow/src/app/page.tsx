@@ -7,6 +7,7 @@ import Hero from "../components/Hero";
 import Benefits from "@/components/Benefits";
 import LatestProduct from "@/components/LatestSweet";
 import ProductExcellence from "@/components/ProductExcellence";
+import AgricultureCollage from "@/components/organisms/AgricultureCollage";
 import InteractiveMap from '@/components/InteractiveMap';
 import FloatingEnquiryButton from "@/components/FloatingEnquiryButton";
 import About from "@/components/About";
@@ -32,6 +33,12 @@ export default function Home() {
 
         {/* Product Excellence - after latest/moringa products, before map */}
         <ProductExcellence />
+
+        {/* Agriculture / farming collage */}
+        <AgricultureCollage
+          title="From Our Farms"
+          subtitle="Organic farming and sustainable practices at the heart of what we do."
+        />
 
         <section className="max-w-7xl mx-auto px-4 py-8"> 
           <InteractiveMap /> 

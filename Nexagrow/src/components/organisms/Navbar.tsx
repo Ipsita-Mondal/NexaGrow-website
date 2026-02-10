@@ -139,9 +139,9 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
             <Image
               src="/NG.png"
               alt="NexaGrow Logo"
-              className="h-10 object-contain"
-              width={60}
-              height={40}
+              className="h-14 object-contain"
+              width={84}
+              height={56}
             />
             <span className="font-semibold text-green-800">Menu</span>
           </div>
@@ -389,7 +389,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-visible">
         {/* Subtle vertical light streaks effect */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute left-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
@@ -397,10 +397,10 @@ export default function Navbar() {
           <div className="absolute right-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
         </div>
         
-        <div className="relative flex items-center justify-between px-4 sm:px-8 py-4 mx-auto max-w-7xl">
+        <div className="relative flex items-center justify-between px-4 sm:px-8 py-0 mx-auto max-w-7xl h-[4.5rem] min-h-[4.5rem] overflow-visible">
           
           {/* Mobile Hamburger Menu - Left Side */}
-          <div className="flex items-center space-x-3 z-10">
+          <div className="flex items-center space-x-3 z-10 h-full">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               className="p-2 rounded-lg hover:bg-white/20 transition-colors md:hidden"
@@ -408,12 +408,12 @@ export default function Navbar() {
               <FiMenu className="h-6 w-6 drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
             </button>
             
-            {/* NG Logo - Left Side */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center">
+            {/* NG Logo - Left Side - bigger, overflows thin bar */}
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center flex-shrink-0">
               <Image
                 src="/NG.png"
                 alt="NexaGrow Logo"
-                className="h-[6.5rem] sm:h-[7rem] md:h-[7.5rem] lg:h-[9rem] object-contain drop-shadow-md"
+                className="h-[8.5rem] sm:h-[7.5rem] md:h-[8rem] lg:h-[8.5rem] object-contain drop-shadow-md"
                 width={260}
                 height={144}
               />
@@ -560,12 +560,12 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* NexaGrow Logo - Right Side (After Account) */}
-              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-8 items-center">
+              {/* NexaGrow Logo - Right Side - bigger, overflows thin bar */}
+              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-8 items-center flex-shrink-0">
                 <Image
                   src="/Nexagrow logo.png"
                   alt="NexaGrow Text Logo"
-                  className="h-[4.5rem] sm:h-[5.5rem] md:h-[6rem] lg:h-[8rem] object-contain drop-shadow-md"
+                  className="h-[5.5rem] sm:h-[6rem] md:h-[6.5rem] lg:h-[7rem] object-contain drop-shadow-md"
                   width={280}
                   height={128}
                 />

@@ -5,7 +5,7 @@ import axios from "axios";
 import type { IProduct } from "../../../models/Product";
 import { useCart } from '../../../app/context/CartContext';
 import Image from "next/image";
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Minus, Plus } from 'lucide-react';
 import Navbar from "@/components/Navbar";
 import { toast } from 'sonner';
 
@@ -20,6 +20,7 @@ export default function MoringaCollection() {
   const [items, setItems] = useState<IProduct[]>([]);
   const [selectedPricing, setSelectedPricing] = useState<{[key: string]: Pricing}>({});
   const [dropdownOpen, setDropdownOpen] = useState<{[key: string]: boolean}>({});
+  const [quantities, setQuantities] = useState<{[key: string]: number}>({});
   const [loading, setLoading] = useState(true);
   const { addToCart } = useCart();
 
@@ -32,12 +33,17 @@ export default function MoringaCollection() {
         setItems(moringaProducts);
 
         const defaultPricing: {[key: string]: Pricing} = {};
+        const defaultQuantities: {[key: string]: number} = {};
         moringaProducts.forEach((product: IProduct) => {
-          if (product._id && product.pricing && product.pricing.length > 0) {
-            defaultPricing[product._id] = product.pricing[0];
+          if (product._id) {
+            defaultQuantities[product._id] = 1;
+            if (product.pricing && product.pricing.length > 0) {
+              defaultPricing[product._id] = product.pricing[0];
+            }
           }
         });
         setSelectedPricing(defaultPricing);
+        setQuantities(defaultQuantities);
         setLoading(false);
       } catch (error) {
         console.error("Error fetching moringa products:", error);
@@ -70,6 +76,14 @@ export default function MoringaCollection() {
     }));
   };
 
+  const setQuantity = (productId: string, delta: number) => {
+    setQuantities(prev => {
+      const current = prev[productId] ?? 1;
+      const next = Math.max(1, Math.min(99, current + delta));
+      return { ...prev, [productId]: next };
+    });
+  };
+
   const handleAddToCart = async (item: IProduct, event: React.MouseEvent) => {
     event.preventDefault();
     event.stopPropagation();
@@ -77,13 +91,14 @@ export default function MoringaCollection() {
     if (!item._id) return;
 
     const selected = selectedPricing[item._id];
+    const qty = quantities[item._id] ?? 1;
 
     try {
-      await addToCart(item._id, 1, selected);
+      await addToCart(item._id, qty, selected);
       toast.success(
-        `${item.name} (${selected.quantity}${getUnitDisplay(selected.unit)}) added to cart!`,
+        `${item.name} (${qty} × ${selected.quantity}${getUnitDisplay(selected.unit)}) added to cart!`,
         {
-          description: `₹${selected.price}`,
+          description: `₹${(selected.price * qty).toFixed(2)}`,
           duration: 3000,
         }
       );
@@ -281,6 +296,34 @@ export default function MoringaCollection() {
                             </div>
                           )}
 
+                          {/* Quantity +/- */}
+                          <div className="flex items-center justify-center gap-3 mb-6" onClick={(e) => e.stopPropagation()}>
+                            <span className="text-sm font-semibold" style={{ color: 'var(--leaf-700)' }}>Qty</span>
+                            <div className="flex items-center gap-2 border-2 rounded-xl p-1" style={{ borderColor: 'var(--leaf-200)' }}>
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); setQuantity(itemId, -1); }}
+                                className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[var(--leaf-100)] transition-colors"
+                                style={{ color: 'var(--leaf-700)' }}
+                                aria-label="Decrease quantity"
+                              >
+                                <Minus className="h-4 w-4" />
+                              </button>
+                              <span className="text-base font-bold min-w-[28px] text-center" style={{ color: 'var(--leaf-800)' }}>
+                                {quantities[itemId] ?? 1}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); setQuantity(itemId, 1); }}
+                                className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[var(--leaf-100)] transition-colors"
+                                style={{ color: 'var(--leaf-700)' }}
+                                aria-label="Increase quantity"
+                              >
+                                <Plus className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </div>
+
                           <div className="flex justify-center" onClick={(e) => e.stopPropagation()}>
                             <button
                               type="button"
@@ -294,9 +337,9 @@ export default function MoringaCollection() {
                               disabled={hasPricingOptions && !selected}
                             >
                               {hasPricingOptions ? (
-                                selected ? <>Add to Cart - ₹{selected.price}</> : 'Select Size First'
+                                selected ? <>Add to Cart - ₹{(selected.price * (quantities[itemId] ?? 1)).toFixed(0)}</> : 'Select Size First'
                               ) : (
-                                <>Add to Cart{item.pricing && item.pricing.length > 0 ? ` - ₹${item.pricing[0].price}` : ''}</>
+                                <>Add to Cart{item.pricing && item.pricing.length > 0 ? ` - ₹${(item.pricing[0].price * (quantities[itemId] ?? 1)).toFixed(0)}` : ''}</>
                               )}
                             </button>
                           </div>

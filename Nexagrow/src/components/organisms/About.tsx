@@ -1,16 +1,18 @@
 import React from 'react';
 import Image from 'next/image';
 import { Heart, Award, Users, Leaf, Star, Sprout, Shield, Truck } from 'lucide-react';
+import Testimonials from './Testimonials';
+import AgricultureCollage from './AgricultureCollage';
 
 const About = () => {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ background: 'linear-gradient(to bottom right, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
-      {/* Hero Section */}
+      {/* Hero Section – compact, space used for tagline */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 opacity-20" style={{ background: 'linear-gradient(to right, var(--leaf-500), var(--leaf-400))' }}></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 sm:pt-12 sm:pb-8 md:pt-14 md:pb-10" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10" style={{ paddingRight: 'max(2rem, env(safe-area-inset-right))' }}>
           <div className="text-center" style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-            <div className="flex justify-center mb-4">
+            <div className="flex justify-center mb-2">
               <Image
                 src="/NG.png"
                 alt="NexaGrow"
@@ -20,8 +22,15 @@ const About = () => {
                 priority
               />
             </div>
-            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mt-4 font-semibold" style={{ color: 'var(--leaf-700)' }}>
+            <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mt-2 font-semibold" style={{ color: 'var(--leaf-700)' }}>
               Our philosophy is simple: If it isn&apos;t chemical-free, it isn&apos;t food.
+            </p>
+            <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-4 text-sm font-medium" style={{ color: 'var(--leaf-600)' }}>
+              <span>Chemical-Free</span>
+              <span className="opacity-50" aria-hidden>•</span>
+              <span>Community First</span>
+              <span className="opacity-50" aria-hidden>•</span>
+              <span>FSSAI Certified</span>
             </p>
           </div>
         </div>
@@ -113,6 +122,15 @@ const About = () => {
         </div>
       </div>
 
+      {/* Image collage – farming & community */}
+      <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Our World in Pictures</h2>
+          <p className="text-lg text-gray-600">Farms, community, and the journey from soil to you</p>
+        </div>
+        <AgricultureCollage compact title="" />
+      </div>
+
       {/* Values Section */}
       <div className="bg-white/50 backdrop-blur-sm py-16">
         <div className="max-w-6xl mx-auto px-4">
@@ -150,6 +168,9 @@ const About = () => {
           </div>
         </div>
       </div>
+
+      {/* Client Testimonials - below What Makes Us Special */}
+      <Testimonials />
 
       {/* Trust Section */}
       <div className="py-16" style={{ background: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))' }}>

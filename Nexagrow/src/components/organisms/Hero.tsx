@@ -55,22 +55,22 @@ const Hero = () => {
             {/* Headline with staggered animations – responsive sizing */}
             <div className="space-y-1 sm:space-y-2">
               <h1 className="font-bold leading-tight">
-                <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl uppercase animate-slide-up-1" style={{ color: 'var(--leaf-800)' }}>THE</span>
-                <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase animate-slide-up-2 leading-tight" style={{ color: 'var(--leaf-800)' }}>HARMONY</span>
-                <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase animate-slide-up-3 leading-tight" style={{ color: 'var(--leaf-900)' }}>OF MORINGA</span>
+                <span className="block text-3xl sm:text-3xl md:text-4xl lg:text-5xl uppercase animate-slide-up-1" style={{ color: 'var(--leaf-800)' }}>THE</span>
+                <span className="block text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase animate-slide-up-2 leading-tight" style={{ color: 'var(--leaf-800)' }}>HARMONY</span>
+                <span className="block text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl uppercase animate-slide-up-3 leading-tight" style={{ color: 'var(--leaf-900)' }}>OF MORINGA</span>
               </h1>
             </div>
 
-            {/* Sub-headline */}
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl font-medium animate-fade-in-delay" style={{ color: 'var(--leaf-800)' }}>
+            {/* Sub-headline – bigger on phone */}
+            <p className="text-xl sm:text-lg md:text-xl lg:text-2xl font-medium animate-fade-in-delay" style={{ color: 'var(--leaf-800)' }}>
               Nature&apos;s answer to everyday health
             </p>
 
-            {/* CTA Button – leaf/stem theme */}
+            {/* CTA Button – leaf/stem theme, bigger on phone */}
             <div className="pt-2 sm:pt-4 animate-fade-in-delay-2">
               <Link
                 href="/collections/moringa"
-                className="inline-block text-white font-bold py-3 px-6 sm:py-4 sm:px-8 rounded-full text-base sm:text-lg md:text-xl transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl animate-pulse-slow"
+                className="inline-block text-white font-bold py-4 px-8 sm:py-4 sm:px-8 rounded-full text-xl sm:text-lg md:text-xl transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl animate-pulse-slow"
                 style={{ backgroundColor: 'var(--leaf-600)' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
@@ -82,13 +82,6 @@ const Hero = () => {
 
           {/* Right Side - Product Image is already in the background image */}
           <div className="hidden lg:block"></div>
-        </div>
-
-        {/* Pagination Dots – leaf theme */}
-        <div className="flex justify-center items-center gap-2 mt-4 sm:mt-8 animate-fade-in-delay-3 flex-shrink-0">
-          <div className="w-2 h-2 rounded-full bg-white animate-bounce-slow" style={{ borderWidth: 2, borderColor: 'var(--leaf-300)' }}></div>
-          <div className="w-2 h-2 rounded-full bg-white animate-bounce-slow-delay" style={{ borderWidth: 2, borderColor: 'var(--leaf-300)' }}></div>
-          <div className="w-2 h-2 rounded-full bg-white animate-bounce-slow-delay-2" style={{ borderWidth: 2, borderColor: 'var(--leaf-300)' }}></div>
         </div>
       </div>
 
