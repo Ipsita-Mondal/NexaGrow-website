@@ -508,48 +508,75 @@ export default function UPIPayment({
           )}
         </div>
 
-        {/* Right Column - Order Summary */}
+        {/* Right Column - Order Summary (Invoice-style breakdown) */}
         <div className="bg-white rounded-lg shadow-md p-6">
           <h3 className="text-xl font-semibold text-gray-800 mb-4">Order Summary</h3>
-          
-          <div className="space-y-4 mb-6">
-            {cartItems.slice(0, 3).map((item) => {
-              const itemPrice = item.selectedPricing?.price || item.product.price || 0;
-              return (
-                <div key={`${item.product._id}-${item.selectedPricing?.quantity || 'default'}`} className="flex items-center space-x-3">
-                  <Image
-                    width={48}
-                    height={48}
-                    src={item.product.image || '/placeholder-image.jpg'}
-                    alt={item.product.name}
-                    className="w-12 h-12 rounded-lg object-cover"
-                  />
-                  <div className="flex-1">
-                    <h4 className="font-medium text-gray-800 text-sm">{item.product.name}</h4>
-                    <p className="text-xs text-gray-600">
-                      Qty: {item.quantity}
-                      {item.selectedPricing && (
-                        <span> • {item.selectedPricing.quantity}{item.selectedPricing.unit}</span>
-                      )}
-                    </p>
-                  </div>
-                  <p className="font-semibold text-gray-800 text-sm">₹{(itemPrice * item.quantity).toFixed(2)}</p>
-                </div>
-              );
-            })}
-            
-            {cartItems.length > 3 && (
-              <p className="text-sm text-gray-600 text-center">
-                +{cartItems.length - 3} more items
-              </p>
-            )}
+
+          {/* Itemized list: Particulars, Qty, N/Rate, Value */}
+          <div className="overflow-x-auto mb-3">
+            <table className="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
+              <thead>
+                <tr className="bg-gray-50 text-left">
+                  <th className="py-2 px-2 font-semibold text-gray-700 border-b">Particulars</th>
+                  <th className="py-2 px-2 font-semibold text-gray-700 border-b text-center w-12">Qty</th>
+                  <th className="py-2 px-2 font-semibold text-gray-700 border-b text-right">N/Rate</th>
+                  <th className="py-2 px-2 font-semibold text-gray-700 border-b text-right">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cartItems.map((item, index) => {
+                  const unitPrice = item.selectedPricing?.price ?? item.product.price ?? 0;
+                  const value = unitPrice * item.quantity;
+                  const particulars = item.product.name + (item.selectedPricing ? ` (${item.selectedPricing.quantity}${item.selectedPricing.unit})` : item.product.size ? ` (${item.product.size})` : '');
+                  return (
+                    <tr key={`${item.product._id}-${index}`} className="border-b border-gray-100">
+                      <td className="py-1.5 px-2 text-gray-800 text-xs">{particulars}</td>
+                      <td className="py-1.5 px-2 text-center">{item.quantity}</td>
+                      <td className="py-1.5 px-2 text-right">₹{unitPrice.toFixed(2)}</td>
+                      <td className="py-1.5 px-2 text-right">₹{value.toFixed(2)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-500 mb-3">
+            Items: {cartItems.length} &nbsp; Qty: {cartItems.reduce((s, i) => s + i.quantity, 0)} &nbsp; ₹{calculatedTotals.subtotal.toFixed(2)}
+          </p>
+
+          {/* GST Breakup Details (Amount INR) */}
+          <div className="mb-4">
+            <p className="text-xs font-semibold text-gray-600 mb-1">&lt;&#8212;&#8212; GST Breakup Details &#8212;&#8212;&gt; (Amount INR)</p>
+            <table className="w-full text-xs border border-gray-200 rounded-lg overflow-hidden">
+              <thead>
+                <tr className="bg-gray-50 text-left">
+                  <th className="py-1 px-2 font-semibold text-gray-700 border-b w-8">#</th>
+                  <th className="py-1 px-2 font-semibold text-gray-700 border-b text-right">Taxable Amt</th>
+                  <th className="py-1 px-2 font-semibold text-gray-700 border-b text-right">CGST</th>
+                  <th className="py-1 px-2 font-semibold text-gray-700 border-b text-right">SGST</th>
+                  <th className="py-1 px-2 font-semibold text-gray-700 border-b text-right">Total Amt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-gray-100">
+                  <td className="py-1 px-2">1</td>
+                  <td className="py-1 px-2 text-right">₹{calculatedTotals.subtotal.toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.tax || 0)).toFixed(2)}</td>
+                </tr>
+                <tr className="bg-gray-50 font-semibold">
+                  <td className="py-1 px-2">T:</td>
+                  <td className="py-1 px-2 text-right">₹{calculatedTotals.subtotal.toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.tax || 0)).toFixed(2)}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <div className="space-y-3 text-sm border-t pt-4">
-            <div className="flex justify-between">
-              <span>Subtotal</span>
-              <span>₹{calculatedTotals.subtotal.toFixed(2)}</span>
-            </div>
+          <div className="space-y-2 text-sm border-t pt-4">
             <div className="flex justify-between">
               <span>Shipping</span>
               <span className={calculatedTotals.shippingCost === 0 ? 'text-green-600' : ''}>
@@ -557,22 +584,11 @@ export default function UPIPayment({
               </span>
             </div>
             {calculatedTotals.subtotal >= 1000 && calculatedTotals.shippingCost === 0 && (
-              <div className="text-xs" style={{ color: 'var(--leaf-600)' }}>
-                You saved ₹59 on shipping!
-              </div>
+              <div className="text-xs" style={{ color: 'var(--leaf-600)' }}>You saved ₹59 on shipping!</div>
             )}
-            {calculatedTotals.subtotal < 1000 && (
-              <div className="text-xs text-blue-600">
-                Order below ₹1000, shipping charges apply
-              </div>
-            )}
-            <div className="flex justify-between">
-              <span>Tax (GST 18%)</span>
-              <span>₹{calculatedTotals.tax.toFixed(2)}</span>
-            </div>
             <div className="border-t pt-3">
               <div className="flex justify-between font-semibold text-lg">
-                <span>Total</span>
+                <span>Amount to pay</span>
                 <span>₹{calculatedTotals.totalAmount.toFixed(2)}</span>
               </div>
             </div>

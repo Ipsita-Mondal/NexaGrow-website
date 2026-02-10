@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import { signIn, useSession } from 'next-auth/react';
 import Image from 'next/image';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus, Minus } from 'lucide-react';
 import Link from 'next/link';
 import SignInPopup from '@/components/SigninPopup';
 
@@ -378,66 +378,104 @@ export default function ProductPage() {
                 <p className="text-sm text-gray-600">Inclusive of all Taxes</p>
               </div>
 
-              {/* Weight/Size Options */}
-              {product.pricing && product.pricing.length > 0 && (
-                <div className="mb-6">
-                  <div className="mb-3">
-                    <span className="text-gray-700 font-medium">Weight: </span>
-                    <span className="font-semibold">
-                      {selectedPricing ? `${selectedPricing.quantity} ${selectedPricing.unit.toUpperCase()}` : `${product.pricing[0].quantity} ${product.pricing[0].unit.toUpperCase()}`}
-                    </span>
-                  </div>
-                  
-                  {product.pricing.length > 1 && (
-                    <div className="flex gap-2 flex-wrap">
-                      {product.pricing.map((pricing, index) => (
-                        <button
-                          key={index}
-                          onClick={() => handlePricingChange({ ...pricing, unit: pricing.unit as 'gm' | 'kg' | 'piece' | 'dozen' })}
-                          className="px-4 py-2 rounded-full border-2 transition-colors"
-                          style={{
-                            backgroundColor: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-100)' : undefined,
-                            borderColor: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-400)' : 'var(--leaf-200)',
-                            color: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-700)' : 'var(--leaf-700)'
-                          }}
+              {/* Select Size & Price + Quantity (inline) */}
+              {(product.pricing && product.pricing.length > 0) || productType === 'bhaji' ? (
+                <div className="mb-8">
+                  <label className="block text-gray-700 font-semibold mb-3">Select Size & Price:</label>
+                  <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+                    {/* Size/price display or selector */}
+                    <div className="flex-1 min-w-0">
+                      {product.pricing && product.pricing.length > 1 ? (
+                        <div className="flex gap-2 flex-wrap">
+                          {product.pricing.map((pricing, index) => (
+                            <button
+                              key={index}
+                              onClick={() => handlePricingChange({ ...pricing, unit: pricing.unit as 'gm' | 'kg' | 'piece' | 'dozen' })}
+                              className="px-4 py-2.5 rounded-xl border-2 transition-colors"
+                              style={{
+                                backgroundColor: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-100)' : undefined,
+                                borderColor: selectedPricing && selectedPricing.quantity === pricing.quantity && selectedPricing.unit === pricing.unit ? 'var(--leaf-400)' : 'var(--leaf-200)',
+                                color: 'var(--leaf-800)'
+                              }}
+                            >
+                              {pricing.quantity}{pricing.unit === 'piece' ? 'pc' : pricing.unit} · ₹{pricing.price}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <div
+                          className="w-full flex items-center justify-between p-4 border-2 rounded-xl bg-white"
+                          style={{ borderColor: 'var(--leaf-200)' }}
                         >
-                          {pricing.quantity} {pricing.unit}
-                        </button>
-                      ))}
+                          <div>
+                            <span className="font-semibold block" style={{ color: 'var(--leaf-800)' }}>
+                              {selectedPricing ? `${selectedPricing.quantity}${selectedPricing.unit === 'piece' ? 'pc' : selectedPricing.unit}` : product.pricing?.[0] ? `${product.pricing[0].quantity}${product.pricing[0].unit === 'piece' ? 'pc' : product.pricing[0].unit}` : '1pc'}
+                            </span>
+                            <span className="text-lg font-bold" style={{ color: 'var(--leaf-600)' }}>
+                              ₹{getCurrentPrice()}
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </div>
+                    {/* Quantity +/- */}
+                    <div className="flex items-center gap-2 border-2 rounded-xl p-1.5 shrink-0" style={{ borderColor: 'var(--leaf-200)' }}>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                        className="w-10 h-10 flex items-center justify-center rounded-lg transition-colors hover:bg-[var(--leaf-100)]"
+                        style={{ color: 'var(--leaf-700)' }}
+                        aria-label="Decrease quantity"
+                      >
+                        <Minus className="h-5 w-5" />
+                      </button>
+                      <span className="text-lg font-bold min-w-[2rem] text-center" style={{ color: 'var(--leaf-800)' }}>
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(quantity + 1)}
+                        className="w-10 h-10 flex items-center justify-center rounded-lg transition-colors hover:bg-[var(--leaf-100)]"
+                        style={{ color: 'var(--leaf-700)' }}
+                        aria-label="Increase quantity"
+                      >
+                        <Plus className="h-5 w-5" />
+                      </button>
+                    </div>
+                  </div>
+                  {product.pricing && product.pricing.length > 1 && (
+                    <p className="text-xs mt-2 font-medium" style={{ color: 'var(--leaf-600)' }}>
+                      {product.pricing.length} size options available
+                    </p>
                   )}
                 </div>
-              )}
-
-              {/* For bhaji boxes, show unit type */}
-              {productType === 'bhaji' && (!product.pricing || product.pricing.length === 0) && (
-                <div className="mb-6">
-                  <div className="mb-3">
-                    <span className="text-gray-700 font-medium">Unit: </span>
-                    <span className="font-semibold">1 PIECE</span>
+              ) : (
+                /* Fallback: quantity only when no pricing block */
+                <div className="mb-8">
+                  <span className="text-gray-700 font-medium mb-3 block">Quantity</span>
+                  <div className="flex items-center gap-2 border-2 rounded-xl p-1.5 w-fit" style={{ borderColor: 'var(--leaf-200)' }}>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-[var(--leaf-100)] transition-colors"
+                      style={{ color: 'var(--leaf-700)' }}
+                      aria-label="Decrease quantity"
+                    >
+                      <Minus className="h-5 w-5" />
+                    </button>
+                    <span className="text-lg font-bold min-w-[2rem] text-center" style={{ color: 'var(--leaf-800)' }}>{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(quantity + 1)}
+                      className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-[var(--leaf-100)] transition-colors"
+                      style={{ color: 'var(--leaf-700)' }}
+                      aria-label="Increase quantity"
+                    >
+                      <Plus className="h-5 w-5" />
+                    </button>
                   </div>
                 </div>
               )}
-
-              {/* Quantity Selector */}
-              <div className="mb-8">
-                <span className="text-gray-700 font-medium mb-3 block">Quantity</span>
-                <div className="flex items-center gap-4">
-                  <button 
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="w-10 h-10 flex items-center justify-center border-2 border-gray-200 rounded-lg hover:border-gray-300 transition-colors text-gray-600 font-medium"
-                  >
-                    −
-                  </button>
-                  <span className="text-lg font-semibold w-8 text-center">{quantity}</span>
-                  <button 
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="w-10 h-10 flex items-center justify-center border-2 border-gray-200 rounded-lg hover:border-gray-300 transition-colors text-gray-600 font-medium"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
 
               {/* Add to Cart Button */}
               <div className="mt-auto">
@@ -455,7 +493,7 @@ export default function ProductPage() {
                     ? 'Adding to Cart...' 
                     : status === "unauthenticated"
                     ? 'Sign in to Add to Cart'
-                    : 'Add to Cart'
+                    : `Add to Cart - ₹${(getCurrentPrice() * quantity).toFixed(0)}`
                   }
                 </button>
               </div>

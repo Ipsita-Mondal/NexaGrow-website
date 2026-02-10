@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSession, signIn } from 'next-auth/react';
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Plus, Minus } from 'lucide-react';
 import { useCart } from '@/app/context/CartContext';
 import { useProducts } from "@/hooks/useProducts";
 import SignInPopup from './SigninPopup';
@@ -43,7 +43,16 @@ export default function LatestSweet() {
 
   const [selectedPricing, setSelectedPricing] = useState<{ [key: string]: Pricing }>({});
   const [dropdownOpen, setDropdownOpen] = useState<{ [key: string]: boolean }>({});
+  const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
   const [showSignInPopup, setShowSignInPopup] = useState(false);
+
+  const setQuantity = (productId: string, delta: number) => {
+    setQuantities((prev) => {
+      const current = prev[productId] ?? 1;
+      const next = Math.max(1, current + delta);
+      return { ...prev, [productId]: next };
+    });
+  };
 
   const latestItems = useMemo(() => {
     // Show products marked as "latest" or all products if none marked as latest
@@ -112,14 +121,15 @@ export default function LatestSweet() {
     try {
       console.log('Adding to cart:', { itemId: item._id, selected }); // Debug log
       // Pass the selected pricing to the cart
-      await addToCart(item._id, 1, selected);
+      const qty = quantities[item._id] ?? 1;
+      await addToCart(item._id, qty, selected);
       console.log('Successfully added to cart'); // Debug log
-      
+
       // Show success toast
       toast.success(
-        `${item.name} (${selected.quantity}${getUnitDisplay(selected.unit)}) added to cart!`,
+        `${item.name} (${selected.quantity}${getUnitDisplay(selected.unit)} × ${qty}) added to cart!`,
         {
-          description: `₹${selected.price}`,
+          description: `₹${(selected.price * qty).toFixed(0)}`,
           duration: 3000,
         }
       );
@@ -264,6 +274,34 @@ export default function LatestSweet() {
                       </div>
                     )}
 
+                    {/* Quantity +/- */}
+                    <div className="flex items-center justify-center gap-3 mb-6">
+                      <span className="text-sm font-semibold" style={{ color: 'var(--leaf-700)' }}>Qty</span>
+                      <div className="flex items-center gap-2 border-2 rounded-xl p-1" style={{ borderColor: 'var(--leaf-200)' }}>
+                        <button
+                          type="button"
+                          onClick={() => setQuantity(itemId, -1)}
+                          className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[var(--leaf-100)] transition-colors"
+                          style={{ color: 'var(--leaf-700)' }}
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus className="h-4 w-4" />
+                        </button>
+                        <span className="text-base font-bold min-w-[28px] text-center" style={{ color: 'var(--leaf-800)' }}>
+                          {quantities[itemId] ?? 1}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setQuantity(itemId, 1)}
+                          className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[var(--leaf-100)] transition-colors"
+                          style={{ color: 'var(--leaf-700)' }}
+                          aria-label="Increase quantity"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+
                     <div className="flex justify-center">
                       <button
                         type="button"
@@ -277,9 +315,9 @@ export default function LatestSweet() {
                         disabled={hasPricingOptions && !selected}
                       >
                         {hasPricingOptions ? (
-                          selected ? `Add to Cart - ₹${selected.price}` : 'Select Size First'
+                          selected ? `Add to Cart - ₹${((selected.price) * (quantities[itemId] ?? 1)).toFixed(0)}` : 'Select Size First'
                         ) : (
-                          `Add to Cart${item.pricing?.[0]?.price ? ` - ₹${item.pricing[0].price}` : ''}`
+                          `Add to Cart${item.pricing?.[0]?.price ? ` - ₹${(item.pricing[0].price * (quantities[itemId] ?? 1)).toFixed(0)}` : ''}`
                         )}
                       </button>
                     </div>

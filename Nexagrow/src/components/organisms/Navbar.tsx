@@ -172,11 +172,11 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
           </Link>
           
           <Link 
-            href="/documentation" 
+            href="/blog" 
             onClick={onClose}
             className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
           >
-            Documentation
+            Blog
           </Link>
           
           <Link 
@@ -441,11 +441,11 @@ export default function Navbar() {
               </Link>
               
               <Link 
-                href="/documentation" 
+                href="/blog" 
                 className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
                 style={{ color: 'var(--leaf-800)' }}
               >
-                Documentation
+                Blog
               </Link>
               
               <Link 
