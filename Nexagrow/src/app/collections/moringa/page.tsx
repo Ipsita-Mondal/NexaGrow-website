@@ -194,7 +194,7 @@ export default function MoringaCollection() {
                         style={{ zIndex: isDropdownOpen ? 1000 : 1, borderColor: 'var(--leaf-200)' }}
                         onClick={() => handleCardClick(item, index)}
                       >
-                        <div className="relative h-56 w-full overflow-hidden" style={{ background: 'linear-gradient(to bottom, var(--leaf-100), var(--leaf-50))' }}>
+                        <div className="relative h-56 w-full overflow-hidden rounded-t-2xl" style={{ background: 'linear-gradient(to bottom, var(--leaf-100), var(--leaf-50))' }}>
                           <Image
                             src={item.image || "/placeholder-image.jpg"}
                             alt={item.name}

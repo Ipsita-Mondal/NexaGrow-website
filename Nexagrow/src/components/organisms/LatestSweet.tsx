@@ -191,7 +191,7 @@ export default function LatestSweet() {
                   className="flex-shrink-0 w-[280px] sm:w-[320px] md:w-auto md:min-w-0 bg-white rounded-2xl shadow-lg overflow-visible hover:shadow-2xl transition-all duration-300 border-2 transform hover:-translate-y-1"
                   style={{ zIndex: isDropdownOpen ? 1000 : 1, borderColor: 'var(--leaf-200)' }}
                 >
-                  <div className="relative h-56 w-full overflow-hidden" style={{ background: 'linear-gradient(to bottom, var(--leaf-100), var(--leaf-50))' }}>
+                  <div className="relative h-56 w-full overflow-hidden rounded-t-2xl" style={{ background: 'linear-gradient(to bottom, var(--leaf-100), var(--leaf-50))' }}>
                     <Image
                       src={item.image || "/placeholder-image.jpg"}
                       alt={item.name}

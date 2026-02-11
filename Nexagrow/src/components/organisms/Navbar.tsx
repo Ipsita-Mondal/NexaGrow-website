@@ -408,12 +408,12 @@ export default function Navbar() {
               <FiMenu className="h-6 w-6 drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
             </button>
             
-            {/* NG Logo - Left Side - bigger, overflows thin bar */}
+            {/* NG Logo - Left Side - sized to match HARMONY headline scale, fits navbar */}
             <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center flex-shrink-0">
               <Image
                 src="/NG.png"
                 alt="NexaGrow Logo"
-                className="h-[8.5rem] sm:h-[7.5rem] md:h-[8rem] lg:h-[8.5rem] object-contain drop-shadow-md"
+                className="h-[3rem] sm:h-[3rem] md:h-[3.75rem] lg:h-[4.5rem] xl:h-[6rem] object-contain drop-shadow-md"
                 width={260}
                 height={144}
               />
@@ -667,7 +667,7 @@ export default function Navbar() {
                             onClick={() => handleProductClick(product)}
                           >
                             {/* Product Image */}
-                            <div className="aspect-square overflow-hidden relative" style={{ background: 'linear-gradient(to bottom right, var(--leaf-50), var(--leaf-100))' }}>
+                            <div className="aspect-square overflow-hidden rounded-t-2xl relative" style={{ background: 'linear-gradient(to bottom right, var(--leaf-50), var(--leaf-100))' }}>
                               {product.image ? (
                                 <Image
                                   src={product.image}

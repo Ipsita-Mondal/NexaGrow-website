@@ -152,7 +152,7 @@ const ProductCard: React.FC<{ product: Product; onSelect: (product: Product) => 
       onClick={() => onSelect(product)}
     >
       {/* Product Image */}
-      <div className="relative h-56 w-full overflow-hidden bg-gradient-to-br from-orange-100 to-orange-50">
+      <div className="relative h-56 w-full overflow-hidden rounded-t-2xl bg-gradient-to-br from-orange-100 to-orange-50">
         <Image
           src={product.image || "/placeholder-image.jpg"}
           alt={product.label}

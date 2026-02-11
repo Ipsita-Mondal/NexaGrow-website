@@ -224,7 +224,7 @@ export default function NamkeenPage() {
             {namkeens.map((namkeen) => (
               <div key={namkeen._id} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
                 {/* Image */}
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-48 overflow-hidden rounded-t-xl">
                   {namkeen.image || namkeen.imageBase64 ? (
                     <Image
                       src={namkeen.image || namkeen.imageBase64 || ''}
