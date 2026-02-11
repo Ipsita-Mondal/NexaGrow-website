@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useCart } from '@/hooks/useCart';
 import CartSummary from '@/components/CartSummary';
 import CheckoutForm from '@/components/CheckOutForm';
-import UPIPayment from '@/components/UPIPayment';
+import RazorpayPayment from '@/components/organisms/RazorpayPayment';
 
 // Import shared types to ensure consistency
 export interface ShippingAddress {
@@ -36,8 +36,7 @@ export default function CheckoutPage() {
   const router = useRouter();
   const [step, setStep] = useState<'cart' | 'form' | 'upi'>('cart');
   
-  // State to store UPI payment data when user selects UPI
-  const [upiPaymentData, setUpiPaymentData] = useState<UPIPaymentData | null>(null);
+  const [razorpayPaymentData, setRazorpayPaymentData] = useState<UPIPaymentData | null>(null);
   
   const {
     cartItems,
@@ -47,15 +46,8 @@ export default function CheckoutPage() {
 
   // Debug logging
   useEffect(() => {
-    console.log('🔍 Checkout Page State:', {
-      step,
-      cartItemsCount: cartItems?.length,
-      totals,
-      userEmail: session?.user?.email,
-      userName: session?.user?.name,
-      hasUpiData: !!upiPaymentData
-    });
-  }, [step, cartItems, totals, session, upiPaymentData]);
+    console.log('🔍 Checkout Page State:', { step, cartItemsCount: cartItems?.length, totals });
+  }, [step, cartItems, totals]);
 
   // Redirect if not authenticated
   useEffect(() => {
@@ -80,24 +72,15 @@ export default function CheckoutPage() {
 
   // Handle payment method selection from CheckoutForm
   // This signature must match exactly what CheckoutForm expects
-  const handlePaymentMethodSelect = (method: 'upi' | 'cod', data?: UPIPaymentData | undefined) => {
+  const handlePaymentMethodSelect = (method: 'razorpay' | 'cod', data?: UPIPaymentData | undefined) => {
     console.log('💳 Payment method selected:', method);
-    console.log('📋 Data received:', data);
     
-    if (method === 'upi') {
-      // Validate that we have the required data for UPI payment
+    if (method === 'razorpay') {
       if (!data || !data.userEmail || !data.shippingAddress || !data.totals) {
-        console.error('❌ Missing required data for UPI payment:', data);
-        alert('Missing required information for UPI payment. Please try again.');
+        alert('Missing required information for payment. Please try again.');
         return;
       }
-      
-      console.log('✅ UPI data validation passed, storing data and proceeding to UPI');
-      
-      // Store the UPI payment data
-      setUpiPaymentData(data);
-      
-      // Navigate to UPI payment step
+      setRazorpayPaymentData(data);
       setStep('upi');
     } else if (method === 'cod') {
       // COD is handled within the CheckoutForm component
@@ -146,17 +129,8 @@ export default function CheckoutPage() {
     );
   }
 
-  // Additional validation before showing UPI component
   if (step === 'upi') {
-    if (!upiPaymentData || !upiPaymentData.userEmail || !upiPaymentData.shippingAddress || cartItems.length === 0) {
-      console.error('❌ Missing required data for UPI payment step:', {
-        hasUpiData: !!upiPaymentData,
-        hasUserEmail: !!upiPaymentData?.userEmail,
-        hasShippingAddress: !!upiPaymentData?.shippingAddress,
-        hasCartItems: cartItems.length > 0
-      });
-      
-      // Go back to form if data is missing
+    if (!razorpayPaymentData || !razorpayPaymentData.userEmail || !razorpayPaymentData.shippingAddress || cartItems.length === 0) {
       setStep('form');
       alert('Session data lost. Please complete the checkout form again.');
       return null;
@@ -187,21 +161,20 @@ export default function CheckoutPage() {
           />
         )}
         
-        {step === 'upi' && upiPaymentData && (
-          <UPIPayment
+        {step === 'upi' && razorpayPaymentData && (
+          <RazorpayPayment
             cartItems={cartItems}
-            totals={upiPaymentData.totals}
-            userEmail={upiPaymentData.userEmail}
+            totals={razorpayPaymentData.totals}
+            userEmail={razorpayPaymentData.userEmail}
             shippingAddress={{
-              // Ensure all required fields are present for UPIPayment component
-              fullName: upiPaymentData.shippingAddress.fullName,
-              phone: upiPaymentData.shippingAddress.phone,
-              addressLine1: upiPaymentData.shippingAddress.addressLine1,
-              addressLine2: upiPaymentData.shippingAddress.addressLine2 || '', // Convert undefined to empty string
-              city: upiPaymentData.shippingAddress.city,
-              state: upiPaymentData.shippingAddress.state,
-              pincode: upiPaymentData.shippingAddress.pincode,
-              landmark: upiPaymentData.shippingAddress.landmark || '', // Convert undefined to empty string
+              fullName: razorpayPaymentData.shippingAddress.fullName,
+              phone: razorpayPaymentData.shippingAddress.phone,
+              addressLine1: razorpayPaymentData.shippingAddress.addressLine1,
+              addressLine2: razorpayPaymentData.shippingAddress.addressLine2 || '',
+              city: razorpayPaymentData.shippingAddress.city,
+              state: razorpayPaymentData.shippingAddress.state,
+              pincode: razorpayPaymentData.shippingAddress.pincode,
+              landmark: razorpayPaymentData.shippingAddress.landmark || '',
             }}
             onBack={handleBackToForm}
             onPaymentSuccess={handlePaymentSuccess}

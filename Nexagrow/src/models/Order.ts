@@ -13,7 +13,7 @@ export enum PaymentStatus {
 
 export enum PaymentMethod {
   CashOnDelivery = "cash_on_delivery",
-  UPI = "upi",
+  Razorpay = "razorpay",
 }
 
 interface IPricing {

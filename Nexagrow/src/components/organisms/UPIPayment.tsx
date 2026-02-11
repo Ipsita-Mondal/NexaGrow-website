@@ -12,6 +12,8 @@ interface UPIPaymentProps {
     subtotal: number;
     shippingCost: number;
     tax: number;
+    productTax?: number;
+    deliveryGst?: number;
     totalAmount: number;
   };
   userEmail: string;
@@ -561,16 +563,25 @@ export default function UPIPayment({
                 <tr className="border-b border-gray-100">
                   <td className="py-1 px-2">1</td>
                   <td className="py-1 px-2 text-right">₹{calculatedTotals.subtotal.toFixed(2)}</td>
-                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
-                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
-                  <td className="py-1 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.tax || 0)).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.productTax ?? calculatedTotals.tax) / 2).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{((calculatedTotals.productTax ?? calculatedTotals.tax) / 2).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.productTax ?? calculatedTotals.tax)).toFixed(2)}</td>
                 </tr>
+                {calculatedTotals.shippingCost > 0 && (calculatedTotals.deliveryGst ?? 0) > 0 && (
+                  <tr className="border-b border-gray-100">
+                    <td className="py-1 px-2">2</td>
+                    <td className="py-1 px-2 text-right">₹{calculatedTotals.shippingCost.toFixed(2)} (Delivery)</td>
+                    <td className="py-1 px-2 text-right">₹{((calculatedTotals.deliveryGst ?? 0) / 2).toFixed(2)}</td>
+                    <td className="py-1 px-2 text-right">₹{((calculatedTotals.deliveryGst ?? 0) / 2).toFixed(2)}</td>
+                    <td className="py-1 px-2 text-right">₹{(calculatedTotals.shippingCost + (calculatedTotals.deliveryGst ?? 0)).toFixed(2)}</td>
+                  </tr>
+                )}
                 <tr className="bg-gray-50 font-semibold">
                   <td className="py-1 px-2">T:</td>
-                  <td className="py-1 px-2 text-right">₹{calculatedTotals.subtotal.toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{(calculatedTotals.subtotal + calculatedTotals.shippingCost).toFixed(2)}</td>
                   <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
                   <td className="py-1 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
-                  <td className="py-1 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.tax || 0)).toFixed(2)}</td>
+                  <td className="py-1 px-2 text-right">₹{calculatedTotals.totalAmount.toFixed(2)}</td>
                 </tr>
               </tbody>
             </table>

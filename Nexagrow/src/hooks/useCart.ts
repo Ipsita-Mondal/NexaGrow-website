@@ -17,6 +17,7 @@ export interface CartItem {
     image?: string;
     size?: string;
     type?: string;
+    gstPercentage?: number;
     pricing?: Pricing[];
   };
   quantity: number;
@@ -168,26 +169,36 @@ export const useCart = () => {
     },
   });
 
-  // Calculate totals with updated shipping logic
+  // Calculate totals: product-specific GST + 18% GST on delivery fee
   const calculateTotals = () => {
     const items = cartData?.items || [];
     
     if (items.length === 0) {
-      return { subtotal: 0, shippingCost: 59, tax: 0, totalAmount: 59 };
+      return { subtotal: 0, shippingCost: 59, tax: 0, productTax: 0, deliveryGst: 0, totalAmount: 59 };
     }
     
     const subtotal = items.reduce((total: number, item: CartItem) => {
-      // Use selectedPricing price if available, otherwise fallback to product price
       const itemPrice = item.selectedPricing?.price || item.product.price || 0;
       return total + (itemPrice * item.quantity);
     }, 0);
     
-    // Updated shipping logic to match your checkout components
+    // Delivery fee: ₹59 if subtotal < ₹1000, else FREE
     const shippingCost = subtotal >= 1000 ? 0 : 59;
-    const tax = Math.round(subtotal * 0.18); // 18% GST
+    
+    // Product-specific GST: each item taxed at its gstPercentage (default 18%)
+    const productTax = items.reduce((total: number, item: CartItem) => {
+      const itemPrice = item.selectedPricing?.price || item.product.price || 0;
+      const itemTotal = itemPrice * item.quantity;
+      const gstRate = (item.product.gstPercentage ?? 18) / 100;
+      return total + Math.round(itemTotal * gstRate);
+    }, 0);
+    
+    // 18% GST on delivery fee
+    const deliveryGst = Math.round(shippingCost * 0.18);
+    const tax = productTax + deliveryGst;
     const totalAmount = subtotal + shippingCost + tax;
     
-    return { subtotal, shippingCost, tax, totalAmount };
+    return { subtotal, shippingCost, tax, productTax, deliveryGst, totalAmount };
   };
 
   return {

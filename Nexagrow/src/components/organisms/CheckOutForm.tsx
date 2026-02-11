@@ -23,6 +23,8 @@ interface UPIPaymentData {
     subtotal: number;
     shippingCost: number;
     tax: number;
+    productTax?: number;
+    deliveryGst?: number;
     totalAmount: number;
   };
 }
@@ -32,7 +34,7 @@ interface OrderResult {
   orderId: string; 
   userEmail: string;
   shippingAddress: ShippingAddress;
-  paymentMethod: 'cash_on_delivery' | 'upi';
+  paymentMethod: 'cash_on_delivery' | 'razorpay';
   items: {
     productId: string;
     productName: string;
@@ -57,13 +59,15 @@ interface CheckoutFormProps {
     subtotal: number;
     shippingCost: number;
     tax: number;
+    productTax?: number;
+    deliveryGst?: number;
     totalAmount: number;
   };
   userEmail: string;
   userName: string;
   onBack: () => void;
   // Make sure this signature matches exactly
-  onPaymentMethodSelect: (method: 'upi' | 'cod', data?: UPIPaymentData | undefined) => void;
+  onPaymentMethodSelect: (method: 'razorpay' | 'cod', data?: UPIPaymentData | undefined) => void;
 }
 
 export default function CheckoutForm({ 
@@ -86,7 +90,7 @@ export default function CheckoutForm({
     landmark: ''
   });
 
-  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'upi' | ''>('');
+  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'razorpay' | ''>('');
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [orderResult, setOrderResult] = useState<OrderResult | null>(null);
@@ -94,20 +98,22 @@ export default function CheckoutForm({
   const [showAlertModal, setShowAlertModal] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
-  // Calculate totals with shipping logic
+  // Use totals from useCart (already includes product-specific GST + 18% on delivery)
   const calculatedTotals = useMemo(() => {
     const subtotal = totals.subtotal;
-    const shippingCost = subtotal >= 1000 ? 0 : 59;
+    const shippingCost = totals.shippingCost ?? (subtotal >= 1000 ? 0 : 59);
     const tax = totals.tax;
-    const totalAmount = subtotal + shippingCost + tax;
-    
+    const productTax = totals.productTax ?? tax;
+    const deliveryGst = totals.deliveryGst ?? 0;
     return {
       subtotal,
       shippingCost,
       tax,
-      totalAmount
+      productTax,
+      deliveryGst,
+      totalAmount: totals.totalAmount
     };
-  }, [totals.subtotal, totals.tax]);
+  }, [totals]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -178,25 +184,16 @@ export default function CheckoutForm({
     }
   };
 
-  const handlePaymentMethodChange = (method: 'cod' | 'upi') => {
-    console.log('🎯 Payment method selected:', method);
-    console.log('📋 Current form data:', formData);
-    
+  const handlePaymentMethodChange = (method: 'cod' | 'razorpay') => {
     setPaymentMethod(method);
     
-    if (method === 'upi') {
-      // Validate form before proceeding to UPI
+    if (method === 'razorpay') {
       if (!validateForm()) {
-        console.log('❌ Form validation failed');
-        setAlertMessage('Please fill in all required fields correctly before proceeding to UPI payment');
+        setAlertMessage('Please fill in all required fields correctly before proceeding to payment');
         setShowAlertModal(true);
-        setPaymentMethod(''); // Reset payment method
+        setPaymentMethod('');
         return;
       }
-      
-      console.log('✅ Form validation passed, preparing UPI data');
-      
-      // Prepare shipping address without email
       const shippingAddress: ShippingAddress = {
         fullName: formData.fullName.trim(),
         phone: formData.phone.trim(),
@@ -207,21 +204,12 @@ export default function CheckoutForm({
         pincode: formData.pincode.trim(),
         landmark: formData.landmark?.trim() || ''
       };
-      
-      console.log('📦 Prepared shipping address:', shippingAddress);
-      
-      const upiData: UPIPaymentData = {
+      onPaymentMethodSelect('razorpay', {
         userEmail: formData.email.trim(),
         shippingAddress,
         totals: calculatedTotals
-      };
-      
-      console.log('🚀 Final UPI data being sent to parent:', upiData);
-      
-      // Pass the form data to parent component for UPI payment
-      onPaymentMethodSelect('upi', upiData);
+      });
     } else {
-      // For COD, just pass the method without data
       onPaymentMethodSelect('cod');
     }
   };
@@ -259,7 +247,7 @@ export default function CheckoutForm({
       const orderData = {
         userEmail: formData.email.trim(),
         shippingAddress: shippingAddress,
-        paymentMethod: paymentMethod === 'cod' ? 'cash_on_delivery' : 'upi',
+        paymentMethod: paymentMethod === 'cod' ? 'cash_on_delivery' : 'razorpay',
         cartItems: cartItems.map(item => ({
           productId: item.product._id,
           quantity: item.quantity,
@@ -553,16 +541,25 @@ export default function CheckoutForm({
                   <tr className="border-b border-gray-100">
                     <td className="py-1.5 px-2">1</td>
                     <td className="py-1.5 px-2 text-right">₹{calculatedTotals.subtotal.toFixed(2)}</td>
-                    <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
-                    <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
-                    <td className="py-1.5 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.tax || 0)).toFixed(2)}</td>
+                    <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.productTax || 0) / 2).toFixed(2)}</td>
+                    <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.productTax || 0) / 2).toFixed(2)}</td>
+                    <td className="py-1.5 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.productTax || 0)).toFixed(2)}</td>
                   </tr>
+                  {calculatedTotals.shippingCost > 0 && calculatedTotals.deliveryGst !== undefined && (
+                    <tr className="border-b border-gray-100">
+                      <td className="py-1.5 px-2">2</td>
+                      <td className="py-1.5 px-2 text-right">₹{calculatedTotals.shippingCost.toFixed(2)} (Delivery)</td>
+                      <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.deliveryGst || 0) / 2).toFixed(2)}</td>
+                      <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.deliveryGst || 0) / 2).toFixed(2)}</td>
+                      <td className="py-1.5 px-2 text-right">₹{(calculatedTotals.shippingCost + (calculatedTotals.deliveryGst || 0)).toFixed(2)}</td>
+                    </tr>
+                  )}
                   <tr className="bg-gray-50 font-semibold">
                     <td className="py-1.5 px-2">T:</td>
-                    <td className="py-1.5 px-2 text-right">₹{calculatedTotals.subtotal.toFixed(2)}</td>
+                    <td className="py-1.5 px-2 text-right">₹{(calculatedTotals.subtotal + calculatedTotals.shippingCost).toFixed(2)}</td>
                     <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
                     <td className="py-1.5 px-2 text-right">₹{((calculatedTotals.tax || 0) / 2).toFixed(2)}</td>
-                    <td className="py-1.5 px-2 text-right">₹{(calculatedTotals.subtotal + (calculatedTotals.tax || 0)).toFixed(2)}</td>
+                    <td className="py-1.5 px-2 text-right">₹{calculatedTotals.totalAmount.toFixed(2)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -619,23 +616,23 @@ export default function CheckoutForm({
                 </div>
               </label>
 
-              {/* UPI Payment */}
+              {/* Razorpay / Online Payment */}
               <label className={`flex items-center p-4 border-2 rounded-lg cursor-pointer transition-all ${
-                paymentMethod === 'upi' 
+                paymentMethod === 'razorpay' 
                   ? 'border-blue-500 bg-blue-50' 
                   : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
               }`}>
                 <input
                   type="radio"
                   name="paymentMethod"
-                  value="upi"
-                  checked={paymentMethod === 'upi'}
-                  onChange={() => handlePaymentMethodChange('upi')}
+                  value="razorpay"
+                  checked={paymentMethod === 'razorpay'}
+                  onChange={() => handlePaymentMethodChange('razorpay')}
                   className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
                 />
                 <div className="ml-3">
-                  <div className="font-medium text-gray-800">UPI Payment</div>
-                  <div className="text-sm text-gray-600">Pay instantly using UPI</div>
+                  <div className="font-medium text-gray-800">Pay with Razorpay</div>
+                  <div className="text-sm text-gray-600">Card, UPI, Netbanking, Wallet</div>
                 </div>
                 <div className="ml-auto">
                   <span className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">Instant</span>
@@ -652,7 +649,7 @@ export default function CheckoutForm({
           <div className="bg-white rounded-lg shadow-md p-6">
             <button
               onClick={placeOrder}
-              disabled={!isFormValid || isPlacingOrder || paymentMethod === 'upi'}
+              disabled={!isFormValid || isPlacingOrder || paymentMethod === 'razorpay'}
               className={`w-full py-4 px-6 rounded-lg text-lg font-semibold transition-colors ${
                 isFormValid && paymentMethod === 'cod' && !isPlacingOrder
                   ? 'bg-green-600 text-white hover:bg-green-700'
@@ -669,9 +666,9 @@ export default function CheckoutForm({
               )}
             </button>
             
-            {paymentMethod === 'upi' && (
+            {paymentMethod === 'razorpay' && (
               <p className="text-sm text-blue-600 mt-2 text-center">
-                UPI payment selected - proceeding to payment page...
+                Online payment selected - proceeding to Razorpay...
               </p>
             )}
 

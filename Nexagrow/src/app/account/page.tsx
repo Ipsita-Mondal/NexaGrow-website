@@ -38,7 +38,7 @@ interface Order {
   shippingAddress: ShippingAddress;
   orderStatus: 'confirmed' | 'delivered' | 'cancelled';
   paymentStatus: 'pending' | 'paid';
-  paymentMethod: 'cash_on_delivery' | 'upi';
+  paymentMethod: 'cash_on_delivery' | 'razorpay';
   subtotal: number;
   shippingCost: number;
   tax: number;

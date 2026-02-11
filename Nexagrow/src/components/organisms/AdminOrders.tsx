@@ -37,7 +37,7 @@ interface Order {
   shippingAddress: ShippingAddress;
   orderStatus: 'confirmed' | 'delivered' | 'cancelled';
   paymentStatus: 'pending' | 'paid';
-  paymentMethod: 'cash_on_delivery' | 'upi';
+  paymentMethod: 'cash_on_delivery' | 'razorpay';
   subtotal: number;
   shippingCost: number;
   tax: number;
@@ -421,7 +421,7 @@ export default function AdminOrders(): React.JSX.Element {
                   <tr key={order._id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">{order.orderId}</div>
-                      <div className="text-sm text-gray-500">{order.paymentMethod === 'cash_on_delivery' ? 'COD' : 'UPI'}</div>
+                      <div className="text-sm text-gray-500">{order.paymentMethod === 'cash_on_delivery' ? 'COD' : 'Razorpay'}</div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center">
@@ -539,7 +539,7 @@ export default function AdminOrders(): React.JSX.Element {
                     <div className="space-y-2 text-sm">
                       <p><span className="font-medium">Order ID:</span> {selectedOrder.orderId}</p>
                       <p><span className="font-medium">Date:</span> {formatDate(selectedOrder.createdAt)}</p>
-                      <p><span className="font-medium">Payment Method:</span> {selectedOrder.paymentMethod === 'cash_on_delivery' ? 'Cash on Delivery' : 'UPI'}</p>
+                      <p><span className="font-medium">Payment Method:</span> {selectedOrder.paymentMethod === 'cash_on_delivery' ? 'Cash on Delivery' : 'Razorpay'}</p>
                       <div className="flex items-center gap-2">
                         <span className="font-medium">Status:</span>
                         <span className={`px-2 py-1 rounded text-xs font-medium ${statusColors[selectedOrder.orderStatus]}`}>

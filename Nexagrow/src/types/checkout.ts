@@ -27,7 +27,7 @@ export interface OrderResult {
   orderId: string; 
   userEmail: string;
   shippingAddress: ShippingAddress;
-  paymentMethod: 'cash_on_delivery' | 'upi';
+  paymentMethod: 'cash_on_delivery' | 'razorpay';
   items: {
     productId: string;
     productName: string;

@@ -28,7 +28,8 @@ interface ProductData {
   pricing?: Pricing[];
   image?: string;
   type?: string;
-  price?: number; // Add price field for Box items
+  price?: number;
+  gstPercentage?: number; // Applicable GST % (Product model only; Namkeen/Box use 18% default)
 }
 
 interface CartItem {
@@ -40,6 +41,7 @@ interface CartItem {
     image?: string;
     size?: string;
     type?: string;
+    gstPercentage?: number;
     pricing?: Pricing[];
   };
   quantity: number;
@@ -94,14 +96,14 @@ export async function GET() {
           product: {
             _id: productData._id.toString(),
             name: productData.name,
-            // For Box items, use the direct price or selectedPricing price
             price: item.selectedPricing?.price || productData.price || (productData.pricing?.[0]?.price ?? 0),
             image: productData.image,
             size: item.selectedPricing 
               ? `${item.selectedPricing.quantity}${item.selectedPricing.unit}`
               : undefined,
-            type: productData.type || 'box', // Default to 'box' if no type specified
-            pricing: productData.pricing, // This might be undefined for Box items
+            type: productData.type || 'box',
+            gstPercentage: productData.gstPercentage ?? 18, // Product-specific or 18% default for Namkeen/Box
+            pricing: productData.pricing,
           },
           quantity: item.quantity,
           selectedPricing: item.selectedPricing,

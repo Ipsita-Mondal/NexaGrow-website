@@ -80,11 +80,14 @@ export default function CartSummary({ cartItems, totals, onProceedToPay }: CartS
             <span>Subtotal ({cartItems.length} items)</span>
             <span>₹{totals.subtotal.toFixed(2)}</span>
           </div>
-          
-          
-          
           <div className="flex justify-between text-gray-600">
-            <span>Tax (GST 18%)</span>
+            <span>Shipping</span>
+            <span className={totals.shippingCost === 0 ? 'text-green-600' : ''}>
+              {totals.shippingCost === 0 ? 'FREE' : `₹${totals.shippingCost}`}
+            </span>
+          </div>
+          <div className="flex justify-between text-gray-600">
+            <span>Tax (GST)</span>
             <span>₹{totals.tax.toFixed(2)}</span>
           </div>
           

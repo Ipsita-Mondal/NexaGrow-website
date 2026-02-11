@@ -38,7 +38,7 @@ interface Order {
   shippingAddress: ShippingAddress;
   orderStatus: 'confirmed' | 'delivered' | 'cancelled';
   paymentStatus: 'pending' | 'paid';
-  paymentMethod: 'cash_on_delivery' | 'upi';
+  paymentMethod: 'cash_on_delivery' | 'razorpay';
   subtotal: number;
   shippingCost: number;
   tax: number;
@@ -357,7 +357,7 @@ export default function MyOrders(): React.JSX.Element {
                     <div>
                       <p className="text-xs text-gray-500 uppercase tracking-wide">Payment Method</p>
                       <p className="text-sm font-medium">
-                        {order.paymentMethod === 'cash_on_delivery' ? 'Cash on Delivery' : 'UPI'}
+                        {order.paymentMethod === 'cash_on_delivery' ? 'Cash on Delivery' : 'Razorpay'}
                       </p>
                     </div>
                     <div>
@@ -473,7 +473,7 @@ export default function MyOrders(): React.JSX.Element {
                           {selectedOrder.orderStatus.charAt(0).toUpperCase() + selectedOrder.orderStatus.slice(1)}
                         </span>
                       </p>
-                      <p><span className="font-medium">Payment Method:</span> {selectedOrder.paymentMethod === 'cash_on_delivery' ? 'Cash on Delivery' : 'UPI'}</p>
+                      <p><span className="font-medium">Payment Method:</span> {selectedOrder.paymentMethod === 'cash_on_delivery' ? 'Cash on Delivery' : 'Razorpay'}</p>
                       <p><span className="font-medium">Payment Status:</span> 
                         <span className={`ml-2 px-2 py-1 rounded text-xs font-medium ${paymentStatusConfig[selectedOrder.paymentStatus].color}`}>
                           {paymentStatusConfig[selectedOrder.paymentStatus].text}
