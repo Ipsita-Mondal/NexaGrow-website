@@ -58,6 +58,8 @@ export default function RazorpayPayment({
   const [scriptLoaded, setScriptLoaded] = useState(false);
 
   const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+  // TODO: remove after verifying production env
+  console.log('KEY:', process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID);
 
   const orderData = useCallback(() => ({
     userEmail,
