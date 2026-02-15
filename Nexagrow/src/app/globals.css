@@ -286,6 +286,14 @@ body {
   animation: marquee 25s linear infinite;
 }
 
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 .animate-fade-in-delay {
   animation: fade-in 1s ease-in 0.6s both;
 }

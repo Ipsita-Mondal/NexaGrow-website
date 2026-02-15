@@ -8,8 +8,9 @@
 
 import { useSession, signIn, signOut } from "next-auth/react";
 import { useState, useEffect, useRef } from "react";
-import { FiUser, FiShoppingBag, FiSearch, FiX, FiMenu } from "react-icons/fi";
+import { FiUser, FiShoppingBag, FiSearch, FiX, FiMenu, FiHeart } from "react-icons/fi";
 import { useCart } from '@/app/context/CartContext';
+import { useWishlist } from '@/app/context/WishlistContext';
 import Link from "next/link"; 
 import Image from "next/image";
 import CartDrawer from "./CartDrawer";
@@ -173,11 +174,11 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
           </Link>
           
           <Link 
-            href="/blog" 
+            href="/collections/moringa" 
             onClick={onClose}
             className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
           >
-            Blog
+            Product
           </Link>
           
           <Link 
@@ -186,6 +187,14 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
             className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
           >
             Contact
+          </Link>
+          
+          <Link 
+            href="/wishlist" 
+            onClick={onClose}
+            className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
+          >
+            Wishlist
           </Link>
         </div>
 
@@ -373,6 +382,7 @@ export default function Navbar() {
 
   // Calculate total cart items
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const { wishlistCount } = useWishlist();
 
   return (
     <div className="relative">
@@ -400,10 +410,10 @@ export default function Navbar() {
           <div className="absolute right-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
         </div>
         
-        <div className="relative flex items-center justify-between px-4 sm:px-8 py-0 mx-auto max-w-7xl h-[4.5rem] min-h-[4.5rem] overflow-visible">
+        <div className="relative flex items-center justify-between px-6 sm:px-10 lg:px-12 py-0 mx-auto max-w-7xl h-[5rem] min-h-[5rem] overflow-visible">
           
           {/* Mobile Hamburger Menu - Left Side */}
-          <div className="flex items-center space-x-3 z-10 h-full">
+          <div className="flex items-center space-x-4 z-10 h-full">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               className="p-2 rounded-lg hover:bg-white/20 transition-colors md:hidden"
@@ -411,22 +421,22 @@ export default function Navbar() {
               <FiMenu className="h-6 w-6 drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
             </button>
             
-            {/* NG Logo - Left Side - sized to match HARMONY headline scale, fits navbar */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center flex-shrink-0">
+            {/* NG Logo - Left Side - large, vertically centered */}
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center">
               <Image
                 src="/NG.png"
                 alt="NexaGrow Logo"
-                className="h-[3rem] sm:h-[3rem] md:h-[3.75rem] lg:h-[4.5rem] xl:h-[6rem] object-contain drop-shadow-md"
+                className="h-[6rem] sm:h-[6.5rem] md:h-[7rem] lg:h-[7.5rem] xl:h-[8rem] w-auto object-contain object-center drop-shadow-md"
                 width={260}
                 height={144}
               />
             </Link>
           </div>
 
-          {/* Right side: nav links + actions + logo (grouped so Contact/Search sit further right) */}
-          <div className="flex flex-1 justify-end items-center gap-10 lg:gap-14 ml-4 z-10">
+          {/* Right side: nav links + actions + logo */}
+          <div className="flex flex-1 justify-end items-center gap-12 lg:gap-16 xl:gap-20 ml-6 z-10">
             {/* Navigation Links (Desktop Only) */}
-            <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
+            <div className="hidden md:flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
               <Link 
                 href="/" 
                 className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
@@ -440,15 +450,15 @@ export default function Navbar() {
                 className="font-semibold transition-colors cursor-pointer text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
                 style={{ color: 'var(--leaf-800)' }}
               >
-                About US
+                About us
               </Link>
               
               <Link 
-                href="/blog" 
+                href="/collections/moringa" 
                 className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
                 style={{ color: 'var(--leaf-800)' }}
               >
-                Blog
+                Product
               </Link>
               
               <Link 
@@ -461,7 +471,7 @@ export default function Navbar() {
             </div>
 
             {/* Icons Section */}
-            <div className="flex items-center space-x-4 sm:space-x-6">
+            <div className="flex items-center space-x-2 sm:space-x-4 lg:space-x-6">
               {/* Search Icon */}
               <div 
                 className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
@@ -472,6 +482,22 @@ export default function Navbar() {
                   Search
                 </span>
               </div>
+
+              {/* Wishlist Icon */}
+              <Link
+                href="/wishlist"
+                className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 transition-all duration-300 rounded-xl"
+              >
+                <div className="relative">
+                  <FiHeart className="text-lg sm:text-xl transition-colors drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
+                  <span className="absolute -top-1 -right-1 text-xs bg-green-600 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-md min-w-[1.25rem]">
+                    {wishlistCount}
+                  </span>
+                </div>
+                <span className="hidden sm:block text-sm font-semibold whitespace-nowrap drop-shadow-sm" style={{ color: 'var(--leaf-800)' }}>
+                  Wishlist
+                </span>
+              </Link>
               
               {/* Cart Icon - with login protection */}
               <div 
@@ -563,12 +589,12 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* NexaGrow Logo - Right Side - bigger, overflows thin bar */}
-              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-8 items-center flex-shrink-0">
+              {/* NexaGrow Logo - Right Side - large, vertically centered */}
+              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-6 lg:ml-10 items-center shrink-0 self-center">
                 <Image
                   src="/Nexagrow logo.png"
                   alt="NexaGrow Text Logo"
-                  className="h-[5.5rem] sm:h-[6rem] md:h-[6.5rem] lg:h-[7rem] object-contain drop-shadow-md"
+                  className="h-[7.5rem] sm:h-[8rem] md:h-[8.5rem] lg:h-[9rem] xl:h-[9.5rem] w-auto object-contain object-center drop-shadow-md"
                   width={280}
                   height={128}
                 />
