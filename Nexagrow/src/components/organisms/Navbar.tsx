@@ -13,6 +13,7 @@ import { useCart } from '@/app/context/CartContext';
 import Link from "next/link"; 
 import Image from "next/image";
 import CartDrawer from "./CartDrawer";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import axios from "axios";
 import { Session } from 'next-auth';
 
@@ -390,6 +391,8 @@ export default function Navbar() {
       </div>
 
       <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-visible">
+        {/* Moving announcement bar */}
+        <AnnouncementBar />
         {/* Subtle vertical light streaks effect */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute left-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
