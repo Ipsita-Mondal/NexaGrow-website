@@ -3,31 +3,24 @@
 import React from "react";
 import Image from "next/image";
 
-const UNSPLASH = "https://images.unsplash.com";
-const img = (id: string, w = 600) =>
-  `${UNSPLASH}/photo-${id}?w=${w}&q=80`;
-
-/** Agriculture/farming collage – one strong hero + tiles that fit the theme. */
+/** From Our Farms: tree hero + four harvest/hands/organic tiles. */
 const COLLAGE_IMAGES = [
-  { src: img("1560493516-8b6833030e32"), alt: "NexaGrow farm – cultivated fields" },
-  { src: img("1416879595882-337f1c85a844"), alt: "Organic green fields" },
-  { src: img("1574944985070-8f3ebcfe5e39"), alt: "Fresh farm produce" },
-  { src: img("1500387467460-192d6d1b1b1b"), alt: "Farm harvest" },
-  { src: img("1558618666-fcd25c85cd64"), alt: "Sustainable agriculture" },
-  { src: img("1464229698983-0c2e1a7d2b2a"), alt: "Organic farming" },
+  { src: "/tree.jpeg", alt: "Moringa tree from our farms" },
+  { src: "/ha.png", alt: "Fresh harvest from our farms" },
+  { src: "/nd.png", alt: "Moringa pods from our farms" },
+  { src: "/hand.png", alt: "Harvesting leaves – journey from soil to you" },
+  { src: "/organic.jpeg", alt: "Organic processing on our farms" },
 ];
 
 /**
- * Moodboard-style layout: one large focal image, mixed smaller tiles, irregular grid.
- * Grid: 4 cols. Item 0 = large (2x2), items 1–4 = small tiles, item 5 = wide strip.
+ * Moodboard layout: tree = large 2x2 hero, then four tiles.
  */
 const MOODBOARD_LAYOUT = [
-  { index: 0, className: "col-span-2 row-span-2 min-h-[220px] sm:min-h-[260px] rounded-2xl" },
+  { index: 0, className: "col-span-2 row-span-2 min-h-[280px] sm:min-h-[320px] md:min-h-[380px] rounded-2xl" },
   { index: 1, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
   { index: 2, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
   { index: 3, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
   { index: 4, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
-  { index: 5, className: "col-span-2 sm:col-span-4 row-span-1 min-h-[120px] sm:min-h-[160px] rounded-2xl" },
 ];
 
 /**
@@ -38,13 +31,16 @@ export default function AgricultureCollage({
   title = "From Our Farms",
   subtitle,
   compact = false,
+  images: imagesOverride,
 }: {
   title?: string;
   subtitle?: string;
   compact?: boolean;
+  /** When provided and compact, use these images for the grid (e.g. Our World in Pictures). */
+  images?: { src: string; alt: string }[];
 }) {
   if (compact) {
-    const images = COLLAGE_IMAGES.slice(0, 4);
+    const images = imagesOverride?.length ? imagesOverride : COLLAGE_IMAGES.slice(0, 4);
     return (
       <section
         className="w-full py-12 sm:py-14 md:py-16"
@@ -52,7 +48,7 @@ export default function AgricultureCollage({
           background: "linear-gradient(to bottom, var(--leaf-50), var(--leaf-100))",
         }}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
           {(title || subtitle) && (
             <div className="text-center mb-8 sm:mb-10">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ color: "var(--leaf-800)" }}>
@@ -68,7 +64,7 @@ export default function AgricultureCollage({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
             {images.map((item, i) => (
               <div key={i} className="relative overflow-hidden rounded-2xl shadow-md hover:shadow-lg transition-shadow aspect-square min-h-[120px] sm:min-h-[140px]">
-                <Image src={item.src} alt={item.alt} fill className="object-cover" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
+                <Image src={item.src} alt={item.alt} fill className="object-cover object-center" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
               </div>
             ))}
           </div>
@@ -84,7 +80,7 @@ export default function AgricultureCollage({
         background: "linear-gradient(to bottom, var(--leaf-50), var(--leaf-100))",
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
         {(title || subtitle) && (
           <div className="text-center mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ color: "var(--leaf-800)" }}>
@@ -111,7 +107,7 @@ export default function AgricultureCollage({
                   src={item.src}
                   alt={item.alt}
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
                 />
               </div>

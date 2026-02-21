@@ -20,7 +20,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     productName: 'Premium Moringa Powder',
     testimonial: "I've been having this moringa for two weeks, and it's the best organic one I've tried - natural taste, nutrient-rich. If you hit the gym, this is a must-have.",
     reviewer: 'Ajinkya R',
-    image: '/moringa.png',
+    image: '/pow.jpeg',
     blockColor: '#8B7355',
   },
   {
@@ -28,7 +28,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     productName: 'Moringa Oil',
     testimonial: "Absolutely love this! Not just oil - a real food upgrade. Honest ingredients, no shortcuts. Finally, something we can feel good using for our families.",
     reviewer: 'Anand M',
-    image: '/placeholder-image.jpg',
+    image: '/oil.png',
     blockColor: '#547238',
   },
   {
@@ -44,7 +44,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     productName: 'Moringa Capsules',
     testimonial: "Simple, effective, and genuinely organic. One capsule daily and I'm set. No fillers, no nonsense - just pure moringa. Worth every rupee.",
     reviewer: 'Rahul M',
-    image: '/placeholder-image.jpg',
+    image: '/capsule.png',
     blockColor: '#435a2f',
   },
 ];
@@ -68,6 +68,22 @@ export default function Spotlight() {
     const ro = new ResizeObserver(checkScroll);
     ro.observe(el);
     return () => ro.disconnect();
+  }, []);
+
+  // Auto-scroll every 6 seconds (5–7 sec range)
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const interval = setInterval(() => {
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 10;
+      if (atEnd) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: 320, behavior: 'smooth' });
+      }
+      setTimeout(checkScroll, 300);
+    }, 6000);
+    return () => clearInterval(interval);
   }, []);
 
   const scroll = (dir: 'left' | 'right') => {
@@ -101,7 +117,7 @@ export default function Spotlight() {
           d="M0,0 L1440,0 L1440,300 Q1080,240 720,280 Q360,260 0,300 Z"
         />
       </svg>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
         <div className="flex items-baseline gap-2 mb-8">
           <h2 className="text-3xl sm:text-4xl font-bold" style={{ color: 'var(--leaf-700)' }}>
             Spotlight

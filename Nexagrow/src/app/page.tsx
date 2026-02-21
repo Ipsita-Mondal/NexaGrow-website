@@ -28,7 +28,7 @@ export default function Home() {
         {/* Benefits Section */}
         <Benefits />
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
+        <section className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10" style={{ maxWidth: 'var(--content-max)' }}>
           <TopPicksForYou />
         </section>
 
@@ -39,15 +39,12 @@ export default function Home() {
         <Spotlight />
 
         {/* Agriculture / farming collage */}
-        <AgricultureCollage
-          title="From Our Farms"
-          subtitle="Organic farming and sustainable practices at the heart of what we do."
-        />
+        <AgricultureCollage title="From Our Farms" />
 
         {/* Blog Section */}
         <BlogSection />
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10"> 
+        <section className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10" style={{ maxWidth: 'var(--content-max)' }}> 
           <About />
         </section>
         

@@ -139,9 +139,9 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
         <div className="flex items-center justify-between p-6 border-b border-green-100 bg-gradient-to-r from-green-50/90 to-white">
           <div className="flex items-center space-x-3">
             <Image
-              src="/NG.png"
-              alt="NexaGrow Logo"
-              className="h-14 object-contain"
+              src="/3.png"
+              alt="NexaGrow"
+              className="h-14 w-auto object-contain"
               width={84}
               height={56}
             />
@@ -400,7 +400,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-x-hidden">
+      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-hidden">
         {/* Moving announcement bar */}
         <AnnouncementBar />
         {/* Subtle vertical light streaks effect */}
@@ -410,7 +410,7 @@ export default function Navbar() {
           <div className="absolute right-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
         </div>
         
-        <div className="relative flex items-center justify-between px-4 sm:px-6 lg:px-8 py-0 mx-auto max-w-7xl w-full h-24 min-h-24 overflow-hidden">
+        <div className="relative flex items-center justify-between px-4 sm:px-6 lg:px-8 py-0 mx-auto w-full h-24 min-h-24 overflow-hidden" style={{ maxWidth: 'var(--content-max)' }}>
           
           {/* Mobile Hamburger Menu - Left Side */}
           <div className="flex items-center space-x-4 z-10 h-full">
@@ -421,13 +421,13 @@ export default function Navbar() {
               <FiMenu className="h-6 w-6 drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
             </button>
             
-            {/* NG Logo - Left - large, fully visible, contained in navbar */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[88px] w-[88px] min-w-[88px] max-h-[88px]">
+            {/* Logo Left - 3.png (nG monogram + NEXA GROW) - large, contained */}
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[88px] w-auto min-w-[100px] max-w-[140px] max-h-[88px]">
               <Image
-                src="/NG.png"
-                alt="NexaGrow Logo"
+                src="/3.png"
+                alt="NexaGrow"
                 className="h-full w-full object-contain object-center drop-shadow-md"
-                width={88}
+                width={140}
                 height={88}
               />
             </Link>
@@ -490,7 +490,7 @@ export default function Navbar() {
               >
                 <div className="relative">
                   <FiHeart className="text-lg sm:text-xl transition-colors drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
-                  <span className="absolute -top-1 -right-1 text-xs bg-green-600 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-md min-w-[1.25rem]">
+                  <span className="absolute -top-0.5 -right-0.5 text-[10px] bg-green-600 text-white w-4 h-4 rounded-full flex items-center justify-center font-bold shadow-md min-w-4">
                     {wishlistCount}
                   </span>
                 </div>
@@ -507,12 +507,12 @@ export default function Navbar() {
                 <div className="relative">
                   <FiShoppingBag className="text-lg sm:text-xl transition-colors drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
                   {session && totalCartItems > 0 && (
-                    <span className="absolute -top-1 -right-1 text-xs bg-gradient-to-r from-orange-500 to-orange-600 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold shadow-lg">
+                    <span className="absolute -top-0.5 -right-0.5 text-[10px] bg-gradient-to-r from-orange-500 to-orange-600 text-white w-4 h-4 rounded-full flex items-center justify-center font-bold shadow-lg">
                       {totalCartItems}
                     </span>
                   )}
                   {!session && (
-                    <span className="absolute -top-1 -right-1 text-xs bg-gray-400 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold">
+                    <span className="absolute -top-0.5 -right-0.5 text-[10px] bg-gray-400 text-white w-4 h-4 rounded-full flex items-center justify-center font-bold">
                       !
                     </span>
                   )}
@@ -589,13 +589,13 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* NexaGrow Logo - Right - same height as left, full logo visible */}
-              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-4 lg:ml-6 items-center shrink-0 self-center min-w-0 max-w-[260px] sm:max-w-[280px]">
+              {/* Logo Right - 1.png (Nexa + Grow text with leaves) - large, full visible */}
+              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-4 lg:ml-6 items-center shrink-0 self-center min-w-0 max-w-[280px] sm:max-w-[320px]">
                 <Image
-                  src="/Nexagrow logo.png"
-                  alt="NexaGrow Text Logo"
+                  src="/1.png"
+                  alt="Nexa Grow"
                   className="h-[88px] w-auto max-h-[88px] object-contain object-center drop-shadow-md"
-                  width={280}
+                  width={320}
                   height={88}
                 />
               </Link>

@@ -117,7 +117,7 @@ export default function TopPicksForYou() {
 
   return (
     <div className="py-10 sm:py-12" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--cream))' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
         {/* Title with star */}
         <div className="flex items-center gap-2 mb-6 sm:mb-8">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold" style={{ color: 'var(--leaf-800)' }}>

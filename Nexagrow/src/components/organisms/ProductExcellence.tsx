@@ -52,7 +52,7 @@ export default function ProductExcellence() {
         </svg>
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
         {/* Main content: image + title, features, CTAs - side by side on desktop */}
         <div className="flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-5 lg:gap-6">
           {/* Product image */}

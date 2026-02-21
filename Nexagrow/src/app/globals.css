@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  /* Content width – responsive; wider on large monitors */
+  --content-max: min(96rem, 100vw);
   /* Leaf theme – earthy, natural, not flat green */
   --leaf-50: #f5f7f2;
   --leaf-100: #e8eedf;

@@ -78,6 +78,38 @@ const AboutUs = () => {
           </div>
         </div>
 
+        {/* From Corporate Precision to Agricultural Integrity */}
+        <div className="mt-24 max-w-4xl mx-auto">
+          <h3 className="text-3xl md:text-4xl font-bold mb-6" style={{ color: 'var(--leaf-800)' }}>
+            From Corporate Precision to Agricultural Integrity
+          </h3>
+          <p className="text-lg font-light mb-6" style={{ color: 'var(--leaf-800)' }}>
+            The founders made a conscious decision — to return to their roots, not emotionally, but strategically.
+          </p>
+          <p className="text-lg font-light mb-4" style={{ color: 'var(--leaf-800)' }}>
+            They chose to combine{' '}
+            <strong style={{ color: 'var(--leaf-700)' }}>traditional agricultural wisdom</strong>
+            {' '}with:
+          </p>
+          <ul className="space-y-2 mb-6 pl-6 list-disc" style={{ color: 'var(--leaf-800)' }}>
+            <li className="text-lg font-light">Corporate governance standards</li>
+            <li className="text-lg font-light">Global quality benchmarks</li>
+            <li className="text-lg font-light">Engineering-led efficiency</li>
+            <li className="text-lg font-light">And disciplined execution</li>
+          </ul>
+          <p className="text-lg font-light mb-6" style={{ color: 'var(--leaf-800)' }}>
+            The result is Nexa Grow — a company built on land heritage, but operated with international rigor.
+          </p>
+          <div className="p-6 rounded-xl" style={{ background: 'linear-gradient(to right, var(--leaf-50), var(--leaf-100))', borderLeft: '4px solid var(--leaf-500)' }}>
+            <p className="text-lg font-light mb-2" style={{ color: 'var(--leaf-800)' }}>
+              This is not nostalgia-driven farming.
+            </p>
+            <p className="text-lg font-light" style={{ color: 'var(--leaf-800)' }}>
+              This is precision agriculture designed for global markets.
+            </p>
+          </div>
+        </div>
+
         {/* Our Products Section */}
         <div className="mt-24">
           <div className="text-center mb-16">

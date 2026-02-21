@@ -7,7 +7,7 @@ const About = () => {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ background: 'linear-gradient(to bottom right, var(--leaf-50), var(--leaf-100), var(--cream))' }}>
       {/* Mission Section */}
-      <div className="max-w-6xl mx-auto px-4 py-10 md:py-14">
+      <div className="w-full mx-auto px-4 py-10 md:py-14" style={{ maxWidth: 'var(--content-max)' }}>
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: 'var(--leaf-100)' }}>
@@ -58,17 +58,22 @@ const About = () => {
       </div>
 
       {/* Image collage – farming & community */}
-      <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
+      <div className="w-full mx-auto px-4 py-12 md:py-16" style={{ maxWidth: 'var(--content-max)' }}>
         <div className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Our World in Pictures</h2>
           <p className="text-lg text-gray-600">Farms, community, and the journey from soil to you</p>
         </div>
-        <AgricultureCollage compact title="" />
+        <AgricultureCollage compact title="" images={[
+          { src: "/paste.jpeg", alt: "Fresh moringa from our farms" },
+          { src: "/pow.jpeg", alt: "Moringa powder – journey from soil to you" },
+          { src: "/powder.jpeg", alt: "Moringa powder from our farms" },
+          { src: "/tree.jpeg", alt: "Moringa tree from our farms" },
+        ]} />
       </div>
 
       {/* Values Section */}
       <div className="bg-white/50 backdrop-blur-sm py-16">
-        <div className="max-w-6xl mx-auto px-4">
+        <div className="w-full mx-auto px-4" style={{ maxWidth: 'var(--content-max)' }}>
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-4">What Makes Us Special</h2>
             <p className="text-lg text-gray-600">The foundation of our commitment</p>
