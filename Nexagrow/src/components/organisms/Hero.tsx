@@ -77,7 +77,7 @@ const Hero = () => {
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
               >
-                TRY IT NOW
+                SHOP NOW
               </Link>
             </div>
           </div>

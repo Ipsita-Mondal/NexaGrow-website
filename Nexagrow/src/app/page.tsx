@@ -10,7 +10,7 @@ import ProductExcellence from "@/components/ProductExcellence";
 import Spotlight from "@/components/organisms/Spotlight";
 import AgricultureCollage from "@/components/organisms/AgricultureCollage";
 import BlogSection from "@/components/BlogSection";
-import FloatingEnquiryButton from "@/components/FloatingEnquiryButton";
+import ChatBot from "@/components/organisms/ChatBot";
 import About from "@/components/About";
 
 
@@ -51,8 +51,8 @@ export default function Home() {
        
       </div>
 
-      {/* Floating Enquiry Button */}
-      <FloatingEnquiryButton />
+      {/* NexaGrow Chatbot */}
+      <ChatBot />
     </>
   );
 }
