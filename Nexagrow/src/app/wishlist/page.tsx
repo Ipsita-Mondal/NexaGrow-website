@@ -34,7 +34,7 @@ export default function WishlistPage() {
     });
     setSelectedPricing((prev) => ({ ...prev, ...defaultPricing }));
     setQuantities((prev) => ({ ...prev, ...defaultQty }));
-  }, [wishlistProducts.map((p) => p._id).join(',')]);
+  }, [wishlistProducts]);
 
   const handlePricingSelect = (productId: string) => (pricing: { quantity: number; unit: string; price: number }) => {
     setSelectedPricing((prev) => ({ ...prev, [productId]: pricing }));

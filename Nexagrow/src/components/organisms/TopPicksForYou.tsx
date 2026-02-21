@@ -91,7 +91,7 @@ export default function TopPicksForYou() {
       const qty = quantities[item._id] ?? 1;
       await addToCart(item._id, qty, selected);
       toast.success(`${item.name} added to cart!`, { duration: 3000 });
-    } catch (err) {
+    } catch {
       toast.error('Failed to add item to cart.');
     }
   };
