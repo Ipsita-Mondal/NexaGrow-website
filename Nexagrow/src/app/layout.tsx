@@ -1,19 +1,33 @@
 // app/layout.js
 import "./globals.css";
+import type { Metadata, Viewport } from "next";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import QueryProvider from '@/providers/QueryProvider';
 import ClientProviders from "./ClientProviders";
+import Footer from "@/components/organisms/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from 'sonner';
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export const metadata: Metadata = {
+  title: "NexaGrow | Organic Moringa & Wellness",
+  description: "Organic moringa products and wellness from farm to table.",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body>
         <QueryProvider>
           <ClientProviders>
             {children}
+            <Footer />
           </ClientProviders>
         </QueryProvider>
         <Toaster 

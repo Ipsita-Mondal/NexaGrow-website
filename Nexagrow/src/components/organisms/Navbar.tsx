@@ -400,7 +400,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-visible">
+      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-x-hidden">
         {/* Moving announcement bar */}
         <AnnouncementBar />
         {/* Subtle vertical light streaks effect */}
@@ -410,7 +410,7 @@ export default function Navbar() {
           <div className="absolute right-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
         </div>
         
-        <div className="relative flex items-center justify-between px-6 sm:px-10 lg:px-12 py-0 mx-auto max-w-7xl h-[5rem] min-h-[5rem] overflow-visible">
+        <div className="relative flex items-center justify-between px-4 sm:px-6 lg:px-8 py-0 mx-auto max-w-7xl w-full h-24 min-h-24 overflow-hidden">
           
           {/* Mobile Hamburger Menu - Left Side */}
           <div className="flex items-center space-x-4 z-10 h-full">
@@ -421,22 +421,22 @@ export default function Navbar() {
               <FiMenu className="h-6 w-6 drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
             </button>
             
-            {/* NG Logo - Left Side - large, vertically centered */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center">
+            {/* NG Logo - Left - large, fully visible, contained in navbar */}
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[88px] w-[88px] min-w-[88px] max-h-[88px]">
               <Image
                 src="/NG.png"
                 alt="NexaGrow Logo"
-                className="h-[6rem] sm:h-[6.5rem] md:h-[7rem] lg:h-[7.5rem] xl:h-[8rem] w-auto object-contain object-center drop-shadow-md"
-                width={260}
-                height={144}
+                className="h-full w-full object-contain object-center drop-shadow-md"
+                width={88}
+                height={88}
               />
             </Link>
           </div>
 
           {/* Right side: nav links + actions + logo */}
-          <div className="flex flex-1 justify-end items-center gap-12 lg:gap-16 xl:gap-20 ml-6 z-10">
+          <div className="flex flex-1 justify-end items-center gap-4 sm:gap-6 lg:gap-8 min-w-0 ml-4 z-10">
             {/* Navigation Links (Desktop Only) */}
-            <div className="hidden md:flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-6 shrink-0">
               <Link 
                 href="/" 
                 className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
@@ -471,7 +471,7 @@ export default function Navbar() {
             </div>
 
             {/* Icons Section */}
-            <div className="flex items-center space-x-2 sm:space-x-4 lg:space-x-6">
+            <div className="flex items-center space-x-2 sm:space-x-3 lg:space-x-4 shrink-0">
               {/* Search Icon */}
               <div 
                 className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
@@ -589,14 +589,14 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* NexaGrow Logo - Right Side - large, vertically centered */}
-              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-6 lg:ml-10 items-center shrink-0 self-center">
+              {/* NexaGrow Logo - Right - same height as left, full logo visible */}
+              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-4 lg:ml-6 items-center shrink-0 self-center min-w-0 max-w-[260px] sm:max-w-[280px]">
                 <Image
                   src="/Nexagrow logo.png"
                   alt="NexaGrow Text Logo"
-                  className="h-[7.5rem] sm:h-[8rem] md:h-[8.5rem] lg:h-[9rem] xl:h-[9.5rem] w-auto object-contain object-center drop-shadow-md"
+                  className="h-[88px] w-auto max-h-[88px] object-contain object-center drop-shadow-md"
                   width={280}
-                  height={128}
+                  height={88}
                 />
               </Link>
             </div>

@@ -17,12 +17,13 @@ const features = [
   'Lab Tested',
   'Zero Preservatives',
   'Sustainably Sourced',
+  'Farm Fresh',
 ];
 
 export default function ProductExcellence() {
   return (
     <section
-      className="relative w-full overflow-hidden py-14 sm:py-16 md:py-20 lg:py-24 bg-cover bg-center bg-no-repeat"
+      className="relative w-full overflow-hidden py-5 sm:py-6 md:py-8 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: 'url("/Excellence.png")',
         backgroundColor: '#f8faf6',
@@ -52,43 +53,42 @@ export default function ProductExcellence() {
       </div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Title + Subtitle */}
-        <div className="text-center mb-8 sm:mb-10 md:mb-12">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-2 sm:mb-3" style={{ color: 'var(--leaf-800)' }}>
-            Product Excellence
-          </h2>
-          <p className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto" style={{ color: 'var(--leaf-700)' }}>
-            Nexa Grow Premium Moringa Powder — Nature&apos;s powerhouse in every spoon
-          </p>
-        </div>
-
-        {/* Main content: product image + feature badges + description */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 md:gap-12 lg:gap-14">
-          {/* Product image - larger, more prominent */}
-          <div className="relative flex-shrink-0 w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px] lg:max-w-[480px] xl:max-w-[520px] order-1">
-            <div className="relative w-full aspect-[3/4]">
+        {/* Main content: image + title, features, CTAs - side by side on desktop */}
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-5 lg:gap-6">
+          {/* Product image */}
+          <div className="relative shrink-0 w-full max-w-[90vw] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[460px] xl:max-w-[500px] order-1">
+            <div className="relative w-full aspect-[3/4] min-h-[220px] sm:min-h-[260px] md:min-h-[280px]">
               <Image
                 src="/moringa.png"
                 alt="Nexa Grow Premium Moringa Powder"
                 fill
                 className="object-contain drop-shadow-2xl"
-                sizes="(max-width: 640px) 320px, (max-width: 768px) 380px, (max-width: 1024px) 440px, 480px"
+                sizes="(max-width: 640px) 360px, (max-width: 768px) 420px, (max-width: 1024px) 500px, 560px"
                 priority={false}
               />
             </div>
           </div>
 
-          {/* Right column: features + description + CTAs */}
-          <div className="flex flex-col gap-6 sm:gap-8 w-full max-w-xl lg:max-w-md xl:max-w-lg order-2">
+          {/* Right column: title + features + description + CTAs */}
+          <div className="flex flex-col gap-3 sm:gap-4 w-full max-w-xl lg:max-w-md xl:max-w-lg order-2">
+            {/* Title + Subtitle - inline with content to save space */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-0.5" style={{ color: 'var(--leaf-800)' }}>
+                Product Excellence
+              </h2>
+              <p className="text-sm sm:text-base md:text-lg" style={{ color: 'var(--leaf-700)' }}>
+                Nexa Grow Premium Moringa Powder — Nature&apos;s powerhouse in every spoon
+              </p>
+            </div>
             {/* Feature badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {features.map((label, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border bg-white/95 backdrop-blur-sm px-4 py-3 sm:px-5 sm:py-3.5 shadow-sm hover:shadow-md transition-all text-center"
+                  className="rounded-lg border bg-white/95 backdrop-blur-sm px-3 py-2.5 sm:px-4 sm:py-2.5 shadow-sm hover:shadow-md transition-all text-center"
                   style={{ borderColor: 'var(--stem-light)', borderWidth: '1px' }}
                 >
-                  <span className="font-semibold text-sm sm:text-base" style={{ color: 'var(--leaf-800)' }}>
+                  <span className="font-semibold text-xs sm:text-sm" style={{ color: 'var(--leaf-800)' }}>
                     {label}
                   </span>
                 </div>
@@ -96,15 +96,15 @@ export default function ProductExcellence() {
             </div>
 
             {/* Description */}
-            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--leaf-700)' }}>
+            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--leaf-700)' }}>
               Harvested at peak freshness and processed with care to retain every gram of protein, calcium, and iron. Pure moringa, zero compromises.
             </p>
 
             {/* CTA buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
               <Link
                 href="/collections/moringa"
-                className="inline-flex items-center justify-center text-white font-semibold py-3 px-6 sm:py-3.5 sm:px-8 rounded-full text-sm sm:text-base transition-all hover:scale-105 active:scale-95 shadow-lg flex-1 sm:flex-none"
+                className="inline-flex items-center justify-center text-white font-semibold py-2.5 px-5 sm:py-3 sm:px-6 rounded-full text-sm transition-all hover:scale-105 active:scale-95 shadow-lg flex-1 sm:flex-none"
                 style={{ backgroundColor: 'var(--leaf-600)' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-700)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--leaf-600)'; }}
@@ -113,7 +113,7 @@ export default function ProductExcellence() {
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 font-semibold py-3 px-6 sm:py-3.5 sm:px-8 rounded-full text-sm sm:text-base transition-all hover:scale-105 active:scale-95 border-2 flex-1 sm:flex-none"
+                className="inline-flex items-center justify-center gap-2 font-semibold py-2.5 px-5 sm:py-3 sm:px-6 rounded-full text-sm transition-all hover:scale-105 active:scale-95 border-2 flex-1 sm:flex-none"
                 style={{ borderColor: 'var(--leaf-600)', color: 'var(--leaf-600)' }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = 'var(--leaf-100)';

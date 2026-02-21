@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   
   try {
     const body = await req.json();
-    const { name, description, type = "healthy", imageBase64, pricing, gstPercentage } = body;
+    const { name, description, type = "latest", imageBase64, pricing, gstPercentage } = body;
 
     // Validate required fields
     if (!name || !description) {

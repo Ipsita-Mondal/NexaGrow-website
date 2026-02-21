@@ -1,149 +1,196 @@
-"use client";
+'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-
-const CARD_ANIMATIONS = [
-  'animate-card-float-1',
-  'animate-card-float-2',
-  'animate-card-float-3',
-  'animate-card-float-4',
-  'animate-card-float-5',
-  'animate-card-float-6',
-] as const;
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const benefitCards = [
   {
-    position: 'top-center',
     title: "Nature's Superfood",
     description: "Moringa packs protein, iron & vitamins in every spoon. Fuel your day the natural way.",
   },
   {
-    position: 'top-right',
     title: "Chemical-Free",
     description: "Grown without pesticides. If it isn't chemical-free, it isn't food.",
   },
   {
-    position: 'bottom-right',
     title: "Community First",
     description: "We support farmers with fair pay & ethical farming. Better lives, better produce.",
   },
   {
-    position: 'bottom-center',
     title: "Easy Daily Use",
     description: "Add to smoothies, teas, or meals for a quick nutrient boost. Simple & powerful.",
   },
   {
-    position: 'bottom-left',
     title: "Trusted & Certified",
     description: "FSSAI certified. Quality you can rely on, from harvest to your home.",
   },
   {
-    position: 'top-left',
     title: "Sustainable Growth",
     description: "From soil to your home—better for you & the planet. Nourishing you, empowering them.",
   },
 ];
 
-const MOBILE_BREAKPOINT = 768;
+export default function Benefits() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-const Benefits = () => {
-  const [isMobile, setIsMobile] = useState(false);
-  const [visibleCardCount, setVisibleCardCount] = useState(0);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      const mobile = typeof window !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT;
-      setIsMobile(mobile);
-      if (!mobile) setVisibleCardCount(6);
-      else setVisibleCardCount(0);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  useEffect(() => {
-    if (!isMobile) return;
-    const id = setInterval(() => {
-      setVisibleCardCount((c) => Math.min(c + 1, 6));
-    }, 2000);
-    return () => clearInterval(id);
-  }, [isMobile]);
-
-  const getPositionClasses = (position: string) => {
-    const positions: { [key: string]: string } = {
-      'top-center': 'top-[8%] left-1/2 -translate-x-1/2',
-      'top-right': 'top-[15%] right-[12%]',
-      'bottom-right': 'bottom-[15%] right-[12%]',
-      'bottom-center': 'bottom-[8%] left-1/2 -translate-x-1/2',
-      'bottom-left': 'bottom-[15%] left-[12%]',
-      'top-left': 'top-[15%] left-[12%]',
-    };
-    return positions[position] || '';
+  const checkScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 10);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
   };
 
-  return (
-    <div className="relative w-full h-screen overflow-hidden">
-      {/* Benefit Page Background Image - fills entire section */}
-      <div className="absolute inset-0 w-full h-full">
-        <Image
-          src="/Benefit Page .png"
-          alt="Nexa Grow Benefits"
-          fill
-          className="object-cover"
-          priority
-          quality={90}
-          style={{ objectPosition: 'center center' }}
-        />
-      </div>
+  useEffect(() => {
+    checkScroll();
+    const el = scrollRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(checkScroll);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
-      {/* Central mor.png illustration - positioned exactly in the center with animations */}
-      <div className="absolute inset-0 w-full h-full z-5 pointer-events-none flex items-center justify-center">
-        <div className="relative flex items-center justify-center animate-mor-float">
-          <Image
-            src="/mor.png"
-            alt="Moringa Bowl"
-            width={400}
-            height={307}
-            className="object-contain opacity-100 animate-mor-rotate"
-          />
-            <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-[450px] h-[350px] rounded-full blur-3xl animate-mor-glow" style={{ backgroundColor: 'rgba(180, 201, 154, 0.25)' }}></div>
+  const scroll = (dir: 'left' | 'right') => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const cardWidth = el.querySelector('[data-benefit-card]')?.getBoundingClientRect().width ?? 280;
+    const gap = 24;
+    const amount = (cardWidth + gap) * (dir === 'left' ? -1 : 1);
+    el.scrollBy({ left: amount, behavior: 'smooth' });
+    setTimeout(checkScroll, 300);
+  };
+
+  // Update current index for dots (optional)
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      const cardWidth = el.querySelector('[data-benefit-card]')?.getBoundingClientRect().width ?? 280;
+      const gap = 24;
+      const index = Math.round(el.scrollLeft / (cardWidth + gap));
+      setCurrentIndex(Math.min(Math.max(0, index), benefitCards.length - 1));
+    };
+    el.addEventListener('scroll', onScroll);
+    return () => el.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <section
+      className="relative w-full overflow-hidden py-10 sm:py-14 md:py-16"
+      style={{ background: 'linear-gradient(180deg, var(--leaf-50) 0%, var(--leaf-100) 50%, var(--leaf-50) 100%)' }}
+    >
+      {/* Subtle pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.04] pointer-events-none"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0 L20 40 M0 20 L40 20' stroke='%23435a2f' stroke-width='0.5' fill='none'/%3E%3C/svg%3E")`,
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section title */}
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ color: 'var(--leaf-800)' }}>
+            Benefits of Moringa
+          </h2>
+          <p className="text-sm sm:text-base max-w-xl mx-auto" style={{ color: 'var(--leaf-600)' }}>
+            Why NexaGrow moringa belongs in your daily routine
+          </p>
+        </div>
+
+        {/* Sliding carousel */}
+        <div className="relative flex items-center gap-2 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => scroll('left')}
+            disabled={!canScrollLeft}
+            className="hidden sm:flex shrink-0 z-20 w-10 h-10 items-center justify-center rounded-full bg-white/90 shadow-lg border-2 transition-all hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{ borderColor: 'var(--leaf-200)', color: 'var(--leaf-700)' }}
+            aria-label="Previous benefit"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+
+          <div
+            ref={scrollRef}
+            onScroll={checkScroll}
+            className="flex gap-4 sm:gap-6 overflow-x-auto overflow-y-hidden pb-4 scroll-smooth scrollbar-hide snap-x snap-mandatory"
+            style={{ WebkitOverflowScrolling: 'touch' }}
+          >
+            {benefitCards.map((card, index) => (
+              <div
+                key={index}
+                data-benefit-card
+                className="shrink-0 w-[280px] min-[400px]:w-[300px] sm:w-[320px] md:w-[340px] snap-center"
+              >
+                <div
+                  className="h-full rounded-2xl bg-white/95 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 p-5 sm:p-6 flex flex-col justify-center border"
+                  style={{ borderColor: 'var(--leaf-200)', minHeight: '200px' }}
+                >
+                  <h3 className="font-bold text-base sm:text-lg mb-2 leading-tight" style={{ color: 'var(--leaf-800)' }}>
+                    {card.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm sm:text-base leading-snug">
+                    {card.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scroll('right')}
+            disabled={!canScrollRight}
+            className="hidden sm:flex shrink-0 z-20 w-10 h-10 items-center justify-center rounded-full bg-white/90 shadow-lg border-2 transition-all hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{ borderColor: 'var(--leaf-200)', color: 'var(--leaf-700)' }}
+            aria-label="Next benefit"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+        </div>
+
+        {/* Dots indicator - visible on mobile */}
+        <div className="flex justify-center gap-2 mt-6 sm:mt-8">
+          {benefitCards.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => {
+                const el = scrollRef.current;
+                if (!el) return;
+                const cardWidth = el.querySelector('[data-benefit-card]')?.getBoundingClientRect().width ?? 280;
+                const gap = 24;
+                el.scrollTo({ left: index * (cardWidth + gap), behavior: 'smooth' });
+              }}
+              className="rounded-full transition-all"
+              style={{
+                width: currentIndex === index ? 24 : 8,
+                height: 8,
+                backgroundColor: currentIndex === index ? 'var(--leaf-500)' : 'var(--leaf-200)',
+              }}
+              aria-label={`Go to benefit ${index + 1}`}
+            />
+          ))}
+        </div>
+
+        {/* Moringa illustration - centered below carousel */}
+        <div className="mt-10 sm:mt-12 flex justify-center">
+          <div className="relative w-[50vw] min-w-[180px] max-w-[320px] sm:max-w-[380px]">
+            <Image
+              src="/mor.png"
+              alt="Moringa bowl"
+              width={380}
+              height={292}
+              className="object-contain w-full h-auto drop-shadow-lg"
+              sizes="(max-width: 640px) 50vw, 380px"
+            />
           </div>
         </div>
       </div>
-
-      {/* 6 Benefit Cards with content - arranged around the center */}
-      <div className="relative z-10 w-full h-full">
-        {benefitCards.map((card, index) => {
-          const isVisible = !isMobile || index < visibleCardCount;
-          return (
-          <div
-            key={index}
-            className={`absolute ${getPositionClasses(card.position)} w-[200px] sm:w-[220px] md:w-[240px] transition-all duration-500 ease-out md:opacity-100 md:translate-y-0 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-          >
-            <div
-              className={`${CARD_ANIMATIONS[index]} relative overflow-hidden rounded-2xl bg-white/95 backdrop-blur-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 p-4 pb-6 min-h-[180px] flex flex-col justify-center`}
-              style={{ animationDelay: `${index * 0.15}s`, borderColor: 'var(--leaf-200)' }}
-            >
-              {/* Tab / speech-bubble bump at top */}
-              <div className="absolute -top-px left-1/2 -translate-x-1/2 w-14 h-2.5 bg-white/95 rounded-b-full border-l border-r border-t" style={{ borderColor: 'var(--leaf-200)' }} />
-              <div className="relative pt-2">
-                <h3 className="font-bold text-sm sm:text-base mb-2 leading-tight" style={{ color: 'var(--leaf-800)' }}>
-                  {card.title}
-                </h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-snug">
-                  {card.description}
-                </p>
-              </div>
-            </div>
-          </div>
-          );
-        })}
-      </div>
-    </div>
+    </section>
   );
-};
-
-export default Benefits;
+}

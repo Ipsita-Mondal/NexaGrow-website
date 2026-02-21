@@ -4,6 +4,7 @@ import React from 'react';
 import { Phone, Mail, MapPin, Leaf, Shield, Award } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import InteractiveMap from '@/components/organisms/InteractiveMap';
 
 export default function ContactPage() {
   return (
@@ -60,6 +61,11 @@ export default function ContactPage() {
               <strong>PAN:</strong> AALCN2397K
             </p>
           </div>
+        </div>
+
+        {/* Pocket Map */}
+        <div className="mb-12">
+          <InteractiveMap />
         </div>
 
         {/* Certifications */}

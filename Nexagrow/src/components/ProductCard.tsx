@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import { ChevronDown, Plus, Minus, Star, Heart } from 'lucide-react';
 import { useWishlist } from '@/app/context/WishlistContext';
 import { toast } from 'sonner';
@@ -89,7 +88,7 @@ export default function ProductCard({
       <div
         className={`relative w-full overflow-hidden rounded-t-xl`}
         style={{
-          height: variant === 'compact' ? '12rem' : '14rem',
+          height: variant === 'compact' ? 'clamp(10rem, 28vw, 14rem)' : 'clamp(12rem, 32vw, 16rem)',
           background: 'linear-gradient(to bottom, var(--leaf-100), var(--leaf-50))',
         }}
       >
@@ -98,6 +97,7 @@ export default function ProductCard({
           alt={item.name}
           fill
           className="object-cover"
+          sizes="(max-width: 640px) 280px, (max-width: 768px) 300px, 320px"
         />
         <div className="absolute top-3 left-3 right-3 flex items-start justify-between">
           <span
@@ -261,7 +261,7 @@ export default function ProductCard({
 
   const cardClass =
     variant === 'compact'
-      ? 'flex-shrink-0 w-[280px] sm:w-[300px] bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 border'
+      ? 'flex-shrink-0 w-[260px] min-[400px]:w-[280px] sm:w-[300px] md:w-[320px] bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 border'
       : 'bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 border';
 
   if (onCardClick) {

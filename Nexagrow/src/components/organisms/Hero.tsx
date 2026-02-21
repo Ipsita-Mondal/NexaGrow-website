@@ -23,6 +23,7 @@ const Hero = () => {
           className="object-cover object-[center_55%] animate-fade-in md:hidden"
           priority
           quality={90}
+          sizes="100vw"
         />
         {/* Desktop hero image */}
         <Image
@@ -32,6 +33,7 @@ const Hero = () => {
           className="object-cover object-center animate-fade-in hidden md:block"
           priority
           quality={90}
+          sizes="100vw"
         />
         {/* Animated overlay for better text readability – stronger on mobile for contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/50 via-white/15 to-transparent sm:from-white/40 sm:via-transparent sm:to-transparent animate-gradient-shift"></div>

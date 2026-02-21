@@ -184,6 +184,7 @@ export default function AdminPanel() {
     setProduct({ 
       name: '', 
       description: '', 
+      type: 'latest',
       gstPercentage: 18,
       pricing: [{ quantity: 0, unit: 'gm', price: 0 }]
     });
@@ -278,7 +279,7 @@ export default function AdminPanel() {
       const payload: ProductPayload = {
         name: product.name,
         description: product.description,
-        type: product.type || "healthy",
+        type: product.type || "latest",
         pricing: validPricing
       };
 

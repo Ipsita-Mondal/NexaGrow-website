@@ -55,7 +55,7 @@ const ProductSchema = new Schema<IProduct>({
   type: {
     type: String,
     enum: Object.values(ProductType),
-    default: ProductType.Healthy,
+    default: ProductType.Latest,
   },
   gstPercentage: { type: Number, default: 18, min: 0, max: 100 },
   pricing: { 

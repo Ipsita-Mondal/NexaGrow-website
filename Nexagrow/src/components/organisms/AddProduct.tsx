@@ -122,6 +122,25 @@ export default function AddProducts({
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
+              Product tag (shown to users)
+            </label>
+            <select
+              name="type"
+              value={product.type ?? "latest"}
+              onChange={(e) => setProduct((prev) => ({ ...prev, type: e.target.value }))}
+              className="border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            >
+              <option value="latest">Newly Launched</option>
+              <option value="popular">Best Sellers</option>
+              <option value="healthy">Healthy</option>
+            </select>
+            <p className="text-xs text-gray-500 mt-1">
+              Choose how this product appears: Newly Launched, Best Sellers, or Healthy. It will always appear in &quot;All&quot;. New products often use Newly Launched.
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
               GST Percentage (%)
             </label>
             <input

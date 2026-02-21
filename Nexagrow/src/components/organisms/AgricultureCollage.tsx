@@ -7,14 +7,14 @@ const UNSPLASH = "https://images.unsplash.com";
 const img = (id: string, w = 600) =>
   `${UNSPLASH}/photo-${id}?w=${w}&q=80`;
 
-/** Agriculture/farming collage images – used on homepage and About. */
+/** Agriculture/farming collage – one strong hero + tiles that fit the theme. */
 const COLLAGE_IMAGES = [
-  { src: "/farm.jpg", alt: "NexaGrow farm" },
-  { src: img("1464229698983-0c2e1a7d2b2a"), alt: "Organic farming" },
-  { src: img("1416879595882-337f1c85a844"), alt: "Green fields" },
-  { src: img("1574944985070-8f3ebcfe5e39"), alt: "Fresh produce" },
+  { src: img("1560493516-8b6833030e32"), alt: "NexaGrow farm – cultivated fields" },
+  { src: img("1416879595882-337f1c85a844"), alt: "Organic green fields" },
+  { src: img("1574944985070-8f3ebcfe5e39"), alt: "Fresh farm produce" },
   { src: img("1500387467460-192d6d1b1b1b"), alt: "Farm harvest" },
   { src: img("1558618666-fcd25c85cd64"), alt: "Sustainable agriculture" },
+  { src: img("1464229698983-0c2e1a7d2b2a"), alt: "Organic farming" },
 ];
 
 /**
@@ -65,10 +65,10 @@ export default function AgricultureCollage({
               )}
             </div>
           )}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
             {images.map((item, i) => (
-              <div key={i} className="relative overflow-hidden rounded-2xl shadow-md hover:shadow-lg transition-shadow aspect-square">
-                <Image src={item.src} alt={item.alt} fill className="object-cover" sizes="(max-width: 640px) 50vw, 25vw" />
+              <div key={i} className="relative overflow-hidden rounded-2xl shadow-md hover:shadow-lg transition-shadow aspect-square min-h-[120px] sm:min-h-[140px]">
+                <Image src={item.src} alt={item.alt} fill className="object-cover" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
               </div>
             ))}
           </div>
@@ -98,7 +98,7 @@ export default function AgricultureCollage({
           </div>
         )}
         {/* Moodboard-style: irregular grid, varying sizes */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
           {MOODBOARD_LAYOUT.map(({ index, className }) => {
             const item = COLLAGE_IMAGES[index];
             if (!item) return null;
@@ -112,7 +112,7 @@ export default function AgricultureCollage({
                   alt={item.alt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
                 />
               </div>
             );
