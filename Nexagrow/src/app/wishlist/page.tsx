@@ -10,11 +10,13 @@ import ProductCard from '@/components/ProductCard';
 import { useCart } from '@/app/context/CartContext';
 import { toast } from 'sonner';
 
+type PricingOption = { quantity: number; unit: 'gm' | 'kg' | 'piece' | 'dozen'; price: number };
+
 export default function WishlistPage() {
   const { wishlistIds } = useWishlist();
   const { data: products = [] } = useProducts();
   const { addToCart } = useCart();
-  const [selectedPricing, setSelectedPricing] = useState<Record<string, { quantity: number; unit: string; price: number }>>({});
+  const [selectedPricing, setSelectedPricing] = useState<Record<string, PricingOption>>({});
   const [dropdownOpen, setDropdownOpen] = useState<Record<string, boolean>>({});
   const [quantities, setQuantities] = useState<Record<string, number>>({});
 
@@ -24,19 +26,21 @@ export default function WishlistPage() {
   }, [wishlistIds, products]);
 
   useEffect(() => {
-    const defaultPricing: Record<string, { quantity: number; unit: string; price: number }> = {};
+    const defaultPricing: Record<string, PricingOption> = {};
     const defaultQty: Record<string, number> = {};
     wishlistProducts.forEach((p) => {
-      if (p._id) {
-        if (p.pricing?.[0]) defaultPricing[p._id] = p.pricing[0];
-        defaultQty[p._id] = 1;
+      if (!p._id) return;
+      defaultQty[p._id] = 1;
+      const first = p.pricing?.[0];
+      if (first && ['gm', 'kg', 'piece', 'dozen'].includes(first.unit)) {
+        defaultPricing[p._id] = first as PricingOption;
       }
     });
     setSelectedPricing((prev) => ({ ...prev, ...defaultPricing }));
     setQuantities((prev) => ({ ...prev, ...defaultQty }));
   }, [wishlistProducts]);
 
-  const handlePricingSelect = (productId: string) => (pricing: { quantity: number; unit: string; price: number }) => {
+  const handlePricingSelect = (productId: string) => (pricing: PricingOption) => {
     setSelectedPricing((prev) => ({ ...prev, [productId]: pricing }));
     setDropdownOpen((prev) => ({ ...prev, [productId]: false }));
   };
@@ -54,7 +58,7 @@ export default function WishlistPage() {
     });
   };
 
-  const handleAddToCart = async (item: { _id?: string; name: string; pricing?: Array<{ quantity: number; unit: string; price: number }> }) => {
+  const handleAddToCart = async (item: { _id?: string; name: string; pricing?: PricingOption[] }) => {
     if (!item._id) return;
     const sel = selectedPricing[item._id];
     const qty = quantities[item._id] ?? 1;

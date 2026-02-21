@@ -39,24 +39,31 @@ export const WishlistProvider = ({ children }: { children: React.ReactNode }) =>
     setWishlistIds(loadWishlist());
   }, []);
 
-  const persist = useCallback((ids: string[]) => {
-    setWishlistIds(ids);
-    saveWishlist(ids);
+  const addToWishlist = useCallback((productId: string) => {
+    setWishlistIds((prev) => {
+      const next = prev.includes(productId) ? prev : [...prev, productId];
+      saveWishlist(next);
+      return next;
+    });
   }, []);
 
-  const addToWishlist = useCallback((productId: string) => {
-    persist((prev) => (prev.includes(productId) ? prev : [...prev, productId]));
-  }, [persist]);
-
   const removeFromWishlist = useCallback((productId: string) => {
-    persist((prev) => prev.filter((id) => id !== productId));
-  }, [persist]);
+    setWishlistIds((prev) => {
+      const next = prev.filter((id) => id !== productId);
+      saveWishlist(next);
+      return next;
+    });
+  }, []);
 
   const toggleWishlist = useCallback((productId: string) => {
-    persist((prev) =>
-      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
-    );
-  }, [persist]);
+    setWishlistIds((prev) => {
+      const next = prev.includes(productId)
+        ? prev.filter((id) => id !== productId)
+        : [...prev, productId];
+      saveWishlist(next);
+      return next;
+    });
+  }, []);
 
   const isInWishlist = useCallback(
     (productId: string) => wishlistIds.includes(productId),
