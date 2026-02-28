@@ -179,12 +179,12 @@ const Footer = () => {
                     <strong>CIN:</strong> U01111UP2026PTC241871
                   </p>
                   <a
-                    href="mailto:info@nexagrow.com"
+                    href="mailto:contact@nexagrowfarms.com"
                     className="inline-flex items-center gap-1 text-sm hover:underline"
                     style={{ color: 'var(--leaf-600)' }}
                   >
                     <Mail className="w-4 h-4" />
-                    info@nexagrow.com
+                    contact@nexagrowfarms.com
                   </a>
                   <Link
                     href="/contact"
