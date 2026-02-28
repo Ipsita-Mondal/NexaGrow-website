@@ -27,7 +27,7 @@ const Footer = () => {
           backgroundSize: 'cover',
           backgroundPosition: 'center bottom',
           backgroundRepeat: 'no-repeat',
-          opacity: 0.22,
+          opacity: 0.38,
         }}
       />
       <div className="absolute inset-0 z-[1] bg-white/80" aria-hidden />
@@ -93,7 +93,7 @@ const Footer = () => {
                 className="text-sm font-semibold hover:underline"
                 style={{ color: 'var(--leaf-800)' }}
               >
-                Terms of Service
+                Terms & Conditions
               </Link>
               <span className="text-gray-300">|</span>
               <Link
@@ -165,9 +165,9 @@ const Footer = () => {
                   </h4>
                   <p className="text-sm text-gray-600 leading-relaxed">
                     NEXA GROW FARMER PRODUCER COMPANY LIMITED<br />
-                    C/O Shesh Nath Mishr, House No. 55<br />
-                    Kanewra, Manda, Meja<br />
-                    Allahabad- 212104, Uttar Pradesh
+                    Khasra no. 355,<br />
+                    Village- Kanewra, Manda, Meja<br />
+                    Prayagraj- 212104, Uttar Pradesh
                   </p>
                 </div>
                 <div>
@@ -176,8 +176,7 @@ const Footer = () => {
                     <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--leaf-500)' }} />
                   </h4>
                   <p className="text-sm text-gray-600 mb-2">
-                    <strong>CIN:</strong> U01111UP2026PTC241871<br />
-                    <strong>PAN:</strong> AALCN2397K
+                    <strong>CIN:</strong> U01111UP2026PTC241871
                   </p>
                   <a
                     href="mailto:info@nexagrow.com"
@@ -187,10 +186,14 @@ const Footer = () => {
                     <Mail className="w-4 h-4" />
                     info@nexagrow.com
                   </a>
-                  <p className="text-sm mt-2" style={{ color: 'var(--leaf-600)' }}>
-                    <Phone className="w-4 h-4 inline mr-1" />
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1 text-sm mt-2 hover:underline"
+                    style={{ color: 'var(--leaf-600)' }}
+                  >
+                    <Phone className="w-4 h-4 flex-shrink-0" />
                     Contact for inquiries
-                  </p>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -212,7 +215,7 @@ const Footer = () => {
             Privacy
           </Link>
           <Link href="/terms" className="text-sm hover:underline opacity-90">
-            Terms
+            Terms & Conditions
           </Link>
         </div>
       </div>

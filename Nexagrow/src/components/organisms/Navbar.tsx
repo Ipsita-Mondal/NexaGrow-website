@@ -178,7 +178,7 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
             onClick={onClose}
             className="flex items-center px-6 py-4 text-green-800 hover:bg-gradient-to-r hover:from-green-50 hover:to-green-100 hover:text-green-900 transition-all font-semibold"
           >
-            Product
+            Our products
           </Link>
           
           <Link 
@@ -400,7 +400,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-hidden">
+      <div className="bg-transparent backdrop-blur-sm fixed top-0 left-0 right-0 z-40 transition-all duration-300 overflow-visible">
         {/* Moving announcement bar */}
         <AnnouncementBar />
         {/* Subtle vertical light streaks effect */}
@@ -410,10 +410,10 @@ export default function Navbar() {
           <div className="absolute right-1/4 w-px h-full bg-gradient-to-b from-transparent via-white to-transparent"></div>
         </div>
         
-        <div className="relative flex items-center justify-between px-4 sm:px-6 lg:px-8 py-0 mx-auto w-full h-24 min-h-24 overflow-hidden" style={{ maxWidth: 'var(--content-max)' }}>
+        <div className="relative flex items-center justify-between px-2 sm:px-6 lg:px-8 py-0 mx-auto w-full h-24 min-h-24 overflow-visible" style={{ maxWidth: 'var(--content-max)' }}>
           
           {/* Mobile Hamburger Menu - Left Side */}
-          <div className="flex items-center space-x-4 z-10 h-full">
+          <div className="flex items-center space-x-2 sm:space-x-4 z-10 h-full min-w-0">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               className="p-2 rounded-lg hover:bg-white/20 transition-colors md:hidden"
@@ -434,7 +434,7 @@ export default function Navbar() {
           </div>
 
           {/* Right side: nav links + actions + logo */}
-          <div className="flex flex-1 justify-end items-center gap-4 sm:gap-6 lg:gap-8 min-w-0 ml-4 z-10">
+          <div className="flex flex-1 justify-end items-center gap-1 sm:gap-2 md:gap-4 lg:gap-6 min-w-0 ml-2 sm:ml-4 z-10">
             {/* Navigation Links (Desktop Only) */}
             <div className="hidden md:flex items-center space-x-4 lg:space-x-6 shrink-0">
               <Link 
@@ -457,8 +457,7 @@ export default function Navbar() {
                 href="/collections/moringa" 
                 className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
                 style={{ color: 'var(--leaf-800)' }}
-              >
-                Product
+              >Products
               </Link>
               
               <Link 
@@ -470,11 +469,11 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Icons Section */}
-            <div className="flex items-center space-x-2 sm:space-x-3 lg:space-x-4 shrink-0">
+            {/* Icons Section - compact on mobile to avoid overlap */}
+            <div className="flex items-center shrink-0">
               {/* Search Icon */}
               <div 
-                className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
+                className="flex items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
                 onClick={() => setShowSearchModal(true)}
               >
                 <FiSearch className="text-lg sm:text-xl transition-colors drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
@@ -486,7 +485,7 @@ export default function Navbar() {
               {/* Wishlist Icon */}
               <Link
                 href="/wishlist"
-                className="flex items-center space-x-1 sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 transition-all duration-300 rounded-xl"
+                className="flex items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 transition-all duration-300 rounded-xl"
               >
                 <div className="relative">
                   <FiHeart className="text-lg sm:text-xl transition-colors drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
@@ -501,7 +500,7 @@ export default function Navbar() {
               
               {/* Cart Icon - with login protection */}
               <div 
-                className="flex items-center space-x-1 sm:space-x-2 relative cursor-pointer p-2 sm:p-3 hover:bg-white/20 transition-all duration-300 rounded-xl" 
+                className="flex items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:space-x-2 relative cursor-pointer p-2 sm:p-3 hover:bg-white/20 transition-all duration-300 rounded-xl" 
                 onClick={toggleCart}
               >
                 <div className="relative">
@@ -522,10 +521,28 @@ export default function Navbar() {
                 </span>
               </div>
 
-              {/* User Icon with Text and Dropdown (Desktop Only) */}
-              <div ref={dropdownRef} className="relative hidden md:block">
+              {/* User / Account: link on mobile/tablet (avoids full-screen dropdown), dropdown on large screens only */}
+              <div ref={dropdownRef} className="relative flex items-center">
+                {/* Mobile/tablet: icon-only on small screens to avoid overlap, full label from sm */}
+                <Link
+                  href={session ? "/account" : "#"}
+                  onClick={(e) => {
+                    if (!session) {
+                      e.preventDefault();
+                      setShowLoginModal(true);
+                    }
+                  }}
+                  className="flex md:hidden items-center justify-center w-9 h-9 sm:w-auto sm:h-auto sm:space-x-2 p-2 sm:p-3 hover:bg-white/20 transition-all duration-300 rounded-xl"
+                  aria-label={session ? 'Account' : 'Sign In'}
+                >
+                  <FiUser className="text-xl transition-colors drop-shadow-sm shrink-0" style={{ color: 'var(--leaf-800)' }} />
+                  <span className="hidden sm:inline text-sm font-semibold whitespace-nowrap drop-shadow-sm" style={{ color: 'var(--leaf-800)' }}>
+                    {session ? 'Account' : 'Sign In'}
+                  </span>
+                </Link>
+                {/* Desktop: dropdown */}
                 <div
-                  className="flex items-center space-x-2 p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
+                  className="hidden md:flex items-center space-x-2 p-3 hover:bg-white/20 cursor-pointer transition-all duration-300 rounded-xl"
                   onClick={() => setShowDropdown(!showDropdown)}
                 >
                   <FiUser className="text-xl transition-colors drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
@@ -534,7 +551,7 @@ export default function Navbar() {
                   </span>
                 </div>
                 {showDropdown && (
-                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200 overflow-hidden border-2" style={{ borderColor: 'var(--leaf-200)' }}>
+                  <div className="absolute right-0 top-full mt-2 w-52 max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-y-auto bg-white rounded-2xl shadow-2xl z-[60] animate-in fade-in slide-in-from-top-2 duration-200 border-2 hidden md:block" style={{ borderColor: 'var(--leaf-200)' }}>
                     {session ? (
                       <div className="py-2">
                         {/* Welcome Section */}

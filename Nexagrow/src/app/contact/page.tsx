@@ -35,9 +35,9 @@ export default function ContactPage() {
             <h3 className="text-xl font-bold text-gray-800 mb-3">Visit Us</h3>
             <p className="text-gray-600 leading-relaxed">
               NEXA GROW FARMER PRODUCER COMPANY LIMITED<br />
-              C/O Shesh Nath Mishr, House No. 55<br />
-              Kanewra, Manda, Meja<br />
-              Allahabad- 212104, Uttar Pradesh
+              Khasra no. 355,<br />
+              Village- Kanewra, Manda, Meja<br />
+              Prayagraj- 212104, Uttar Pradesh
             </p>
           </div>
 
@@ -57,8 +57,7 @@ export default function ContactPage() {
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-3">Company Details</h3>
             <p className="text-gray-600 text-sm">
-              <strong>CIN:</strong> U01111UP2026PTC241871<br />
-              <strong>PAN:</strong> AALCN2397K
+              <strong>CIN:</strong> U01111UP2026PTC241871
             </p>
           </div>
         </div>

@@ -40,7 +40,7 @@ export default function InteractiveMap() {
               View our location
             </h3>
             <p className="text-sm" style={{ color: 'var(--leaf-600)' }}>
-              Kanewra, Manda, Meja • Allahabad, Uttar Pradesh
+              Kanewra, Manda, Meja • Prayagraj, Uttar Pradesh
             </p>
           </div>
         </div>

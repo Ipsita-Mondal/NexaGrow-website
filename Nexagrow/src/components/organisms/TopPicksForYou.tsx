@@ -105,7 +105,7 @@ export default function TopPicksForYou() {
 
   if (isLoading || (status !== 'authenticated' && status !== 'unauthenticated')) {
     return (
-      <div className="flex justify-center items-center py-16">
+      <div className="min-h-[60vh] flex justify-center items-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2" style={{ borderColor: 'var(--leaf-500)' }} />
       </div>
     );
@@ -116,7 +116,7 @@ export default function TopPicksForYou() {
   }
 
   return (
-    <div className="py-10 sm:py-12" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--cream))' }}>
+    <div className="w-full py-10 sm:py-12" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--cream))' }}>
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
         {/* Title with star */}
         <div className="flex items-center gap-2 mb-6 sm:mb-8">

@@ -32,13 +32,17 @@ export default function AgricultureCollage({
   subtitle,
   compact = false,
   images: imagesOverride,
+  fullWidth = false,
 }: {
   title?: string;
   subtitle?: string;
   compact?: boolean;
   /** When provided and compact, use these images for the grid (e.g. Our World in Pictures). */
   images?: { src: string; alt: string }[];
+  /** If true, content is not constrained by content-max (full-width layout). */
+  fullWidth?: boolean;
 }) {
+  const containerStyle = fullWidth ? undefined : { maxWidth: 'var(--content-max)' };
   if (compact) {
     const images = imagesOverride?.length ? imagesOverride : COLLAGE_IMAGES.slice(0, 4);
     return (
@@ -48,7 +52,7 @@ export default function AgricultureCollage({
           background: "linear-gradient(to bottom, var(--leaf-50), var(--leaf-100))",
         }}
       >
-        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
+        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={containerStyle}>
           {(title || subtitle) && (
             <div className="text-center mb-8 sm:mb-10">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ color: "var(--leaf-800)" }}>
@@ -80,7 +84,7 @@ export default function AgricultureCollage({
         background: "linear-gradient(to bottom, var(--leaf-50), var(--leaf-100))",
       }}
     >
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={{ maxWidth: 'var(--content-max)' }}>
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-8" style={containerStyle}>
         {(title || subtitle) && (
           <div className="text-center mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2" style={{ color: "var(--leaf-800)" }}>

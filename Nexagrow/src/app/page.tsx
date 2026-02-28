@@ -17,7 +17,13 @@ import About from "@/components/About";
 export default function Home() {
   const { status } = useSession();
 
-  if (status === "loading") return <p className="text-center mt-4">Loading...</p>;
+  if (status === "loading") {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2" style={{ borderColor: 'var(--leaf-500)' }} />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -28,7 +34,8 @@ export default function Home() {
         {/* Benefits Section */}
         <Benefits />
 
-        <section className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10" style={{ maxWidth: 'var(--content-max)' }}>
+        {/* Top Picks – full viewport width so background has no white sides */}
+        <section className="w-full">
           <TopPicksForYou />
         </section>
 
@@ -44,7 +51,8 @@ export default function Home() {
         {/* Blog Section */}
         <BlogSection />
 
-        <section className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10" style={{ maxWidth: 'var(--content-max)' }}> 
+        {/* About – full viewport width, no side margins */}
+        <section className="w-full">
           <About />
         </section>
         

@@ -161,7 +161,7 @@ const AboutUs = () => {
               <div className="grid md:grid-cols-3 gap-8 mb-8">
                 <div className="space-y-2">
                   <h4 className="font-semibold" style={{ color: 'var(--leaf-200)' }}>Location</h4>
-                  <p style={{ color: 'var(--leaf-100)' }}>Allahabad, Uttar Pradesh</p>
+                  <p style={{ color: 'var(--leaf-100)' }}>Prayagraj, Uttar Pradesh</p>
                 </div>
                 <div className="space-y-2">
                   <h4 className="font-semibold" style={{ color: 'var(--leaf-200)' }}>Company</h4>
@@ -169,7 +169,7 @@ const AboutUs = () => {
                 </div>
                 <div className="space-y-2">
                   <h4 className="font-semibold" style={{ color: 'var(--leaf-200)' }}>Address</h4>
-                  <p style={{ color: 'var(--leaf-100)' }}>C/O Shesh Nath Mishr, House No. 55, Kanewra, Manda, Meja, Allahabad- 212104, Uttar Pradesh</p>
+                  <p style={{ color: 'var(--leaf-100)' }}>Khasra no. 355, Village- Kanewra, Manda, Meja, Prayagraj- 212104, Uttar Pradesh</p>
                 </div>
               </div>
 
