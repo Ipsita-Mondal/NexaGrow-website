@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
-import { signIn, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Plus, Minus, Heart, Search, Truck, CreditCard, User, Package, Star } from 'lucide-react';
@@ -420,7 +420,7 @@ export default function ProductPage() {
         </div>
       </div>
 
-      <SignInPopup isOpen={showSignInPopup} onClose={() => setShowSignInPopup(false)} onSignIn={() => signIn('google', { callbackUrl: window.location.href })} />
+      <SignInPopup isOpen={showSignInPopup} onClose={() => setShowSignInPopup(false)} />
     </div>
   );
 }
