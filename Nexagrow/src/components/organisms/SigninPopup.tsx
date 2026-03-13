@@ -1,11 +1,10 @@
 import React from 'react';
 import { X, User, ShoppingCart } from 'lucide-react';
-import {  signIn } from "next-auth/react";
+import { useRouter } from 'next/navigation';
 
 interface SignInPopupProps {
   isOpen: boolean;
   onClose: () => void;
-  onSignIn?: () => void;
 }
 
 const GoogleIcon = () => (
@@ -17,13 +16,8 @@ const GoogleIcon = () => (
   </svg>
 );
 
-interface SignInPopupProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSignIn?: () => void;
-}
-
 export default function SignInPopup({ isOpen, onClose }: SignInPopupProps) {
+  const router = useRouter();
   if (!isOpen) return null;
 
 
@@ -75,11 +69,16 @@ export default function SignInPopup({ isOpen, onClose }: SignInPopupProps) {
             {/* Action Buttons */}
             <div className="flex flex-col gap-3">
               <button
-                onClick={() => signIn("google")}
+                onClick={() => {
+                  const callbackUrl =
+                    typeof window !== 'undefined' ? window.location.href : '/';
+                  router.push(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+                  onClose();
+                }}
                 className="flex items-center justify-center w-full bg-white border-2 border-gray-200 text-gray-700 py-3 px-4 rounded-lg font-medium hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 shadow-sm"
               >
                 <GoogleIcon />
-                Continue with Google
+                Continue to sign in
               </button>
               <button
                 onClick={onClose}

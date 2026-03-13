@@ -94,16 +94,34 @@ const LoginModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
             <div className="flex flex-col gap-3">
               <button
                 onClick={() => {
-                  signIn('google', { 
-                    callbackUrl: window.location.href 
-                  });
+                  signIn('google', { callbackUrl: window.location.href });
                   onClose();
                 }}
-                className="flex items-center justify-center w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-orange-600 hover:to-orange-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-50 shadow-lg hover:shadow-xl"
+                className="flex items-center justify-center w-full py-3 px-4 rounded-xl font-semibold text-white transition-all focus:outline-none focus:ring-2 shadow-lg hover:shadow-xl"
+                style={{ background: 'linear-gradient(to right, var(--leaf-500), var(--leaf-600))' }}
               >
                 <GoogleIcon />
                 Continue with Google
               </button>
+              <button
+                onClick={() => {
+                  signIn('yahoo', { callbackUrl: window.location.href });
+                  onClose();
+                }}
+                className="flex items-center justify-center w-full py-3 px-4 rounded-xl font-semibold border-2 bg-white transition-all hover:bg-gray-50"
+                style={{ borderColor: 'var(--leaf-200)', color: 'var(--leaf-800)' }}
+              >
+                <span className="font-bold mr-2" style={{ color: '#6001d2' }}>Y!</span>
+                Continue with Yahoo
+              </button>
+              <Link
+                href="/login"
+                onClick={onClose}
+                className="text-center text-sm font-medium py-2 hover:underline"
+                style={{ color: 'var(--leaf-600)' }}
+              >
+                Sign in with email & password
+              </Link>
               <button
                 onClick={onClose}
                 className="w-full bg-gray-100 text-gray-600 py-3 px-4 rounded-xl font-medium hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-opacity-50"
