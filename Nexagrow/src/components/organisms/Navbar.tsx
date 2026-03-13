@@ -439,14 +439,14 @@ export default function Navbar() {
               <FiMenu className="h-6 w-6 drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
             </button>
             
-            {/* Logo Left - 3.png (nG monogram + NEXA GROW) - large, contained */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[88px] w-auto min-w-[100px] max-w-[140px] max-h-[88px]">
+            {/* Logo Left - NG monogram + NexaGrow */}
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[96px] w-auto min-w-[120px] max-w-[180px] max-h-[96px]">
               <Image
-                src="/3.png"
+                src="/NG.png"
                 alt="NexaGrow"
                 className="h-full w-full object-contain object-center drop-shadow-md"
-                width={140}
-                height={88}
+                width={180}
+                height={96}
               />
             </Link>
           </div>
@@ -626,16 +626,6 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* Logo Right - 1.png (Nexa + Grow text with leaves) - large, full visible */}
-              <Link href="/" className="hidden md:flex cursor-pointer hover:scale-105 transition-transform duration-300 ml-4 lg:ml-6 items-center shrink-0 self-center min-w-0 max-w-[280px] sm:max-w-[320px]">
-                <Image
-                  src="/1.png"
-                  alt="Nexa Grow"
-                  className="h-[88px] w-auto max-h-[88px] object-contain object-center drop-shadow-md"
-                  width={320}
-                  height={88}
-                />
-              </Link>
             </div>
 
             {/* Cart Drawer - only show if authenticated */}
