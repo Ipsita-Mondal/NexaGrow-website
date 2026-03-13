@@ -36,7 +36,7 @@ function YahooProvider(options: OAuthUserConfig<YahooProfile>): OAuthConfig<Yaho
     type: "oauth",
     authorization: {
       url: "https://api.login.yahoo.com/oauth2/request_auth",
-      params: { scope: "openid email profile" },
+      params: { scope: "openid profile email" },
     },
     token: "https://api.login.yahoo.com/oauth2/get_token",
     userinfo: "https://api.login.yahoo.com/openid/v1/userinfo",
@@ -58,6 +58,9 @@ export const authOptions: AuthOptions = {
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      authorization: {
+        params: { scope: "openid profile email" },
+      },
     }),
     YahooProvider({
       clientId: process.env.YAHOO_CLIENT_ID!,

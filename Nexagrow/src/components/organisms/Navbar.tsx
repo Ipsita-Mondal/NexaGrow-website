@@ -259,14 +259,14 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
             <div className="p-4">
               <button
                 onClick={() => {
-                  signIn("google");
+                  const callbackUrl = encodeURIComponent(window.location.href);
+                  window.location.href = `/login?callbackUrl=${callbackUrl}`;
                   onClose();
                 }}
-                className="flex items-center justify-center w-full px-6 py-4 rounded-xl transition-all duration-200 font-semibold space-x-3 border-2 hover:shadow-lg"
+                className="flex items-center justify-center w-full px-6 py-4 rounded-xl transition-all duration-200 font-semibold border-2 hover:shadow-lg"
                 style={{ color: 'var(--leaf-800)', borderColor: 'var(--leaf-200)' }}
               >
-                <GoogleIcon />
-                <span>Sign in with Google</span>
+                <span>Sign in</span>
               </button>
             </div>
           )}
@@ -611,12 +611,14 @@ export default function Navbar() {
                     ) : (
                       <div className="p-3">
                         <button
-                          onClick={() => signIn("google")}
-                          className="flex items-center justify-center w-full px-6 py-4 rounded-xl transition-all duration-200 font-semibold space-x-3 border-2 hover:shadow-lg"
+                          onClick={() => {
+                            const callbackUrl = encodeURIComponent(window.location.href);
+                            window.location.href = `/login?callbackUrl=${callbackUrl}`;
+                          }}
+                          className="flex items-center justify-center w-full px-6 py-4 rounded-xl transition-all duration-200 font-semibold border-2 hover:shadow-lg"
                           style={{ color: 'var(--leaf-800)', borderColor: 'var(--leaf-200)' }}
                         >
-                          <GoogleIcon />
-                          <span>Sign in with Google</span>
+                          <span>Sign in</span>
                         </button>
                       </div>
                     )}
