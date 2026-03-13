@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useRef } from "react";
-import { useSession, signIn } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCart } from '@/app/context/CartContext';
@@ -159,12 +159,6 @@ export default function LatestSweet() {
       toast.error("Failed to add item to cart. Please try again.");
     }
   };
-  
-
-  const handleSignIn = () => {
-    signIn('google', { callbackUrl: window.location.href });
-  };
-
   const getUnitDisplay = (unit: string) => {
     const unitMap: Record<string, string> = { gm: 'g', kg: 'kg', piece: 'pc', dozen: 'dz' };
     return unitMap[unit] || unit;

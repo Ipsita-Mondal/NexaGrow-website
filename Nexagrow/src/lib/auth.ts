@@ -3,7 +3,7 @@ import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
 import type { OAuthConfig, OAuthUserConfig } from "next-auth/providers/oauth";
 import { connectDB } from "@/lib/db";
-import User from "@/models/User";
+import User, { IUser } from "@/models/User";
 import bcrypt from "bcryptjs";
 
 // Extend the Session type to include the id property
@@ -79,7 +79,7 @@ export const authOptions: AuthOptions = {
         const user = await User.findOne({
           email: credentials.email.toLowerCase().trim(),
           provider: "credentials",
-        }).lean();
+        }).lean<IUser | null>();
         if (!user?.password) return null;
         const ok = await bcrypt.compare(credentials.password, user.password);
         if (!ok) return null;

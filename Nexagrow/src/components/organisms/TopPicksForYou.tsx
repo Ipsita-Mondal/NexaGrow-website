@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useRef, useEffect } from 'react';
-import { useSession, signIn } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useCart } from '@/app/context/CartContext';
@@ -205,7 +205,6 @@ export default function TopPicksForYou() {
         <SignInPopup
           isOpen={showSignInPopup}
           onClose={() => setShowSignInPopup(false)}
-          onSignIn={() => signIn('google', { callbackUrl: window.location.href })}
         />
       </div>
     </div>
