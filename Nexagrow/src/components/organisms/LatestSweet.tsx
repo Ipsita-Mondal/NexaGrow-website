@@ -257,7 +257,6 @@ export default function LatestSweet() {
         <SignInPopup
           isOpen={showSignInPopup}
           onClose={() => setShowSignInPopup(false)}
-          onSignIn={handleSignIn}
         />
       </div>
     </div>
