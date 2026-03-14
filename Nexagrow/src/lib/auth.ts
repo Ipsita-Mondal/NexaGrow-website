@@ -3,7 +3,7 @@ import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
 import type { OAuthConfig, OAuthUserConfig } from "next-auth/providers/oauth";
 import { connectDB } from "@/lib/db";
-import User, { IUser } from "../models/User";
+import User, { IUser } from "@/models/User";
 import bcrypt from "bcryptjs";
 
 // Extend the Session type to include the id property
