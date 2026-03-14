@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
       'images.unsplash.com',
     ],
   },
-  webpack: (config, { isServer }) => {
+  webpack: (config) => {
     config.resolve ??= {};
     config.resolve.alias = {
       ...config.resolve.alias,
-      '@': path.resolve(__dirname, 'src'),
+      '@': path.join(process.cwd(), 'src'),
     };
     return config;
   },
