@@ -74,21 +74,41 @@ export const authOptions: AuthOptions = {
         password: { label: "Password", type: "password", placeholder: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null;
-        await connectDB();
-        const user = await User.findOne({
-          email: credentials.email.toLowerCase().trim(),
-          provider: "credentials",
-        }).lean<IUser | null>();
-        if (!user?.password) return null;
-        const ok = await bcrypt.compare(credentials.password, user.password);
-        if (!ok) return null;
-        return {
-          id: String(user._id),
-          email: user.email,
-          name: user.name ?? user.email,
-          image: user.image ?? null,
-        };
+        console.log("[Auth] authorize called", { email: credentials?.email ? "***" : undefined });
+        if (!credentials?.email || !credentials?.password) {
+          console.log("[Auth] Missing email or password");
+          return null;
+        }
+        try {
+          await connectDB();
+          const user = await User.findOne({
+            email: credentials.email.toLowerCase().trim(),
+            provider: "credentials",
+          }).lean<IUser | null>();
+          if (!user) {
+            console.log("[Auth] No user found for email");
+            return null;
+          }
+          if (!user?.password) {
+            console.log("[Auth] User has no password (OAuth-only account?)");
+            return null;
+          }
+          const ok = await bcrypt.compare(credentials.password, user.password);
+          if (!ok) {
+            console.log("[Auth] Password mismatch");
+            return null;
+          }
+          console.log("[Auth] Credentials valid, returning user id:", user._id);
+          return {
+            id: String(user._id),
+            email: user.email,
+            name: user.name ?? user.email,
+            image: user.image ?? null,
+          };
+        } catch (err) {
+          console.error("[Auth] authorize error", err);
+          return null;
+        }
       },
     }),
   ],

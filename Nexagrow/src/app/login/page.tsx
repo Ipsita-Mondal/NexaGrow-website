@@ -39,20 +39,24 @@ export default function LoginPage() {
     e.preventDefault();
     setError('');
     setLoading(true);
+    console.log('[Login] Submitting credentials', { email: email.trim().toLowerCase(), callbackUrl });
     try {
       const res = await signIn('credentials', {
         email: email.trim().toLowerCase(),
         password,
         redirect: false,
       });
+      console.log('[Login] signIn response', { ok: res?.ok, error: res?.error, status: res?.status, url: res?.url });
       if (res?.error) {
+        console.error('[Login] signIn error', res.error);
         setError('Invalid email or password.');
         setLoading(false);
         return;
       }
       router.push(callbackUrl);
       router.refresh();
-    } catch {
+    } catch (err) {
+      console.error('[Login] Exception during sign in', err);
       setError('Something went wrong.');
       setLoading(false);
     }
