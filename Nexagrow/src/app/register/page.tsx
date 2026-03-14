@@ -41,7 +41,7 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--cream))' }}>
       <Navbar />
-      <main className="pt-28 pb-16 px-4 flex flex-col items-center justify-center">
+      <main className="pt-36 md:pt-44 pb-16 px-4 flex flex-col items-center justify-center">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border-2 p-8" style={{ borderColor: 'var(--leaf-200)' }}>
           <h1 className="text-2xl font-bold text-center mb-8" style={{ color: 'var(--leaf-800)' }}>
             Create account
@@ -70,7 +70,7 @@ export default function RegisterPage() {
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium mb-1.5" style={{ color: 'var(--leaf-800)' }}>
-                  Business email
+                  Email
                 </label>
                 <input
                   id="email"

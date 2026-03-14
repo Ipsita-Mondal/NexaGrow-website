@@ -7,7 +7,6 @@ import QueryProvider from '@/providers/QueryProvider';
 import ClientProviders from "./ClientProviders";
 import ScrollbarVisibility from "@/components/ScrollbarVisibility";
 import Footer from "@/components/organisms/Footer";
-import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from 'sonner';
 
 export const viewport: Viewport = {
@@ -46,7 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           closeButton
           duration={3000}
         />
-        <Analytics />
       </body>
     </html>
   );
