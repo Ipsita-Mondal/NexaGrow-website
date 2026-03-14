@@ -40,8 +40,30 @@ function YahooProvider(options: OAuthUserConfig<YahooProfile>): OAuthConfig<Yaho
       url: "https://api.login.yahoo.com/oauth2/request_auth",
       params: { scope: "openid email" },
     },
-    token : "https://api.login.yahoo.com/oauth2/get_token",
-     
+    token: {
+      url: "https://api.login.yahoo.com/oauth2/get_token",
+      async request(context) {
+        const response = await fetch("https://api.login.yahoo.com/oauth2/get_token", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Authorization:
+              "Basic " +
+              Buffer.from(
+                `${process.env.YAHOO_CLIENT_ID}:${process.env.YAHOO_CLIENT_SECRET}`
+              ).toString("base64"),
+          },
+          body: new URLSearchParams({
+            grant_type: "authorization_code",
+            code: context.params.code as string,
+            redirect_uri: `${process.env.NEXTAUTH_URL}/api/auth/callback/yahoo`,
+          }),
+        });
+
+        const tokens = await response.json();
+        return { tokens };
+      },
+    },
     userinfo: "https://api.login.yahoo.com/openid/v1/userinfo",
     profile(profile: YahooProfile) {
       return {
