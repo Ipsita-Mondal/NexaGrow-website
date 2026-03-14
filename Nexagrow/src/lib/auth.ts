@@ -41,16 +41,10 @@ function YahooProvider(options: OAuthUserConfig<YahooProfile>): OAuthConfig<Yaho
       url: "https://api.login.yahoo.com/oauth2/request_auth",
       params: {
         scope: "openid email",
-        redirect_uri: `${process.env.NEXTAUTH_URL}/api/auth/callback/yahoo`,
       },
     },
 
-    token: {
-      url: "https://api.login.yahoo.com/oauth2/get_token",
-      params: {
-        redirect_uri: `${process.env.NEXTAUTH_URL}/api/auth/callback/yahoo`,
-      },
-    },
+    token: "https://api.login.yahoo.com/oauth2/get_token",
 
     userinfo: "https://api.login.yahoo.com/openid/v1/userinfo",
 
@@ -66,7 +60,6 @@ function YahooProvider(options: OAuthUserConfig<YahooProfile>): OAuthConfig<Yaho
     ...options,
   };
 }
-
 export const authOptions: AuthOptions = {
   providers: [
     GoogleProvider({
