@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { signIn } from 'next-auth/react';
+import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -21,6 +21,7 @@ const YahooIcon = () => (
 
 export default function LoginPage() {
   const router = useRouter();
+  const { data: session, status } = useSession();
 
   const [callbackUrl, setCallbackUrl] = useState('/');
   const [email, setEmail] = useState('');
@@ -34,6 +35,14 @@ export default function LoginPage() {
     const cb = params.get('callbackUrl');
     if (cb) setCallbackUrl(cb);
   }, []);
+
+  // Redirect to home (or callbackUrl) when already signed in
+  useEffect(() => {
+    if (status === 'authenticated') {
+      router.replace(callbackUrl);
+      router.refresh();
+    }
+  }, [status, session, router, callbackUrl]);
 
   const handleCredentialsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,6 +74,16 @@ export default function LoginPage() {
   const handleOAuth = (provider: 'google' | 'yahoo') => {
     signIn(provider, { callbackUrl });
   };
+
+  // Don't show login form while checking session or when authenticated (redirecting)
+  if (status === 'loading' || status === 'authenticated') {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--cream))' }}>
+        <Navbar />
+        <div className="animate-spin rounded-full h-10 w-10 border-2 border-t-transparent mt-32" style={{ borderColor: 'var(--leaf-600)' }} />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen" style={{ background: 'linear-gradient(to bottom, var(--leaf-50), var(--cream))' }}>

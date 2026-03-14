@@ -40,7 +40,8 @@ function YahooProvider(options: OAuthUserConfig<YahooProfile>): OAuthConfig<Yaho
       url: "https://api.login.yahoo.com/oauth2/request_auth",
       params: { scope: "openid email" },
     },
-    token: "https://api.login.yahoo.com/oauth2/get_token",
+    token : "https://api.login.yahoo.com/oauth2/get_token",
+     
     userinfo: "https://api.login.yahoo.com/openid/v1/userinfo",
     profile(profile: YahooProfile) {
       return {
