@@ -31,7 +31,9 @@ interface YahooProfile {
 }
 
 // Custom Yahoo provider for NextAuth
+// Yahoo requires HTTP Basic Auth at token endpoint; NextAuth default sends credentials in body.
 function YahooProvider(options: OAuthUserConfig<YahooProfile>): OAuthConfig<YahooProfile> {
+  const redirectUri = `${process.env.NEXTAUTH_URL}/api/auth/callback/yahoo`;
   return {
     id: "yahoo",
     name: "Yahoo",
@@ -41,10 +43,36 @@ function YahooProvider(options: OAuthUserConfig<YahooProfile>): OAuthConfig<Yaho
       url: "https://api.login.yahoo.com/oauth2/request_auth",
       params: {
         scope: "openid email",
+        redirect_uri: redirectUri,
       },
     },
 
-    token: "https://api.login.yahoo.com/oauth2/get_token",
+    token: {
+      url: "https://api.login.yahoo.com/oauth2/get_token",
+      async request({ params }) {
+        const clientId = process.env.YAHOO_CLIENT_ID ?? "";
+        const clientSecret = process.env.YAHOO_CLIENT_SECRET ?? "";
+        const response = await fetch("https://api.login.yahoo.com/oauth2/get_token", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Authorization:
+              "Basic " +
+              Buffer.from(`${clientId}:${clientSecret}`).toString("base64"),
+          },
+          body: new URLSearchParams({
+            grant_type: "authorization_code",
+            code: (params.code as string) ?? "",
+            redirect_uri: redirectUri,
+          }),
+        });
+        const tokens = await response.json();
+        if (!response.ok) {
+          throw new Error(JSON.stringify(tokens));
+        }
+        return { tokens };
+      },
+    },
 
     userinfo: "https://api.login.yahoo.com/openid/v1/userinfo",
 
