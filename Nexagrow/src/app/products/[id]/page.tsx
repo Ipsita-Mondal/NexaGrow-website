@@ -29,6 +29,14 @@ interface ProductItem {
   price?: number;
 }
 
+interface ReviewItem {
+  _id: string;
+  userName: string;
+  rating?: number;
+  comment: string;
+  createdAt?: string;
+}
+
 function getUnitDisplay(unit: string) {
   const m: Record<string, string> = { gm: 'g', kg: 'kg', piece: 'pc', dozen: 'dz' };
   return m[unit] || unit;
@@ -60,6 +68,12 @@ export default function ProductPage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [productType, setProductType] = useState<'product' | 'namkeen' | 'bhaji' | null>(null);
   const [expandedAccordion, setExpandedAccordion] = useState<string | null>('description');
+  const [reviews, setReviews] = useState<ReviewItem[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [newReview, setNewReview] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [showReviewForm, setShowReviewForm] = useState(false);
 
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
@@ -112,6 +126,25 @@ export default function ProductPage() {
     if (productId) fetchProduct();
   }, [productId]);
 
+  // Load reviews for this product
+  useEffect(() => {
+    const loadReviews = async () => {
+      if (!productId) return;
+      try {
+        setReviewsLoading(true);
+        const res = await fetch(`/api/reviews?productId=${productId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        setReviews(data || []);
+      } catch (err) {
+        console.error('Failed to load reviews', err);
+      } finally {
+        setReviewsLoading(false);
+      }
+    };
+    loadReviews();
+  }, [productId]);
+
   const handleAddToCart = async () => {
     if (status === 'unauthenticated') {
       setShowSignInPopup(true);
@@ -148,6 +181,43 @@ export default function ProductPage() {
     const added = !isInWishlist(product._id);
     toggleWishlist(product._id);
     toast.success(added ? `${product.name} added to wishlist` : `${product.name} removed from wishlist`);
+  };
+
+  const handleWriteReviewClick = () => {
+    if (status === 'unauthenticated') {
+      setShowSignInPopup(true);
+      return;
+    }
+    setShowReviewForm(true);
+  };
+
+  const handleSubmitReview = async () => {
+    if (!newReview.trim()) {
+      setReviewError('Please write a review before submitting.');
+      return;
+    }
+    setReviewError(null);
+    try {
+      setSubmittingReview(true);
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId, comment: newReview.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setReviewError(data.message || 'Failed to submit review.');
+        return;
+      }
+      setReviews((prev) => [data, ...prev]);
+      setNewReview('');
+      setShowReviewForm(false);
+    } catch (err) {
+      console.error('Submit review error', err);
+      setReviewError('Failed to submit review.');
+    } finally {
+      setSubmittingReview(false);
+    }
   };
 
   const badgeLabel =
@@ -396,27 +466,83 @@ export default function ProductPage() {
           ))}
         </div>
 
-        {/* Customer reviews placeholder */}
-        <div className="mt-16 text-center">
-          <h2 className="text-xl font-bold mb-6" style={{ color: 'var(--leaf-800)' }}>Customer Reviews</h2>
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="flex">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className="h-6 w-6 fill-amber-400 text-amber-400" />
+        {/* Customer reviews */}
+        <div className="mt-16">
+          <h2 className="text-xl font-bold mb-4 text-center" style={{ color: 'var(--leaf-800)' }}>Customer Reviews</h2>
+
+          {reviewsLoading ? (
+            <p className="text-center text-sm" style={{ color: 'var(--leaf-600)' }}>Loading reviews...</p>
+          ) : reviews.length === 0 ? (
+            <p className="text-center text-sm mb-4" style={{ color: 'var(--leaf-600)' }}>
+              No reviews yet. Be the first to share your experience.
+            </p>
+          ) : (
+            <div className="space-y-4 max-w-2xl mx-auto mb-6">
+              {reviews.map((r) => (
+                <div key={r._id} className="rounded-xl border p-4 text-left bg-white shadow-sm" style={{ borderColor: 'var(--leaf-200)' }}>
+                  <p className="font-semibold mb-1" style={{ color: 'var(--leaf-800)' }}>{r.userName}</p>
+                  {r.createdAt && (
+                    <p className="text-xs mb-2" style={{ color: 'var(--leaf-500)' }}>
+                      {new Date(r.createdAt).toLocaleDateString()}
+                    </p>
+                  )}
+                  <p className="text-sm" style={{ color: 'var(--leaf-700)' }}>{r.comment}</p>
+                </div>
               ))}
             </div>
-            <div className="text-left">
-              <p className="font-semibold" style={{ color: 'var(--leaf-800)' }}>4.90 out of 5</p>
-              <p className="text-sm" style={{ color: 'var(--leaf-600)' }}>Based on 0 reviews</p>
+          )}
+
+          {showReviewForm ? (
+            <div className="max-w-xl mx-auto mt-4 text-left">
+              <textarea
+                className="w-full rounded-xl border-2 p-3 text-sm focus:outline-none focus:ring-2"
+                style={{ borderColor: 'var(--leaf-200)' }}
+                rows={4}
+                value={newReview}
+                onChange={(e) => setNewReview(e.target.value)}
+                placeholder="Share your experience with this product..."
+                disabled={submittingReview}
+              />
+              {reviewError && (
+                <p className="text-sm text-red-600 mt-1">{reviewError}</p>
+              )}
+              <div className="mt-3 flex gap-3">
+                <button
+                  type="button"
+                  onClick={handleSubmitReview}
+                  disabled={submittingReview}
+                  className="px-5 py-2 rounded-lg font-semibold text-white disabled:opacity-60"
+                  style={{ backgroundColor: 'var(--leaf-600)' }}
+                >
+                  {submittingReview ? 'Submitting...' : 'Submit review'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowReviewForm(false);
+                    setNewReview('');
+                    setReviewError(null);
+                  }}
+                  className="px-4 py-2 rounded-lg font-semibold text-sm"
+                  style={{ color: 'var(--leaf-600)', backgroundColor: 'white', border: '1px solid var(--leaf-200)' }}
+                  disabled={submittingReview}
+                >
+                  Cancel
+                </button>
+              </div>
             </div>
-          </div>
-          <button
-            type="button"
-            className="px-6 py-2 rounded-lg font-semibold text-white"
-            style={{ backgroundColor: 'var(--leaf-600)' }}
-          >
-            Write a review
-          </button>
+          ) : (
+            <div className="text-center mt-4">
+              <button
+                type="button"
+                onClick={handleWriteReviewClick}
+                className="px-6 py-2 rounded-lg font-semibold text-white"
+                style={{ backgroundColor: 'var(--leaf-600)' }}
+              >
+                Write a review
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
