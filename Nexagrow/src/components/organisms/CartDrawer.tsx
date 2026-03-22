@@ -18,6 +18,8 @@ import axios from 'axios';
 interface CartDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  /** When provided, Checkout button opens this instead of navigating to /checkout (slide-in experience) */
+  onCheckoutRequested?: () => void;
 }
 
 interface Pricing {
@@ -35,7 +37,7 @@ interface Product {
   pricing?: Pricing[]; // Optional for boxes
 }
 
-export default function ImprovedCartDrawer({ isOpen, onClose }: CartDrawerProps) {
+export default function ImprovedCartDrawer({ isOpen, onClose, onCheckoutRequested }: CartDrawerProps) {
   const { cart, removeFromCart, updateQuantity, addToCart } = useCart();
   const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -191,7 +193,11 @@ export default function ImprovedCartDrawer({ isOpen, onClose }: CartDrawerProps)
 
   const handleCheckout = () => {
     onClose();
-    router.push('/checkout');
+    if (onCheckoutRequested) {
+      onCheckoutRequested();
+    } else {
+      router.push('/checkout');
+    }
   };
 
   const getUnitDisplay = (unit: string) => {

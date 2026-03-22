@@ -532,7 +532,7 @@ packingBreakdown: Object.entries(weightInputs)
           📞 We will contact you soon.
         </p>
         <p className="text-sm">
-          For any issue, contact: <a href="tel:9034033999" className="font-semibold text-orange-600 hover:text-orange-700">9034033999</a>
+          For any issue, contact: <a href="tel:7310400944" className="font-semibold text-orange-600 hover:text-orange-700">7310400944</a>
         </p>
       </div>
       <button

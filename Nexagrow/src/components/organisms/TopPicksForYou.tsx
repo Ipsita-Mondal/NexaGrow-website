@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useCart } from '@/app/context/CartContext';
@@ -34,6 +35,7 @@ const CATEGORIES = [
 ];
 
 export default function TopPicksForYou() {
+  const router = useRouter();
   const { data: session, status } = useSession();
   const { addToCart } = useCart();
   const { data: items = [], isLoading, error } = useProducts();
@@ -171,6 +173,7 @@ export default function TopPicksForYou() {
                   onToggleDropdown={(e) => toggleDropdown(item._id || '', e)}
                   onPricingSelect={(p) => handlePricingSelect(item._id || '', p)}
                   onAddToCart={() => handleAddToCart(item)}
+                  onCardClick={item._id ? () => router.push(`/products/${item._id}`) : undefined}
                   variant="compact"
                 />
               </div>

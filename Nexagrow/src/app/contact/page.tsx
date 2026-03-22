@@ -46,9 +46,12 @@ export default function ContactPage() {
               <Phone className="w-6 h-6" style={{ color: 'var(--leaf-600)' }} />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-3">Call Us</h3>
-            <p className="text-gray-600">
+            <p className="text-gray-600 mb-2">
               Contact us for inquiries about our organic products and services.
             </p>
+            <a href="tel:7310400944" className="text-lg font-semibold hover:underline" style={{ color: 'var(--leaf-600)' }}>
+              7310400944
+            </a>
           </div>
 
           <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow">

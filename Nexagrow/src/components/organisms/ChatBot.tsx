@@ -97,60 +97,43 @@ export default function ChatBot() {
 
   return (
     <>
-      {/* Floating area: bubble + avatar (like second image) */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-end gap-0">
-        {/* Dark chat bubble - shows typing then "Hi 👋 How can I help you today?" with X */}
-        {showFloatingBubble && (
-          <div
-            className="relative mr-3 rounded-2xl px-4 py-3 shadow-xl text-white max-w-[260px]"
-            style={{ background: '#1a1a1a' }}
-          >
-            <button
-              onClick={dismissBubbleOnly}
-              className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
-              aria-label="Close"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-            <div className="pr-6 pt-1 min-h-[24px]">
-              {bubbleTyping ? <TypingDots /> : GREETING_TEXT}
-            </div>
-            {/* pointer toward avatar */}
+      {/* Floating area: typing bubble + avatar (single icon) */}
+      {!isOpen && (
+        <div className="fixed bottom-6 right-6 z-40 flex items-end gap-0">
+          {/* Greeting bubble: shows typing dots then greeting text */}
+          {showFloatingBubble && (
             <div
-              className="absolute -right-2 bottom-5 w-4 h-4 rotate-45"
+              className="relative mr-3 rounded-2xl px-4 py-3 shadow-xl text-white max-w-[260px]"
               style={{ background: '#1a1a1a' }}
-            />
-          </div>
-        )}
+              role="button"
+              tabIndex={0}
+              onClick={openChat}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') openChat();
+              }}
+            >
+              <button
+                onClick={dismissBubbleOnly}
+                className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center text-gray-400 hover:bg-white/10 hover:text-white transition-colors"
+                aria-label="Close"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+              <div className="pr-6 pt-1 min-h-[24px]">
+                {bubbleTyping ? <TypingDots /> : GREETING_TEXT}
+              </div>
+              <div
+                className="absolute -right-2 bottom-5 w-4 h-4 rotate-45"
+                style={{ background: '#1a1a1a' }}
+                aria-hidden
+              />
+            </div>
+          )}
 
-        {/* Circular avatar with online indicator - click opens chat */}
-        <button
-          onClick={openChat}
-          className="relative shrink-0 w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-xl ring-2 ring-black/10 focus:outline-none focus:ring-2 focus:ring-offset-2 hover:ring-2 hover:ring-[var(--leaf-500)] transition-all"
-          style={{ borderColor: 'var(--leaf-200)' }}
-          aria-label="Open chat"
-        >
-          <Image
-            src="/farmer.jpg"
-            alt="Chat"
-            fill
-            className="object-cover"
-            sizes="56px"
-            unoptimized
-          />
-          <span
-            className="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white bg-green-500"
-            title="Online"
-          />
-        </button>
-      </div>
-
-      {/* When bubble dismissed but panel closed: only avatar, click to open */}
-      {!showFloatingBubble && !isOpen && (
-        <div className="fixed bottom-6 right-6 z-40">
+          {/* Avatar (single) */}
           <button
             onClick={openChat}
-            className="relative shrink-0 w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-xl ring-2 ring-black/10 focus:outline-none focus:ring-2 focus:ring-offset-2 hover:ring-2 hover:ring-[var(--leaf-500)] transition-all"
+            className="relative shrink-0 w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-xl ring-2 ring-black/10 focus:outline-none focus:ring-2 focus:ring-offset-2 hover:ring-2 hover:ring-(--leaf-500) transition-all"
             style={{ borderColor: 'var(--leaf-200)' }}
             aria-label="Open chat"
           >

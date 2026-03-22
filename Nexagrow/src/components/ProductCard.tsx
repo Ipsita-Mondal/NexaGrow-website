@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { ChevronDown, Plus, Minus, Star, Heart } from 'lucide-react';
+import { ChevronDown, Plus, Minus, Heart } from 'lucide-react';
 import { useWishlist } from '@/app/context/WishlistContext';
 import { toast } from 'sonner';
 
@@ -131,15 +131,10 @@ export default function ProductCard({
             ₹{selectedPricing ? selectedPricing.price : item.pricing?.[0]?.price ?? '—'}
           </span>
         </div>
-        <p className="text-xs mb-2 line-clamp-1" style={{ color: 'var(--leaf-600)' }}>
+        <p className="text-xs mb-1 line-clamp-1" style={{ color: 'var(--leaf-600)' }}>
           {item.description}
         </p>
-        <div className="flex items-center gap-1 mb-3" style={{ color: 'var(--leaf-600)' }}>
-          {[1, 2, 3, 4, 5].map((i) => (
-            <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-          ))}
-          <span className="text-xs ml-1">4.9 | 0 Reviews</span>
-        </div>
+        <p className="text-[10px] mb-3 text-gray-500">Incl. of all taxes</p>
 
         {hasPricingOptions && (
           <div className="relative mb-3">

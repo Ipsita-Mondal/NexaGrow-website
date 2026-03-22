@@ -198,7 +198,7 @@ export default function MyAccount(): React.JSX.Element {
                   Shop Moringa
                 </Link>
               </div>
-              <p className="text-green-600">You haven&lsquot placed any orders yet.</p>
+              <p className="text-green-600">{"You haven't placed any orders yet."}</p>
             </div>
           ) : (
             <div className="space-y-4">

@@ -179,6 +179,14 @@ const Footer = () => {
                     <strong>CIN:</strong> U01111UP2026PTC241871
                   </p>
                   <a
+                    href="tel:7310400944"
+                    className="inline-flex items-center gap-1 text-sm hover:underline mb-1 block"
+                    style={{ color: 'var(--leaf-600)' }}
+                  >
+                    <Phone className="w-4 h-4 flex-shrink-0" />
+                    7310400944
+                  </a>
+                  <a
                     href="mailto:contact@nexagrowfarms.com"
                     className="inline-flex items-center gap-1 text-sm hover:underline"
                     style={{ color: 'var(--leaf-600)' }}

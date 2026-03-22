@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Calendar, Clock, Leaf } from 'lucide-react';
 
 const featuredPosts = [
@@ -12,6 +13,7 @@ const featuredPosts = [
     date: 'Jan 15, 2025',
     readTime: '5 min',
     category: 'Wellness',
+    image: '/Nexagrow logo.png',
   },
   {
     slug: 'moringa-superfood-guide',
@@ -20,6 +22,7 @@ const featuredPosts = [
     date: 'Jan 8, 2025',
     readTime: '6 min',
     category: 'Nutrition',
+    image: '/Nexagrow logo.png',
   },
   {
     slug: 'supporting-farmers',
@@ -28,6 +31,7 @@ const featuredPosts = [
     date: 'Dec 28, 2024',
     readTime: '4 min',
     category: 'Impact',
+    image: '/Nexagrow logo.png',
   },
 ];
 
@@ -76,12 +80,22 @@ export default function BlogSection() {
               href={`/blog/${post.slug}`}
               className="group group/card flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[var(--leaf-200)] transition-all duration-300 hover:-translate-y-1"
             >
-              {/* Card image area - soft placeholder */}
+              {/* Card image area - image with fallback */}
               <div
-                className="h-40 sm:h-44 flex items-center justify-center"
+                className="relative h-40 sm:h-44 flex items-center justify-center overflow-hidden"
                 style={{ background: 'linear-gradient(135deg, var(--leaf-100) 0%, var(--leaf-50) 100%)' }}
               >
-                <Leaf className="w-12 h-12 opacity-30 transition-transform duration-300 group-hover/card:scale-110" style={{ color: 'var(--leaf-500)' }} />
+                {post.image ? (
+                  <Image
+                    src={post.image}
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover/card:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                ) : (
+                  <Leaf className="w-12 h-12 opacity-30 transition-transform duration-300 group-hover/card:scale-110" style={{ color: 'var(--leaf-500)' }} />
+                )}
               </div>
 
               <div className="flex flex-col flex-1 p-6">

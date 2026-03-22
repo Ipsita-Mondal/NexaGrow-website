@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "../components/Hero";
 import Benefits from "@/components/Benefits";
 import TopPicksForYou from "@/components/organisms/TopPicksForYou";
+import ProductPromoCarousel from "@/components/organisms/ProductPromoCarousel";
 import ProductExcellence from "@/components/ProductExcellence";
 import Spotlight from "@/components/organisms/Spotlight";
 import AgricultureCollage from "@/components/organisms/AgricultureCollage";
@@ -44,6 +45,9 @@ export default function Home() {
 
         {/* Spotlight - product testimonials carousel */}
         <Spotlight />
+
+        {/* Product promo carousel – swiping ads for own products */}
+        <ProductPromoCarousel />
 
         {/* Agriculture / farming collage */}
         <AgricultureCollage title="From Our Farms" />

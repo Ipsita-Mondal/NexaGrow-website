@@ -14,6 +14,7 @@ import { useWishlist } from '@/app/context/WishlistContext';
 import Link from "next/link"; 
 import Image from "next/image";
 import CartDrawer from "./CartDrawer";
+import CheckoutPage from "./CheckoutPage";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import axios from "axios";
 import { Session } from 'next-auth';
@@ -278,6 +279,7 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
 
 export default function Navbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCheckoutDrawerOpen, setIsCheckoutDrawerOpen] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { cart } = useCart();
@@ -475,7 +477,7 @@ export default function Navbar() {
                 href="/collections/moringa" 
                 className="font-semibold transition-colors text-sm py-2 px-2 drop-shadow-md hover:opacity-80 whitespace-nowrap"
                 style={{ color: 'var(--leaf-800)' }}
-              >Products
+              >Our products
               </Link>
               
               <Link 
@@ -630,7 +632,40 @@ export default function Navbar() {
 
             {/* Cart Drawer - only show if authenticated */}
             {session && (
-              <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+              <CartDrawer
+                isOpen={isCartOpen}
+                onClose={() => setIsCartOpen(false)}
+                onCheckoutRequested={() => {
+                  setIsCartOpen(false);
+                  setIsCheckoutDrawerOpen(true);
+                }}
+              />
+            )}
+
+            {/* Checkout slide-in drawer - same-page experience */}
+            {session && isCheckoutDrawerOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-[45] bg-black/20 backdrop-blur-sm"
+                  onClick={() => setIsCheckoutDrawerOpen(false)}
+                  aria-hidden
+                />
+                <div className="fixed top-0 right-0 h-full w-full max-w-lg bg-white z-50 shadow-2xl overflow-y-auto flex flex-col animate-in slide-in-from-right duration-300">
+                  <div className="flex-shrink-0 flex items-center justify-between p-4 border-b" style={{ borderColor: 'var(--leaf-200)' }}>
+                    <h2 className="text-lg font-semibold" style={{ color: 'var(--leaf-800)' }}>Checkout</h2>
+                    <button
+                      onClick={() => setIsCheckoutDrawerOpen(false)}
+                      className="p-2 rounded-full hover:bg-gray-100"
+                      aria-label="Close"
+                    >
+                      <FiX className="h-5 w-5 text-gray-600" />
+                    </button>
+                  </div>
+                  <div className="flex-1 overflow-y-auto">
+                    <CheckoutPage embedded onCloseDrawer={() => setIsCheckoutDrawerOpen(false)} />
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </div>
