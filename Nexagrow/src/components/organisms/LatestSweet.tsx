@@ -9,12 +9,14 @@ import { useProducts } from "@/hooks/useProducts";
 import ProductCard from '@/components/ProductCard';
 import SignInPopup from './SigninPopup';
 import { toast } from 'sonner';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 interface Pricing {
   quantity: number;
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
   _id?: string;
+  sizeLabel?: string;
 }
 
 interface Product {
@@ -148,7 +150,7 @@ export default function LatestSweet() {
 
       // Show success toast
       toast.success(
-        `${item.name} (${selected.quantity}${getUnitDisplay(selected.unit)} × ${qty}) added to cart!`,
+        `${item.name} (${formatPricingDisplayLabel(selected, item.name)} × ${qty}) added to cart!`,
         {
           description: `₹${(selected.price * qty).toFixed(0)}`,
           duration: 3000,
@@ -158,10 +160,6 @@ export default function LatestSweet() {
       console.error("Error adding to cart:", error);
       toast.error("Failed to add item to cart. Please try again.");
     }
-  };
-  const getUnitDisplay = (unit: string) => {
-    const unitMap: Record<string, string> = { gm: 'g', kg: 'kg', piece: 'pc', dozen: 'dz' };
-    return unitMap[unit] || unit;
   };
 
   if (isLoading || (status !== "authenticated" && status !== "unauthenticated")) {

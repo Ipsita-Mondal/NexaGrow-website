@@ -4,12 +4,14 @@ import Image from 'next/image';
 import { ChevronDown, Plus, Minus, Heart } from 'lucide-react';
 import { useWishlist } from '@/app/context/WishlistContext';
 import { toast } from 'sonner';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 export interface Pricing {
   quantity: number;
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
   _id?: string;
+  sizeLabel?: string;
 }
 
 export interface ProductCardItem {
@@ -19,16 +21,6 @@ export interface ProductCardItem {
   type?: string;
   image?: string;
   pricing?: Pricing[];
-}
-
-function getUnitDisplay(unit: string) {
-  const unitMap: Record<string, string> = {
-    gm: 'g',
-    kg: 'kg',
-    piece: 'pc',
-    dozen: 'dz',
-  };
-  return unitMap[unit] || unit;
 }
 
 function getBadgeConfig(type: string) {
@@ -146,7 +138,7 @@ export default function ProductCard({
             >
               <span style={{ color: 'var(--leaf-800)' }}>
                 {selectedPricing
-                  ? `${selectedPricing.quantity} ${getUnitDisplay(selectedPricing.unit)}`
+                  ? formatPricingDisplayLabel(selectedPricing, item.name)
                   : 'Select size'}
               </span>
               <ChevronDown
@@ -179,7 +171,7 @@ export default function ProductCard({
                     }}
                   >
                     <span>
-                      {pricing.quantity} {getUnitDisplay(pricing.unit)}
+                      {formatPricingDisplayLabel(pricing, item.name)}
                     </span>
                     <span className="font-semibold" style={{ color: 'var(--leaf-600)' }}>
                       ₹{pricing.price}

@@ -7,6 +7,7 @@ export interface Pricing {
   quantity: number;
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
+  sizeLabel?: string;
 }
 
 // Product interface with updated pricing structure

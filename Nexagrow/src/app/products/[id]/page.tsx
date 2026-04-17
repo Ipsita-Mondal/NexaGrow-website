@@ -11,12 +11,14 @@ import { Plus, Minus, Heart, Search, Truck, CreditCard, User, Package, Star } fr
 import SignInPopup from '@/components/SigninPopup';
 import Navbar from '@/components/Navbar';
 import { toast } from 'sonner';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 interface Pricing {
   quantity: number;
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
   _id?: string;
+  sizeLabel?: string;
 }
 
 interface ProductItem {
@@ -35,11 +37,6 @@ interface ReviewItem {
   rating?: number;
   comment: string;
   createdAt?: string;
-}
-
-function getUnitDisplay(unit: string) {
-  const m: Record<string, string> = { gm: 'g', kg: 'kg', piece: 'pc', dozen: 'dz' };
-  return m[unit] || unit;
 }
 
 const SERVICE_HIGHLIGHTS = [
@@ -328,7 +325,7 @@ export default function ProductPage() {
               <p className="text-lg font-bold" style={{ color: 'var(--leaf-600)' }}>₹{getCurrentPrice()}</p>
               {selectedPricing && (
                 <p className="text-sm" style={{ color: 'var(--leaf-600)' }}>
-                  {selectedPricing.quantity} {getUnitDisplay(selectedPricing.unit)}
+                  {formatPricingDisplayLabel(selectedPricing, product.name)}
                 </p>
               )}
             </div>
@@ -378,7 +375,7 @@ export default function ProductPage() {
                           </span>
                         )}
                         <p className="font-semibold text-sm" style={{ color: 'var(--leaf-800)' }}>
-                          {p.quantity} {getUnitDisplay(p.unit)}
+                          {formatPricingDisplayLabel(p, product.name)}
                         </p>
                         <p className="font-bold" style={{ color: 'var(--leaf-600)' }}>₹{p.price}</p>
                         {p.unit === 'kg' && (

@@ -7,12 +7,14 @@ import { useCart } from '../../../app/context/CartContext';
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 import { toast } from 'sonner';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 interface Pricing {
   quantity: number;
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
   _id?: string;
+  sizeLabel?: string;
 }
 
 export default function MoringaCollection() {
@@ -79,7 +81,7 @@ export default function MoringaCollection() {
     try {
       await addToCart(item._id, qty, selected);
       toast.success(
-        `${item.name} (${qty} × ${selected.quantity}${getUnitDisplay(selected.unit)}) added to cart!`,
+        `${item.name} (${qty} × ${formatPricingDisplayLabel(selected, item.name)}) added to cart!`,
         { description: `₹${(selected.price * qty).toFixed(2)}`, duration: 3000 }
       );
     } catch (error) {
@@ -93,16 +95,6 @@ export default function MoringaCollection() {
     if (!dropdownOpen[itemId]) {
       window.location.href = `/products/${item._id}?_pos=${index + 1}&_psq=moringa&_ss=e&_v=1.0`;
     }
-  };
-
-  const getUnitDisplay = (unit: string) => {
-    const unitMap = {
-      'gm': 'g',
-      'kg': 'kg',
-      'piece': 'pc',
-      'dozen': 'dz'
-    };
-    return unitMap[unit as keyof typeof unitMap] || unit;
   };
 
   useEffect(() => {

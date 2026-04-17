@@ -11,6 +11,8 @@ export interface IPricing {
   quantity: number;
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
+  /** Optional display label, e.g. "60ml bottle" for oils */
+  sizeLabel?: string;
 }
 export type Product = {
   _id: string;
@@ -45,7 +47,8 @@ const PricingSchema = new Schema<IPricing>({
     enum: ['gm', 'kg', 'piece', 'dozen'],
     required: true 
   },
-  price: { type: Number, required: true }
+  price: { type: Number, required: true },
+  sizeLabel: { type: String, trim: true },
 });
 
 const ProductSchema = new Schema<IProduct>({

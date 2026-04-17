@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -27,6 +28,7 @@ interface Pricing {
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
   _id?: string;
+  sizeLabel?: string;
 }
 
 interface Product {
@@ -200,16 +202,6 @@ export default function ImprovedCartDrawer({ isOpen, onClose, onCheckoutRequeste
     }
   };
 
-  const getUnitDisplay = (unit: string) => {
-    const unitMap: Record<string, string> = {
-      'gm': 'g',
-      'kg': 'kg',
-      'piece': 'pc',
-      'dozen': 'dz'
-    };
-    return unitMap[unit] || unit;
-  };
-
   // Get available pricing options for a product
   const getProductPricingOptions = (productId: string): Pricing[] => {
     // First check the cart item for pricing data
@@ -336,7 +328,7 @@ export default function ImprovedCartDrawer({ isOpen, onClose, onCheckoutRequeste
                                 {item.selectedPricing ? (
                                   <div className="flex items-center gap-1">
                                     <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
-                                      {item.selectedPricing.quantity}{getUnitDisplay(item.selectedPricing.unit)}
+                                      {formatPricingDisplayLabel(item.selectedPricing, item.product.name)}
                                     </span>
                                     {pricingOptions.length > 1 && (
                                       <button
@@ -427,7 +419,7 @@ export default function ImprovedCartDrawer({ isOpen, onClose, onCheckoutRequeste
                                   : undefined}
                             >
                               <span className="text-xs font-medium">
-                                {pricing.quantity}{getUnitDisplay(pricing.unit)}
+                                {formatPricingDisplayLabel(pricing, item.product.name)}
                               </span>
                               <span className="text-xs font-bold" style={{ color: 'var(--leaf-600)' }}>
                                 ₹{pricing.price}
@@ -469,8 +461,10 @@ export default function ImprovedCartDrawer({ isOpen, onClose, onCheckoutRequeste
                       </span>
                       {suggestedProducts[currentSlide]?.pricing?.[0] ? (
                         <span className="text-xs text-gray-500">
-                          {suggestedProducts[currentSlide].pricing![0].quantity}
-                          {getUnitDisplay(suggestedProducts[currentSlide].pricing![0].unit)}
+                          {formatPricingDisplayLabel(
+                            suggestedProducts[currentSlide].pricing![0],
+                            suggestedProducts[currentSlide].name
+                          )}
                         </span>
                       ) : (
                         <span className="text-xs text-gray-500">per piece</span>

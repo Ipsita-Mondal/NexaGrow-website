@@ -9,6 +9,7 @@ interface Pricing {
   unit: 'gm' | 'kg' | 'piece' | 'dozen';
   price: number;
   _id?: string;
+  sizeLabel?: string;
 }
 
 export interface Product {
