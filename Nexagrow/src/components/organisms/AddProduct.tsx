@@ -3,11 +3,15 @@
 import { Dispatch, SetStateAction, ChangeEvent } from "react";
 import Image from "next/image";
 import { Plus, Trash2 } from "lucide-react";
+import type { PricingUnit } from "@/lib/pricingUnits";
+import { ADMIN_PRODUCT_UNIT_OPTIONS } from "@/lib/pricingUnits";
+import { formatPricingDisplayLabel } from "@/lib/pricingDisplay";
 
 interface Pricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: PricingUnit;
   price: number;
+  sizeLabel?: string;
 }
 
 interface Product {
@@ -75,7 +79,7 @@ export default function AddProducts({
         i === index 
           ? { 
               ...pricing, 
-              [field]: field === 'unit' ? value : Number(value) || 0 
+              [field]: field === 'unit' ? (value as PricingUnit) : Number(value) || 0 
             }
           : pricing
       )
@@ -228,6 +232,13 @@ export default function AddProducts({
                   <label className="block text-sm font-medium text-gray-600 mb-1">
                     Quantity
                   </label>
+                  {pricing.unit === 'ml' || pricing.unit === 'mg' || pricing.unit === 'l' ? (
+                    <p className="text-xs text-gray-500 mb-1">
+                      {pricing.unit === 'ml' && 'Volume in ml (e.g. 60, 120).'}
+                      {pricing.unit === 'mg' && 'Amount in mg.'}
+                      {pricing.unit === 'l' && 'Volume in litres (e.g. 1, 1.5).'}
+                    </p>
+                  ) : null}
                   <input
                     type="number"
                     value={pricing.quantity || ""}
@@ -249,10 +260,11 @@ export default function AddProducts({
                     onChange={(e) => updatePricing(index, 'unit', e.target.value)}
                     className="border border-gray-300 p-2 w-full rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
-                    <option value="gm">Grams (gm)</option>
-                    <option value="kg">Kilograms (kg)</option>
-                    <option value="piece">Piece</option>
-                    <option value="dozen">Dozen</option>
+                    {ADMIN_PRODUCT_UNIT_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -276,8 +288,8 @@ export default function AddProducts({
               <div className="text-sm text-gray-600 bg-gray-50 p-2 rounded">
                 {pricing.quantity > 0 && pricing.price > 0 ? (
                   <span>
-                    <strong>Preview:</strong> {pricing.quantity} {pricing.unit} - ₹{pricing.price}
-                    {pricing.unit === 'gm' || pricing.unit === 'kg' ? (
+                    <strong>Preview:</strong> {formatPricingDisplayLabel(pricing, product.name)} — ₹{pricing.price}
+                    {['gm', 'kg', 'ml', 'mg', 'l'].includes(pricing.unit) ? (
                       <span className="ml-2 text-gray-500">
                         (₹{(pricing.price / pricing.quantity).toFixed(2)} per {pricing.unit})
                       </span>

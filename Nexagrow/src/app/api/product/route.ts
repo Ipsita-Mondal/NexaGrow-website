@@ -2,11 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import cloudinary from "@/lib/cloudinary";
 import { Product } from "@/models/Product";
+import { isValidPricingUnit } from "@/lib/pricingUnits";
 
 interface Pricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: string;
   price: number;
+  sizeLabel?: string;
 }
 
 // GET: Fetch all products
@@ -48,8 +50,8 @@ export async function POST(req: NextRequest) {
       if (!price.price || price.price <= 0) {
         return NextResponse.json({ message: "All pricing options must have a valid price greater than 0" }, { status: 400 });
       }
-      if (!['gm', 'kg', 'piece', 'dozen'].includes(price.unit)) {
-        return NextResponse.json({ message: "Invalid unit. Must be 'gm', 'kg', 'piece', or 'dozen'" }, { status: 400 });
+      if (!isValidPricingUnit(price.unit)) {
+        return NextResponse.json({ message: "Invalid pricing unit" }, { status: 400 });
       }
     }
 
@@ -76,11 +78,16 @@ export async function POST(req: NextRequest) {
       description,
       type,
       image: imageUrl,
-      pricing: pricing.map((p: Pricing) => ({
-        quantity: Number(p.quantity),
-        unit: p.unit,
-        price: Number(p.price)
-      }))
+      pricing: pricing.map((p: Pricing) => {
+        const row: Record<string, unknown> = {
+          quantity: Number(p.quantity),
+          unit: p.unit,
+          price: Number(p.price),
+        };
+        const sl = typeof p.sizeLabel === 'string' ? p.sizeLabel.trim() : '';
+        if (sl) row.sizeLabel = sl;
+        return row;
+      })
     };
     if (gstPercentage !== undefined && typeof gstPercentage === 'number' && gstPercentage >= 0 && gstPercentage <= 100) {
       productData.gstPercentage = gstPercentage;

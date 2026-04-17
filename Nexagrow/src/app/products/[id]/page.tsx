@@ -12,10 +12,11 @@ import SignInPopup from '@/components/SigninPopup';
 import Navbar from '@/components/Navbar';
 import { toast } from 'sonner';
 import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
+import type { PricingUnit } from '@/lib/pricingUnits';
 
 interface Pricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: PricingUnit;
   price: number;
   _id?: string;
   sizeLabel?: string;

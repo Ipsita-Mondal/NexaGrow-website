@@ -18,6 +18,7 @@ import CheckoutPage from "./CheckoutPage";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import axios from "axios";
 import { Session } from 'next-auth';
+import type { PricingUnit } from '@/lib/pricingUnits';
 
 
 const GoogleIcon = () => (
@@ -37,7 +38,7 @@ interface SearchProduct {
   image?: string;
   pricing?: Array<{
     quantity: number;
-    unit: 'gm' | 'kg' | 'piece' | 'dozen';
+    unit: PricingUnit;
     price: number;
   }>;
   type?: string;

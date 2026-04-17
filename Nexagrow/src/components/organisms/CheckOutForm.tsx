@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { ArrowLeft, AlertCircle } from 'lucide-react';
 import { CartItem } from '@/hooks/useCart';
 import axios from 'axios';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 export interface ShippingAddress {
   fullName: string;
@@ -507,7 +508,13 @@ export default function CheckoutForm({
                   {cartItems.map((item, index) => {
                     const unitPrice = item.selectedPricing?.price ?? item.product.price ?? 0;
                     const value = unitPrice * item.quantity;
-                    const particulars = item.product.name + (item.selectedPricing ? ` (${item.selectedPricing.quantity}${item.selectedPricing.unit})` : item.product.size ? ` (${item.product.size})` : '');
+                    const particulars =
+                      item.product.name +
+                      (item.selectedPricing
+                        ? ` (${formatPricingDisplayLabel(item.selectedPricing, item.product.name)})`
+                        : item.product.size
+                          ? ` (${item.product.size})`
+                          : '');
                     return (
                       <tr key={`${item.product._id}-${index}`} className="border-b border-gray-100">
                         <td className="py-2 px-3 text-gray-800">{particulars}</td>

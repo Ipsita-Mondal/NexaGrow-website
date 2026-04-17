@@ -5,10 +5,11 @@ import { ChevronDown, Plus, Minus, Heart } from 'lucide-react';
 import { useWishlist } from '@/app/context/WishlistContext';
 import { toast } from 'sonner';
 import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
+import type { PricingUnit } from '@/lib/pricingUnits';
 
 export interface Pricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: PricingUnit;
   price: number;
   _id?: string;
   sizeLabel?: string;

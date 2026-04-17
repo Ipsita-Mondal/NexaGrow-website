@@ -9,8 +9,10 @@ import { useProducts } from '@/hooks/useProducts';
 import ProductCard from '@/components/ProductCard';
 import { useCart } from '@/app/context/CartContext';
 import { toast } from 'sonner';
+import type { PricingUnit } from '@/lib/pricingUnits';
+import { isValidPricingUnit } from '@/lib/pricingUnits';
 
-type PricingOption = { quantity: number; unit: 'gm' | 'kg' | 'piece' | 'dozen'; price: number };
+type PricingOption = { quantity: number; unit: PricingUnit; price: number; sizeLabel?: string };
 
 export default function WishlistPage() {
   const { wishlistIds } = useWishlist();
@@ -32,7 +34,7 @@ export default function WishlistPage() {
       if (!p._id) return;
       defaultQty[p._id] = 1;
       const first = p.pricing?.[0];
-      if (first && ['gm', 'kg', 'piece', 'dozen'].includes(first.unit)) {
+      if (first && isValidPricingUnit(String(first.unit))) {
         defaultPricing[p._id] = first as PricingOption;
       }
     });

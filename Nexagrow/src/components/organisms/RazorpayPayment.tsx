@@ -4,6 +4,7 @@ import { useState, useCallback } from 'react';
 import Script from 'next/script';
 import { ArrowLeft, CreditCard, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { CartItem } from '@/hooks/useCart';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 declare global {
   interface Window {
@@ -229,7 +230,13 @@ export default function RazorpayPayment({
                   {cartItems.map((item, index) => {
                     const unitPrice = item.selectedPricing?.price ?? item.product.price ?? 0;
                     const value = unitPrice * item.quantity;
-                    const particulars = item.product.name + (item.selectedPricing ? ` (${item.selectedPricing.quantity}${item.selectedPricing.unit})` : item.product.size ? ` (${item.product.size})` : '');
+                    const particulars =
+                      item.product.name +
+                      (item.selectedPricing
+                        ? ` (${formatPricingDisplayLabel(item.selectedPricing, item.product.name)})`
+                        : item.product.size
+                          ? ` (${item.product.size})`
+                          : '');
                     return (
                       <tr key={`${item.product._id}-${index}`} className="border-b border-gray-100">
                         <td className="py-1.5 px-2 text-gray-800 text-xs">{particulars}</td>

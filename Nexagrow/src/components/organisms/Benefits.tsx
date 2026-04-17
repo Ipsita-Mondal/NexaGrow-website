@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const benefitCards = [
@@ -78,10 +77,23 @@ export default function Benefits() {
   }, []);
 
   return (
-    <section
-      className="relative w-full overflow-hidden py-10 sm:py-14 md:py-16"
-      style={{ background: 'linear-gradient(180deg, var(--leaf-50) 0%, var(--leaf-100) 50%, var(--leaf-50) 100%)' }}
-    >
+    <section className="relative w-full overflow-hidden py-10 sm:py-14 md:py-16">
+      {/* Full-bleed photo: cover = no stretch, crops edges if needed */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none bg-center bg-no-repeat bg-cover opacity-[0.18]"
+        style={{ backgroundImage: 'url(/home.jpeg)' }}
+      />
+      {/* Tint so cards and text stay readable */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          /* Matches --leaf-50 / --leaf-100 with alpha so the photo reads as a soft backdrop */
+          background:
+            'linear-gradient(180deg, rgba(245,247,242,0.92) 0%, rgba(232,238,223,0.9) 50%, rgba(245,247,242,0.92) 100%)',
+        }}
+      />
       {/* Subtle pattern overlay */}
       <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -175,20 +187,6 @@ export default function Benefits() {
               aria-label={`Go to benefit ${index + 1}`}
             />
           ))}
-        </div>
-
-        {/* Moringa illustration - centered below carousel */}
-        <div className="mt-10 sm:mt-12 flex justify-center">
-          <div className="relative w-[50vw] min-w-[180px] max-w-[320px] sm:max-w-[380px]">
-            <Image
-              src="/mor.png"
-              alt="Moringa bowl"
-              width={380}
-              height={292}
-              className="object-contain w-full h-auto drop-shadow-lg"
-              sizes="(max-width: 640px) 50vw, 380px"
-            />
-          </div>
         </div>
       </div>
     </section>

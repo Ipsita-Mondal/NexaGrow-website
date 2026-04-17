@@ -6,27 +6,47 @@ export type PricingLike = {
   sizeLabel?: string;
 };
 
-const unitShort: Record<string, string> = {
-  gm: 'g',
-  kg: 'kg',
-  piece: 'pc',
-  dozen: 'dz',
-};
+const isOilName = (productName?: string) => /\boil\b/i.test(productName || '');
 
 /**
  * Human-readable size line for product cards / PDP / cart.
  * - Uses `sizeLabel` from DB when set.
- * - For single-bottle oils (name contains "oil", unit piece, qty 1), shows "60ml bottle".
+ * - Oils sold as `piece`: never "pc"; maps 1→60ml bottle, 2→120ml bottle, n→n×60ml bottle.
+ * - `ml`: quantity is volume (e.g. 60 → "60ml" or "60ml bottle" for oils).
  */
 export function formatPricingDisplayLabel(pricing: PricingLike, productName?: string): string {
   const label = pricing.sizeLabel?.trim();
   if (label) return label;
 
-  const name = (productName || '').toLowerCase();
-  if (pricing.unit === 'piece' && pricing.quantity === 1 && /\boil\b/.test(name)) {
-    return '60ml bottle';
+  const oil = isOilName(productName);
+  const q = pricing.quantity;
+
+  if (oil && pricing.unit === 'piece') {
+    if (q === 1) return '60ml bottle';
+    if (q === 2) return '120ml bottle';
+    if (Number.isFinite(q) && q > 0) return `${q * 60}ml bottle`;
   }
 
-  const u = unitShort[pricing.unit] || pricing.unit;
-  return `${pricing.quantity} ${u}`;
+  if (pricing.unit === 'ml') {
+    return oil ? `${q}ml bottle` : `${q}ml`;
+  }
+  if (pricing.unit === 'mg') {
+    return `${q}mg`;
+  }
+  if (pricing.unit === 'l') {
+    return `${q}l`;
+  }
+  if (pricing.unit === 'gm') {
+    return `${q} g`;
+  }
+  if (pricing.unit === 'kg') {
+    return `${q} kg`;
+  }
+  if (pricing.unit === 'piece') {
+    return `${q} pc`;
+  }
+  if (pricing.unit === 'dozen') {
+    return `${q} dz`;
+  }
+  return `${q} ${pricing.unit}`;
 }

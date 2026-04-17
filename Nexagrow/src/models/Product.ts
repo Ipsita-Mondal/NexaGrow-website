@@ -1,4 +1,5 @@
 import { Schema, model, models } from 'mongoose';
+import { PRICING_UNITS } from '@/lib/pricingUnits';
 
 export enum ProductType {
   Popular = "popular",
@@ -9,7 +10,7 @@ export enum ProductType {
 // Interface for quantity-based pricing
 export interface IPricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: 'gm' | 'kg' | 'piece' | 'dozen' | 'ml' | 'mg' | 'l';
   price: number;
   /** Optional display label, e.g. "60ml bottle" for oils */
   sizeLabel?: string;
@@ -44,7 +45,7 @@ const PricingSchema = new Schema<IPricing>({
   quantity: { type: Number, required: true },
   unit: { 
     type: String, 
-    enum: ['gm', 'kg', 'piece', 'dozen'],
+    enum: [...PRICING_UNITS],
     required: true 
   },
   price: { type: Number, required: true },

@@ -9,19 +9,23 @@ import AdminLogin from "@/components/AdminLoginForm";
 import { Package, Edit, Trash2, Plus, IndianRupee, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
+import type { PricingUnit } from "@/lib/pricingUnits";
+import { isValidPricingUnit } from "@/lib/pricingUnits";
+import { formatPricingDisplayLabel } from "@/lib/pricingDisplay";
 
-// Updated interfaces to match the new pricing structure
-interface Pricing {
+// Moringa products: full unit set (ml, mg, kg, l, …)
+interface ProductPricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: PricingUnit;
   price: number;
+  sizeLabel?: string;
 }
 
 interface ProductPayload {
   name: string;
   description: string;
   type: string;
-  pricing: Pricing[];
+  pricing: ProductPricing[];
   gstPercentage?: number;
   imageBase64?: string;
   image?: string;
@@ -35,13 +39,13 @@ interface Product {
   imageBase64?: string;
   type?: string;
   gstPercentage?: number;
-  pricing: Pricing[];
+  pricing: ProductPricing[];
 }
 interface BoxPayload {
   name: string;
   description: string;
   type: string;
-  pricing: Pricing[];
+  pricing: { quantity: number; unit: 'piece'; price: number }[];
   price: number;
   imageBase64?: string;
   image?: string;
@@ -56,6 +60,14 @@ interface BoxItem {
   price: number;
 }
 
+type NamkeenPricingUnit = 'gm' | 'kg' | 'piece' | 'dozen';
+
+interface NamkeenPricingRow {
+  quantity: number;
+  unit: NamkeenPricingUnit;
+  price: number;
+}
+
 interface Namkeen {
   _id?: string;
   name: string;
@@ -63,7 +75,7 @@ interface Namkeen {
   image?: string;
   imageBase64?: string;
   type?: string;
-  pricing: Pricing[];
+  pricing: NamkeenPricingRow[];
 }
 
 export default function AdminPanel() {
@@ -193,11 +205,16 @@ export default function AdminPanel() {
 
   // Edit handlers
   const handleEditProduct = (p: Product) => {
+    const rows =
+      p.pricing && p.pricing.length > 0
+        ? p.pricing.map((row) => ({
+            ...row,
+            unit: (isValidPricingUnit(String(row.unit)) ? row.unit : 'gm') as PricingUnit,
+          }))
+        : [{ quantity: 0, unit: 'gm' as PricingUnit, price: 0 }];
     setProduct({
       ...p,
-      pricing: p.pricing && p.pricing.length > 0 
-        ? p.pricing 
-        : [{ quantity: 0, unit: 'gm', price: 0 }]
+      pricing: rows,
     });
     setProductModalOpen(true);
   };
@@ -661,7 +678,15 @@ export default function AdminPanel() {
                                 {p.pricing.slice(0, 3).map((pricing, index) => (
                                   <div key={index} className="flex justify-between items-center text-sm">
                                     <span className="text-gray-600">
-                                      {pricing.quantity} {pricing.unit}
+                                      {formatPricingDisplayLabel(
+                                        {
+                                          quantity: pricing.quantity,
+                                          unit: String(pricing.unit),
+                                          price: pricing.price,
+                                          sizeLabel: pricing.sizeLabel,
+                                        },
+                                        p.name
+                                      )}
                                     </span>
                                     <span className="font-semibold" style={{ color: 'var(--leaf-700)' }}>
                                       ₹{pricing.price}

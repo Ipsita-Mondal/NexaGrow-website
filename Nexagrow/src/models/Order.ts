@@ -1,4 +1,5 @@
 import { Schema, model, models } from 'mongoose';
+import { PRICING_UNITS } from '@/lib/pricingUnits';
 
 export enum OrderStatus {
   Confirmed = "confirmed",
@@ -18,8 +19,9 @@ export enum PaymentMethod {
 
 interface IPricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: 'gm' | 'kg' | 'piece' | 'dozen' | 'ml' | 'mg' | 'l';
   price: number;
+  sizeLabel?: string;
 }
 
 interface IOrderItem {
@@ -68,10 +70,11 @@ const PricingSchema = new Schema<IPricing>({
   quantity: { type: Number, required: true },
   unit: { 
     type: String, 
-    enum: ['gm', 'kg', 'piece', 'dozen'],
+    enum: [...PRICING_UNITS],
     required: true 
   },
-  price: { type: Number, required: true }
+  price: { type: Number, required: true },
+  sizeLabel: { type: String, trim: true, required: false },
 });
 
 const OrderItemSchema = new Schema<IOrderItem>({

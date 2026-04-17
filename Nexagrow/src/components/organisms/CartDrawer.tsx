@@ -15,6 +15,7 @@ import {
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
+import type { PricingUnit } from '@/lib/pricingUnits';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -25,7 +26,7 @@ interface CartDrawerProps {
 
 interface Pricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: PricingUnit;
   price: number;
   _id?: string;
   sizeLabel?: string;

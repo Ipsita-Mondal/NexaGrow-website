@@ -1,11 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import type { PricingUnit } from '@/lib/pricingUnits';
 
 // Pricing interface
 export interface Pricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: PricingUnit;
   price: number;
   sizeLabel?: string;
 }

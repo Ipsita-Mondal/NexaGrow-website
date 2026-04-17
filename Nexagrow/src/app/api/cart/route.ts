@@ -8,11 +8,14 @@ import { Box } from '@/models/Box'; // Make sure this path is correct
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { Types } from 'mongoose';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
+import { isValidPricingUnit } from '@/lib/pricingUnits';
 
 interface Pricing {
   quantity: number;
-  unit: 'gm' | 'kg' | 'piece' | 'dozen';
+  unit: string;
   price: number;
+  sizeLabel?: string;
 }
 
 interface CartDbItem {
@@ -99,7 +102,7 @@ export async function GET() {
             price: item.selectedPricing?.price || productData.price || (productData.pricing?.[0]?.price ?? 0),
             image: productData.image,
             size: item.selectedPricing 
-              ? `${item.selectedPricing.quantity}${item.selectedPricing.unit}`
+              ? formatPricingDisplayLabel(item.selectedPricing, productData.name)
               : undefined,
             type: productData.type || 'box',
             gstPercentage: productData.gstPercentage ?? 18, // Product-specific or 18% default for Namkeen/Box
@@ -176,6 +179,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
+    if (selectedPricing && !isValidPricingUnit(selectedPricing.unit)) {
+      return NextResponse.json({ error: 'Invalid pricing unit' }, { status: 400 });
+    }
+
     let cart = await Cart.findOne({ userId });
 
     const cartItem: {
@@ -189,11 +196,14 @@ export async function POST(req: Request) {
     
     // Add pricing information if provided
     if (selectedPricing) {
-      cartItem.selectedPricing = {
+      const row: Pricing = {
         quantity: selectedPricing.quantity,
         unit: selectedPricing.unit,
-        price: selectedPricing.price
+        price: selectedPricing.price,
       };
+      const sl = typeof selectedPricing.sizeLabel === 'string' ? selectedPricing.sizeLabel.trim() : '';
+      if (sl) row.sizeLabel = sl;
+      cartItem.selectedPricing = row;
       console.log('Adding pricing info:', cartItem.selectedPricing); // Debug log
     }
 
@@ -213,10 +223,12 @@ export async function POST(req: Request) {
         }
         
         if (selectedPricing && item.selectedPricing) {
+          const sameSizeLabel = (item.selectedPricing.sizeLabel || '') === (selectedPricing.sizeLabel || '');
           return sameProduct &&
             item.selectedPricing.quantity === selectedPricing.quantity &&
             item.selectedPricing.unit === selectedPricing.unit &&
-            item.selectedPricing.price === selectedPricing.price;
+            item.selectedPricing.price === selectedPricing.price &&
+            sameSizeLabel;
         }
         
         return false; // One has pricing, other doesn't

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { CartItem } from '@/hooks/useCart';
+import { formatPricingDisplayLabel } from '@/lib/pricingDisplay';
 
 interface CartSummaryProps {
   cartItems: CartItem[];
@@ -52,10 +53,9 @@ export default function CartSummary({ cartItems, totals, onProceedToPay }: CartS
               <div className="flex-1">
                 <h3 className="font-semibold text-gray-800">{item.product.name}</h3>
                 <p className="text-sm text-gray-600">
-                  {item.selectedPricing ? 
-                    `${item.selectedPricing.quantity}${item.selectedPricing.unit}` : 
-                    item.product.size || 'Standard'
-                  }
+                  {item.selectedPricing
+                    ? formatPricingDisplayLabel(item.selectedPricing, item.product.name)
+                    : item.product.size || 'Standard'}
                 </p>
                 <p className="text-sm text-gray-600">Quantity: {item.quantity}</p>
               </div>
