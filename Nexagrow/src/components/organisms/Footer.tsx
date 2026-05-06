@@ -50,59 +50,61 @@ const Footer = () => {
             </Link>
           </div>
 
-          {/* Newsletter & Links */}
+          {/* Newsletter & links — single bordered block */}
           <div className="lg:col-span-5 space-y-6">
-            <div>
+            <div
+              className="rounded-2xl border-2 bg-white/70 backdrop-blur-sm p-5 sm:p-6 shadow-sm"
+              style={{ borderColor: 'var(--leaf-200)' }}
+            >
               <h3 className="text-lg font-bold mb-1" style={{ color: 'var(--leaf-800)' }}>
                 The Organic Way of Life
               </h3>
               <p className="text-sm mb-4" style={{ color: 'var(--leaf-600)' }}>
                 Subscribe for special offers, newsletters and become a part of our movement.
               </p>
-              <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
+              <form onSubmit={handleNewsletterSubmit} className="flex gap-2 mb-5">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your e-mail"
-                  className="flex-1 px-4 py-3 rounded-lg border-2 text-sm outline-none focus:ring-2"
+                  className="flex-1 min-w-0 px-4 py-3 rounded-lg border-2 text-sm outline-none focus:ring-2"
                   style={{ borderColor: 'var(--leaf-200)' }}
                 />
                 <button
                   type="submit"
-                  className="px-4 py-3 rounded-lg font-semibold text-white text-sm"
+                  className="shrink-0 px-4 py-3 rounded-lg font-semibold text-white text-sm"
                   style={{ backgroundColor: 'var(--leaf-600)' }}
                 >
                   →
                 </button>
               </form>
-            </div>
 
-            {/* Privacy Policy & Legal Links (instead of categories/general/connect) */}
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/privacy-policy"
-                className="text-sm font-semibold hover:underline"
-                style={{ color: 'var(--leaf-800)' }}
-              >
-                Privacy Policy
-              </Link>
-              <span className="text-gray-300">|</span>
-              <Link
-                href="/terms"
-                className="text-sm font-semibold hover:underline"
-                style={{ color: 'var(--leaf-800)' }}
-              >
-                Terms & Conditions
-              </Link>
-              <span className="text-gray-300">|</span>
-              <Link
-                href="/refund-policy"
-                className="text-sm font-semibold hover:underline"
-                style={{ color: 'var(--leaf-800)' }}
-              >
-                Refund Policy
-              </Link>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 pt-4 border-t" style={{ borderColor: 'var(--leaf-200)' }}>
+                <Link
+                  href="/privacy-policy"
+                  className="text-sm font-semibold hover:underline"
+                  style={{ color: 'var(--leaf-800)' }}
+                >
+                  Privacy Policy
+                </Link>
+                <span className="text-gray-300 hidden sm:inline">|</span>
+                <Link
+                  href="/terms"
+                  className="text-sm font-semibold hover:underline"
+                  style={{ color: 'var(--leaf-800)' }}
+                >
+                  Terms & Conditions
+                </Link>
+                <span className="text-gray-300 hidden sm:inline">|</span>
+                <Link
+                  href="/refund-policy"
+                  className="text-sm font-semibold hover:underline"
+                  style={{ color: 'var(--leaf-800)' }}
+                >
+                  Refund Policy
+                </Link>
+              </div>
             </div>
 
             {/* Social media icons */}
@@ -155,53 +157,51 @@ const Footer = () => {
           </div>
 
           {/* Our Info - Visit Us & Contact Us */}
-          <div className="lg:col-span-4">
-            <div className="bg-[var(--cream)] rounded-2xl p-6 shadow-sm">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
+          <div className="lg:col-span-4 min-w-0">
+            <div
+              className="bg-[var(--cream)] rounded-2xl p-5 sm:p-6 md:p-7 shadow-sm border-2 overflow-hidden"
+              style={{ borderColor: 'var(--leaf-200)' }}
+            >
+              <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+                <div className="min-w-0">
                   <h4 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
-                    <MapPin className="w-5 h-5" style={{ color: 'var(--leaf-500)' }} />
+                    <MapPin className="w-5 h-5 shrink-0" style={{ color: 'var(--leaf-500)' }} />
                     Visit Us
                   </h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">
+                  <p className="text-sm text-gray-600 leading-relaxed break-words">
                     NEXA GROW FARMER PRODUCER COMPANY LIMITED<br />
                     Khasra no. 355,<br />
                     Village- Kanewra, Manda, Meja<br />
                     Prayagraj- 212104, Uttar Pradesh
                   </p>
                 </div>
-                <div>
+                <div className="min-w-0 pr-0">
                   <h4 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
                     Contact Us
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--leaf-500)' }} />
+                    <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: 'var(--leaf-500)' }} />
                   </h4>
-                  <p className="text-sm text-gray-600 mb-2">
+                  <p className="text-sm text-gray-600 mb-2 break-words">
                     <strong>CIN:</strong> U01111UP2026PTC241871
                   </p>
                   <a
                     href="tel:7310400944"
-                    className="inline-flex items-center gap-1 text-sm hover:underline mb-1 block"
+                    className="inline-flex items-center gap-2 text-sm hover:underline mb-2"
                     style={{ color: 'var(--leaf-600)' }}
                   >
-                    <Phone className="w-4 h-4 flex-shrink-0" />
+                    <Phone className="w-4 h-4 shrink-0" />
                     7310400944
                   </a>
                   <a
                     href="mailto:contact@nexagrowfarms.com"
-                    className="inline-flex items-center gap-1 text-sm hover:underline"
+                    className="inline-flex items-start gap-2 text-sm hover:underline break-all"
                     style={{ color: 'var(--leaf-600)' }}
                   >
-                    <Mail className="w-4 h-4" />
-                    contact@nexagrowfarms.com
+                    <Mail className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>contact@nexagrowfarms.com</span>
                   </a>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-1 text-sm mt-2 hover:underline"
-                    style={{ color: 'var(--leaf-600)' }}
-                  >
-                    <Phone className="w-4 h-4 flex-shrink-0" />
-                    Contact for inquiries
-                  </Link>
+                  <p className="text-xs text-gray-500 mt-3 leading-snug">
+                    For the enquiry form and map, use <strong className="text-gray-600">Contact</strong> in the site header.
+                  </p>
                 </div>
               </div>
             </div>
@@ -210,22 +210,14 @@ const Footer = () => {
 
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar — legal links live in the newsletter block above; avoid duplicate links here */}
       <div
-        className="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4"
+        className="flex flex-col sm:flex-row items-center justify-center gap-2 px-4 sm:px-6 lg:px-8 py-4 text-center"
         style={{ backgroundColor: 'var(--leaf-900)', color: 'var(--cream)' }}
       >
         <p className="text-sm">
           © {new Date().getFullYear()} NexaGrow. All rights reserved.
         </p>
-        <div className="flex gap-6">
-          <Link href="/privacy-policy" className="text-sm hover:underline opacity-90">
-            Privacy
-          </Link>
-          <Link href="/terms" className="text-sm hover:underline opacity-90">
-            Terms & Conditions
-          </Link>
-        </div>
       </div>
       </div>
     </footer>

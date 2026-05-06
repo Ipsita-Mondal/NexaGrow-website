@@ -19,18 +19,15 @@ export const metadata: Metadata = {
   title: "NexaGrow | Organic Moringa & Wellness",
   description: "Organic moringa products and wellness from farm to table.",
   icons: {
-    icon: "/Nexagrow logo.png",
-    apple: "/Nexagrow logo.png",
+    icon: [{ url: "/nexagrow-favicon.png", type: "image/png", sizes: "any" }],
+    apple: "/nexagrow-favicon.png",
+    shortcut: "/nexagrow-favicon.png",
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="icon" href="/Nexagrow%20logo.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/Nexagrow%20logo.png" />
-      </head>
       <body>
         <QueryProvider>
           <ClientProviders>

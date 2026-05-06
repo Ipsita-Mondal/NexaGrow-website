@@ -3,24 +3,22 @@
 import React from "react";
 import Image from "next/image";
 
-/** From Our Farms: tree hero + four harvest/hands/organic tiles. */
+/** From Our Farms: hero image + supporting farm tiles. */
 const COLLAGE_IMAGES = [
-  { src: "/tree.jpeg", alt: "Moringa tree from our farms" },
-  { src: "/ha.png", alt: "Fresh harvest from our farms" },
-  { src: "/nd.png", alt: "Moringa pods from our farms" },
-  { src: "/hand.png", alt: "Harvesting leaves – journey from soil to you" },
-  { src: "/organic.jpeg", alt: "Organic processing on our farms" },
+  { src: "/farms-field.png", alt: "Moringa saplings in our farm field" },
+  { src: "/farms-leaves-closeup.png", alt: "Fresh moringa leaves from our farms" },
+  { src: "/farms-moringa-tree.png", alt: "Healthy moringa tree at our farm" },
+  { src: "/farms-harvest-hands.png", alt: "Hands harvesting fresh moringa leaves on our farm" },
 ];
 
 /**
- * Moodboard layout: tree = large 2x2 hero, then four tiles.
+ * Moodboard layout: one large hero with three supporting tiles.
  */
 const MOODBOARD_LAYOUT = [
   { index: 0, className: "col-span-2 row-span-2 min-h-[280px] sm:min-h-[320px] md:min-h-[380px] rounded-2xl" },
   { index: 1, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
   { index: 2, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
-  { index: 3, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
-  { index: 4, className: "col-span-1 row-span-1 min-h-[100px] sm:min-h-[130px] rounded-2xl" },
+  { index: 3, className: "col-span-2 sm:col-span-2 row-span-1 min-h-[120px] sm:min-h-[130px] rounded-2xl" },
 ];
 
 /**
