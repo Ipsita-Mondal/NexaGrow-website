@@ -130,26 +130,44 @@ export default function ChatBot() {
             </div>
           )}
 
-          {/* Avatar (single) */}
-          <button
-            onClick={openChat}
-            className="relative shrink-0 w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-xl ring-2 ring-black/10 focus:outline-none focus:ring-2 focus:ring-offset-2 hover:ring-2 hover:ring-(--leaf-500) transition-all"
-            style={{ borderColor: 'var(--leaf-200)' }}
-            aria-label="Open chat"
-          >
-            <Image
-              src="/farmer.jpg"
-              alt="Chat"
-              fill
-              className="object-cover"
-              sizes="56px"
-              unoptimized
-            />
-            <span
-              className="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white bg-green-500"
-              title="Online"
-            />
-          </button>
+          <div className="flex flex-col items-end gap-3">
+            <a
+              href="https://wa.me/917310400944"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative shrink-0 w-12 h-12 rounded-full overflow-hidden shadow-xl ring-2 ring-black/10 hover:scale-105 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2"
+              aria-label="Chat on WhatsApp"
+            >
+              <Image
+                src="/whatsapp-icon.png"
+                alt="WhatsApp"
+                fill
+                className="object-cover"
+                sizes="48px"
+              />
+            </a>
+
+            {/* Avatar (single) */}
+            <button
+              onClick={openChat}
+              className="relative shrink-0 w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-xl ring-2 ring-black/10 focus:outline-none focus:ring-2 focus:ring-offset-2 hover:ring-2 hover:ring-(--leaf-500) transition-all"
+              style={{ borderColor: 'var(--leaf-200)' }}
+              aria-label="Open chat"
+            >
+              <Image
+                src="/farmer.jpg"
+                alt="Chat"
+                fill
+                className="object-cover"
+                sizes="56px"
+                unoptimized
+              />
+              <span
+                className="absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-white bg-green-500"
+                title="Online"
+              />
+            </button>
+          </div>
         </div>
       )}
 

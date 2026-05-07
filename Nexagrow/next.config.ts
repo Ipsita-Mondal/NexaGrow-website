@@ -2,12 +2,6 @@ import type { NextConfig } from 'next';
 import path from 'path';
 
 const nextConfig: NextConfig = {
-  async rewrites() {
-    return [
-      // Browsers request /favicon.ico by default; serve Nexagrow logo (PNG) without duplicating bytes as .ico
-      { source: "/favicon.ico", destination: "/nexagrow-favicon.png" },
-    ];
-  },
   images: {
     domains: [
       'avatars.githubusercontent.com',
