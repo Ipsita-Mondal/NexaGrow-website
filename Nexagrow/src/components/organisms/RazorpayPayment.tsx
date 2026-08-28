@@ -105,7 +105,7 @@ export default function RazorpayPayment({
         name: 'NexaGrow',
         order_id: orderId,
         prefill: { email: userEmail },
-        theme: { color: '#15803d' },
+        theme: { color: '#26473C' },
         handler: async (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {
           setStatus('processing');
 

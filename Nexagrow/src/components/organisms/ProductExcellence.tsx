@@ -26,7 +26,7 @@ export default function ProductExcellence() {
       className="relative w-full overflow-hidden py-5 sm:py-6 md:py-8 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: 'url("/Excellence.png")',
-        backgroundColor: '#f8faf6',
+        backgroundColor: 'var(--cream)',
       }}
     >
       {/* Decorative leaf accents - fill empty corners */}

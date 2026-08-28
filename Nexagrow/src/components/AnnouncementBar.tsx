@@ -14,8 +14,8 @@ const ANNOUNCEMENTS = [
 export default function AnnouncementBar() {
   return (
     <div
-      className="w-full overflow-hidden whitespace-nowrap py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-white"
-      style={{ backgroundColor: 'var(--leaf-800)' }}
+      className="w-full overflow-hidden whitespace-nowrap py-1.5 sm:py-2 text-xs sm:text-sm font-medium"
+      style={{ backgroundColor: 'var(--sage)', color: 'var(--charcoal)' }}
       aria-label="Promotional announcements"
     >
       <div className="inline-flex animate-marquee">

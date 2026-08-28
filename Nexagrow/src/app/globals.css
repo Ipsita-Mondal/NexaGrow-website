@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
+@theme {
+  --font-heading: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
+  --font-body: var(--font-avenir-fallback), "Avenir Next", "Avenir", ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   /* Content width – responsive; wider on large monitors */
   --content-max: min(96rem, 100vw);
-  /* Leaf theme – earthy, natural, not flat green */
-  --leaf-50: #f5f7f2;
-  --leaf-100: #e8eedf;
-  --leaf-200: #d4dfc4;
-  --leaf-300: #b5c99a;
-  --leaf-400: #8fa86a;
-  --leaf-500: #6b8f4c;
-  --leaf-600: #547238;
-  --leaf-700: #435a2f;
-  --leaf-800: #384928;
-  --leaf-900: #2f3d22;
-  --stem: #7d6b52;
-  --stem-light: #a08f76;
-  --cream: #faf8f5;
-  --paper: #f5f0e8;
-  --primary: #6b8f4c;
-  --secondary: #7d6b52;
-  --accent: #8fa86a;
+
+  /* Core palette */
+  --sage: #A4B290;
+  --cream: #F1E5D2;
+  --charcoal: #2C2C2A;
+
+  /* Supporting palette */
+  --terracotta: #9E421E;
+  --dusty-blue: #7AA1B1;
+  --ochre: #CDA56D;
+  --moss: #26473C;
+
+  /* Leaf scale – sage-led, moss for contrast, charcoal for type */
+  --leaf-50: #F8F3E9;
+  --leaf-100: #F1E5D2;
+  --leaf-200: #D9D4C0;
+  --leaf-300: #C0C7B0;
+  --leaf-400: #A4B290;
+  --leaf-500: #8A9A78;
+  --leaf-600: #3D5C4E;
+  --leaf-700: #26473C;
+  --leaf-800: #2C2C2A;
+  --leaf-900: #1A1A18;
+  --stem: #CDA56D;
+  --stem-light: #DCC09A;
+  --paper: #F4EDE0;
+  --primary: #A4B290;
+  --secondary: #2C2C2A;
+  --accent: #9E421E;
 }
 
 /* Base styles – responsive, cross-browser */
@@ -59,9 +75,9 @@ html::-webkit-scrollbar-thumb:hover {
 body {
   margin: 0;
   padding: 0;
-  font-family: sans-serif;
-  background-color: #ffffff;
-  color: #000000;
+  font-family: var(--font-avenir-fallback), "Avenir Next", "Avenir", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--cream);
+  color: var(--charcoal);
   overflow-x: hidden;
   min-height: 100vh;
   min-height: -webkit-fill-available;
@@ -86,6 +102,23 @@ img, picture, video, canvas, svg {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+/* Brand typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.font-body {
+  font-family: var(--font-avenir-fallback), "Avenir Next", "Avenir", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Text Colors */

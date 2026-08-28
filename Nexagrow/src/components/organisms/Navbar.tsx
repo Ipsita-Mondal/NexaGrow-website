@@ -151,12 +151,15 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
       />
       
       {/* Slider */}
-      <div className={`fixed top-0 left-0 h-full w-80 bg-green-50/95 backdrop-blur-sm z-[95] transform transition-transform duration-300 ease-in-out ${
-        isOpen ? 'translate-x-0' : '-translate-x-full'
-      } shadow-xl`}>
+      <div
+        className={`fixed top-0 left-0 h-full w-80 backdrop-blur-sm z-[95] transform transition-transform duration-300 ease-in-out ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        } shadow-xl`}
+        style={{ backgroundColor: 'color-mix(in srgb, var(--cream) 95%, transparent)' }}
+      >
         
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-green-100 bg-gradient-to-r from-green-50/90 to-white">
+        <div className="flex items-center justify-between p-6 border-b" style={{ borderColor: 'var(--leaf-200)', background: 'linear-gradient(to right, var(--cream), var(--paper))' }}>
           <div className="flex items-center space-x-3">
             <Image
               src="/3.png"
@@ -410,14 +413,14 @@ export default function Navbar() {
       {/* Decorative Leaves - Left Edge */}
       <div className="absolute left-0 top-0 bottom-0 w-16 md:w-24 opacity-20 z-0">
         <div className="h-full flex items-center">
-          <div className="w-full h-3/4 bg-green-800 rounded-r-full blur-md"></div>
+          <div className="w-full h-3/4 rounded-r-full blur-md" style={{ backgroundColor: 'var(--moss)' }}></div>
         </div>
       </div>
       
       {/* Decorative Leaves - Right Edge */}
       <div className="absolute right-0 top-0 bottom-0 w-16 md:w-24 opacity-20 z-0">
         <div className="h-full flex items-center justify-end">
-          <div className="w-full h-3/4 bg-green-800 rounded-l-full blur-md"></div>
+          <div className="w-full h-3/4 rounded-l-full blur-md" style={{ backgroundColor: 'var(--moss)' }}></div>
         </div>
       </div>
 

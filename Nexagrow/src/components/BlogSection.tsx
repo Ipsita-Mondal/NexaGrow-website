@@ -4,36 +4,9 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Calendar, Clock, Leaf } from 'lucide-react';
+import { blogPosts } from '@/lib/blogPosts';
 
-const featuredPosts = [
-  {
-    slug: 'why-organic-matters',
-    title: 'Why Organic Matters for Your Family',
-    excerpt: 'Discover how choosing organic supports your health and the environment—and what to look for when you shop.',
-    date: 'Jan 15, 2025',
-    readTime: '5 min',
-    category: 'Wellness',
-    image: '/Nexagrow logo.png',
-  },
-  {
-    slug: 'moringa-superfood-guide',
-    title: 'Moringa: The Superfood in Your Backyard',
-    excerpt: 'Everything you need to know about Moringa—nutrition, benefits, and simple ways to add it to your daily routine.',
-    date: 'Jan 8, 2025',
-    readTime: '6 min',
-    category: 'Nutrition',
-    image: '/Nexagrow logo.png',
-  },
-  {
-    slug: 'supporting-farmers',
-    title: 'How We Support Farmers & Communities',
-    excerpt: 'When you buy from NexaGrow, you\'re part of a cycle that pays farmers fairly and builds stronger communities.',
-    date: 'Dec 28, 2024',
-    readTime: '4 min',
-    category: 'Impact',
-    image: '/Nexagrow logo.png',
-  },
-];
+const featuredPosts = blogPosts;
 
 export default function BlogSection() {
   return (
@@ -58,17 +31,17 @@ export default function BlogSection() {
               From the blog
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4" style={{ color: 'var(--leaf-900)' }}>
             Stories on{' '}
             <span
               className="bg-clip-text text-transparent"
               style={{ backgroundImage: 'linear-gradient(to right, var(--leaf-600), var(--leaf-500))' }}
             >
-              wellness & impact
+              our story & moringa
             </span>
           </h2>
-          <p className="text-lg text-gray-600">
-            Tips, guides, and updates on organic living, nutrition, and the people behind your food.
+          <p className="text-lg" style={{ color: 'var(--leaf-700)' }}>
+            Who we are, what moringa does to your body, and why it matters for the planet.
           </p>
         </div>
 

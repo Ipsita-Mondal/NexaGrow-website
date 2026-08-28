@@ -21,7 +21,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     testimonial: "I've been having this moringa for two weeks, and it's the best organic one I've tried - natural taste, nutrient-rich. If you hit the gym, this is a must-have.",
     reviewer: 'Ajinkya R',
     image: '/pow.jpeg',
-    blockColor: '#8B7355',
+    blockColor: '#9E421E',
   },
   {
     id: 2,
@@ -29,7 +29,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     testimonial: "Absolutely love this! Not just oil - a real food upgrade. Honest ingredients, no shortcuts. Finally, something we can feel good using for our families.",
     reviewer: 'Anand M',
     image: '/oil.png',
-    blockColor: '#547238',
+    blockColor: '#26473C',
   },
   {
     id: 3,
@@ -37,7 +37,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     testimonial: "After trying several brands, NexaGrow stands out. The quality is consistent and you can tell it's grown with care. Highly recommend for daily nutrition.",
     reviewer: 'Priya S',
     image: '/moringa.png',
-    blockColor: '#6b8f4c',
+    blockColor: '#7AA1B1',
   },
   {
     id: 4,
@@ -45,7 +45,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     testimonial: "Simple, effective, and genuinely organic. One capsule daily and I'm set. No fillers, no nonsense - just pure moringa. Worth every rupee.",
     reviewer: 'Rahul M',
     image: '/capsule.png',
-    blockColor: '#435a2f',
+    blockColor: '#2C2C2A',
   },
 ];
 
@@ -105,10 +105,10 @@ export default function Spotlight() {
       >
         <defs>
           <linearGradient id="spotlight-wave" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="40%" stopColor="#f5f7f2" />
-            <stop offset="70%" stopColor="#e8eedf" />
-            <stop offset="100%" stopColor="#d4dfc4" />
+            <stop offset="0%" stopColor="#F1E5D2" />
+            <stop offset="40%" stopColor="#F8F3E9" />
+            <stop offset="70%" stopColor="#E4E5D6" />
+            <stop offset="100%" stopColor="#A4B290" />
           </linearGradient>
         </defs>
         {/* Green fills from top, wave curves at the very bottom */}

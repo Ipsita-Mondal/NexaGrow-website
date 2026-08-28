@@ -30,7 +30,7 @@ const Footer = () => {
           opacity: 0.38,
         }}
       />
-      <div className="absolute inset-0 z-[1] bg-white/80" aria-hidden />
+      <div className="absolute inset-0 z-[1]" style={{ backgroundColor: 'color-mix(in srgb, var(--cream) 82%, transparent)' }} aria-hidden />
 
       {/* Content overlay */}
       <div className="relative z-10">

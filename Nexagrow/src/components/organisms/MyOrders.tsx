@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 import { Package, Eye, Truck, CheckCircle, XCircle, Clock, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 // Type definitions
 interface OrderItem {
@@ -65,6 +66,12 @@ interface OrdersResponse {
 }
 
 type OrderStatus = 'all' | 'confirmed' | 'delivered' | 'cancelled';
+
+const getReviewLink = (order: Order): string => {
+  const firstItem = order.items[0];
+  if (!firstItem?.productId) return '/collections/moringa';
+  return `/products/${firstItem.productId}?review=1`;
+};
 
 export default function MyOrders(): React.JSX.Element {
   const { data: session, status } = useSession();
@@ -335,8 +342,8 @@ export default function MyOrders(): React.JSX.Element {
                         </div>
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-900">{order.orderId}</h3>
-                        <p className="text-sm text-gray-600">
+                        <h3 className="text-base font-semibold text-gray-900">{order.orderId}</h3>
+                        <p className="text-xs text-gray-600">
                           Placed on {formatDate(order.createdAt)}
                         </p>
                       </div>
@@ -395,6 +402,14 @@ export default function MyOrders(): React.JSX.Element {
                       </span>
                     </div>
                     <div className="flex gap-2">
+                      {order.orderStatus === 'delivered' && (
+                        <Link
+                          href={getReviewLink(order)}
+                          className="text-green-700 hover:text-green-800 text-sm font-medium"
+                        >
+                          Write Review
+                        </Link>
+                      )}
                       <button
                         onClick={() => viewOrderDetails(order)}
                         className="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center gap-1"
