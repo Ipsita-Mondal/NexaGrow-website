@@ -221,11 +221,12 @@ const AboutUs = () => {
               <div className="flex flex-col sm:flex-row items-center gap-8 mb-10">
                 <div className="relative shrink-0">
                   <Image
-                    src="/Nexagrow logo.png"
+                    src="/nexagrow-logo-light.png"
                     alt="NexaGrow"
                     width={120}
                     height={120}
-                    className="rounded-2xl border-4 border-white/30 shadow-lg"
+                    className="rounded-2xl border-4 border-white/30 shadow-lg p-3"
+                    style={{ backgroundColor: 'var(--moss)' }}
                   />
                 </div>
                 <div className="text-center sm:text-left">

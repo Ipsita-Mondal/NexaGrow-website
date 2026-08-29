@@ -307,11 +307,10 @@ export function EnquiryForm() {
               <div className="h-96 flex items-center justify-center" style={{ background: 'linear-gradient(to bottom right, var(--leaf-300), var(--leaf-400), var(--stem-light))' }} />
               <div className="absolute inset-0">
                 <Image
-                  src="/Nexagrow logo.png"
+                  src="/nexagrow-logo.png"
                   alt="NexaGrow"
-                  layout="fill"
-                  objectFit="cover"
-                  className="object-cover opacity-20"
+                  fill
+                  className="object-contain opacity-30 p-16"
                 />
               </div>
             </div>

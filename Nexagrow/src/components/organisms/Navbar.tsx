@@ -162,10 +162,10 @@ const MobileMenuSlider = ({ isOpen, onClose, session }: { isOpen: boolean; onClo
         <div className="flex items-center justify-between p-6 border-b" style={{ borderColor: 'var(--leaf-200)', background: 'linear-gradient(to right, var(--cream), var(--paper))' }}>
           <div className="flex items-center space-x-3">
             <Image
-              src="/3.png"
+              src="/nexagrow-logo.png"
               alt="NexaGrow"
-              className="h-14 w-auto object-contain"
-              width={84}
+              className="h-14 w-14 object-contain"
+              width={56}
               height={56}
             />
             <span className="font-semibold text-green-800">Menu</span>
@@ -445,14 +445,15 @@ export default function Navbar() {
               <FiMenu className="h-6 w-6 drop-shadow-sm" style={{ color: 'var(--leaf-800)' }} />
             </button>
             
-            {/* Logo Left - NG monogram + NexaGrow */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[96px] w-auto min-w-[120px] max-w-[180px] max-h-[96px]">
+            {/* Logo Left */}
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
               <Image
-                src="/NG.png"
+                src="/nexagrow-logo.png"
                 alt="NexaGrow"
                 className="h-full w-full object-contain object-center drop-shadow-md"
-                width={180}
-                height={96}
+                width={84}
+                height={84}
+                priority
               />
             </Link>
           </div>

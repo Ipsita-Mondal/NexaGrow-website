@@ -35,9 +35,12 @@ export const metadata: Metadata = {
   title: "NexaGrow | Organic Moringa & Wellness",
   description: "Organic moringa products and wellness from farm to table.",
   icons: {
-    icon: [{ url: "/icon.png?v=2", type: "image/png", sizes: "any" }],
-    apple: "/apple-icon.png?v=2",
-    shortcut: "/icon.png?v=2",
+    icon: [
+      { url: "/icon.png?v=3", type: "image/png", sizes: "any" },
+      { url: "/favicon.ico?v=3", sizes: "any" },
+    ],
+    apple: "/apple-icon.png?v=3",
+    shortcut: "/icon.png?v=3",
   },
 };
 

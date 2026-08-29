@@ -41,11 +41,11 @@ const Footer = () => {
           <div className="lg:col-span-3">
             <Link href="/" className="inline-block">
               <Image
-                src="/Nexagrow logo.png"
+                src="/nexagrow-logo.png"
                 alt="NexaGrow"
-                width={180}
+                width={72}
                 height={72}
-                className="h-16 w-auto object-contain"
+                className="h-16 w-16 object-contain"
               />
             </Link>
           </div>
