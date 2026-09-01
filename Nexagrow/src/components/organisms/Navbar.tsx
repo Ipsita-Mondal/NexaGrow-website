@@ -446,13 +446,13 @@ export default function Navbar() {
             </button>
             
             {/* Logo Left */}
-            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+            <Link href="/" className="cursor-pointer hover:scale-105 transition-transform duration-300 flex items-center shrink-0 self-center h-[68px] sm:h-[80px] w-auto min-w-[88px] max-w-[160px] sm:max-w-[180px]">
               <Image
-                src="/nexagrow-logo.png"
+                src="/nexagrow-navbar-logo.png"
                 alt="NexaGrow"
-                className="h-full w-full object-contain object-center drop-shadow-md"
-                width={84}
-                height={84}
+                className="h-full w-auto object-contain object-left drop-shadow-md"
+                width={170}
+                height={132}
                 priority
               />
             </Link>
